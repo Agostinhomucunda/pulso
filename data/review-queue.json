@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T08:44:10.492291+00:00",
+  "generated_at": "2026-11-28T20:13:01.646816+00:00",
   "items": [
     {
       "id": "auto-eff3c897c327d6d2a0ca",
@@ -39,6 +39,11 @@
       "source_id": "angop",
       "url": "https://angop.ao/sitemap.xml/",
       "error": "[Errno 104] Connection reset by peer"
+    },
+    {
+      "source_id": "jornal-de-angola",
+      "url": "https://jornaldeangola.ao/noticias/3/sociedade",
+      "error": "Remote end closed connection without response"
     },
     {
       "source_id": "us-embassy-luanda",
