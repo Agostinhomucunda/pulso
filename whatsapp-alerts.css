@@ -6,6 +6,7 @@
 .dash-wa-shortcut::after{content:"";position:absolute;inset:-3px;z-index:1;padding:2px;border-radius:inherit;background:conic-gradient(from 310deg,transparent 0deg 280deg,#18a76b 296deg,#31d88c 320deg,#baffd6 334deg,#31d88c 345deg,transparent 360deg);background:conic-gradient(from var(--pulso-wa-ring-angle),transparent 0deg 280deg,#18a76b 296deg,#31d88c 320deg,#baffd6 334deg,#31d88c 345deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;filter:drop-shadow(0 0 3px #32d990);pointer-events:none;animation:pulso-wa-ring-orbit 2.8s linear infinite}
 @keyframes pulso-wa-ring-orbit{to{--pulso-wa-ring-angle:360deg}}
 @media(prefers-reduced-motion:reduce){.dash-wa-shortcut::after{animation:none;--pulso-wa-ring-angle:310deg}}
+@media(prefers-reduced-motion:reduce){.dash-wa-shortcut::after{animation:pulso-wa-ring-orbit 2.8s linear infinite!important;animation-duration:2.8s!important;animation-iteration-count:infinite!important}}
 .wa-user-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);align-items:start;gap:16px}
 .wa-preferences-form{display:grid;gap:12px;padding:20px}
 .wa-preferences-form .panel-heading{margin-bottom:3px}
