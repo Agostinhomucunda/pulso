@@ -53,7 +53,7 @@ function continueToAuth(workspace) {
 }
 
 document.addEventListener('click', (event) => {
-  const trigger = event.target.closest('[data-open="register"], [data-open="login"]');
+  const trigger = event.target.closest('[data-open="register"]');
   if (!trigger) return;
 
   if (bypassNextChoiceTrigger) {
