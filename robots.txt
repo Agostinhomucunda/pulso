@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /empresa-dashboard.html
+Disallow: /parceiro-dashboard.html
+Disallow: /organization-account-status.html
+Disallow: /offline.html
+Disallow: /data/
+Disallow: /examples/
+Disallow: /supabase/
+Sitemap: https://pulsoao.online/sitemap.xml
