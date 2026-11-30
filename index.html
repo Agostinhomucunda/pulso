@@ -61,21 +61,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="./pwa.css?v=20261121-07">
   <link rel="stylesheet" href="social-links.css?v=20261123-01">
-  <style>
-    .app-download-notice{position:fixed;z-index:1200;top:104px;left:50%;width:min(calc(100% - 32px),300px);display:flex;align-items:center;gap:7px;padding:5px 7px 5px 5px;background:#fff;border:1px solid #dce6f5;border-radius:9px;box-shadow:0 10px 24px #071a3b25;transform:translate(-50%,-150%);opacity:0;pointer-events:none;animation:app-download-in .45s cubic-bezier(.22,.8,.25,1) .35s forwards}
-    .app-download-notice.is-hidden{animation:app-download-out .3s ease forwards}
-    .app-download-link{display:flex;align-items:center;justify-content:center;gap:6px;min-height:32px;flex:1;padding:6px 9px;border-radius:7px;background:linear-gradient(110deg,#1648ec,#0a72ff);color:#fff;font-size:10px;font-weight:800;letter-spacing:.035em;text-decoration:none;text-transform:uppercase;transition:filter .2s,transform .2s}.app-download-link:hover{filter:brightness(1.08);transform:translateY(-1px)}.app-download-link:focus-visible{outline:3px solid #ffcf45;outline-offset:2px}.app-download-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#ffffff2b}.app-download-icon svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5}
-    .app-download-close{width:23px;height:23px;display:grid;place-items:center;border:0;border-radius:50%;background:#edf2fa;color:#50617e;font-size:16px;line-height:1;cursor:pointer;transition:background .2s,color .2s}.app-download-close:hover{background:#dce6f5;color:#061a38}.app-download-close:focus-visible{outline:3px solid #ffcf45;outline-offset:2px}
-    @keyframes app-download-in{to{transform:translate(-50%,0);opacity:1;pointer-events:auto}}@keyframes app-download-out{to{transform:translate(-50%,-150%);opacity:0;pointer-events:none}}
-    @media(max-width:430px){.app-download-notice{top:104px;width:min(calc(100% - 28px),280px)}.app-download-link{font-size:9px;letter-spacing:.025em}}
-    @media(prefers-reduced-motion:reduce){.app-download-notice{animation:none;transform:translate(-50%,0);opacity:1;pointer-events:auto}.app-download-notice.is-hidden{animation:none;opacity:0;pointer-events:none}}
-  </style>
 </head>
 <body>
-  <aside class="app-download-notice" id="appDownloadNotice" aria-label="Descarregar a aplicação PULSO">
-    <a class="app-download-link" href="https://www.mediafire.com/file/pq93keli2fg9lxw/PULSO_AO.apk/file" target="_blank" rel="noopener noreferrer"><span class="app-download-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v3h14v-3"/></svg></span>Descarregar a aplicação</a>
-    <button class="app-download-close" id="appDownloadClose" type="button" aria-label="Fechar aviso de download">×</button>
-  </aside>
   <div class="pwa-launch-screen" id="pwaLaunchScreen" role="status" aria-live="polite" aria-label="A preparar o PULSO" aria-hidden="true">
     <div class="pwa-launch-screen__content">
       <span class="pwa-launch-screen__emblem"><img src="./assets/pulso-mark-3d-small.png" alt=""></span>
@@ -114,6 +101,7 @@
         <p>Empregos, bolsas, concursos, estágios e formação,<br class="desktop-break"> com fontes e contexto.</p>
         <form class="search-box" id="heroSearch"><label class="sr-only" for="heroQuery">Pesquisar oportunidades</label><span class="search-icon"><svg class="ui-icon ui-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.5 15.5 4.3 4.3"/></svg></span><input id="heroQuery" type="search" placeholder="Pesquisar por cargo, empresa ou área..." autocomplete="off"><button type="submit">Pesquisar <svg class="ui-icon ui-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button></form>
         <div class="hero-proof"><span>Informação clara para encontrares o teu próximo passo.</span></div>
+        <a class="app-download-button" href="https://www.mediafire.com/file/pq93keli2fg9lxw/PULSO_AO.apk/file" target="_blank" rel="noopener noreferrer" aria-label="Baixar aplicação PULSO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v3h14v-3"/></svg><span>Baixar aplicação</span></a>
       </div>
       <div class="hero-stamp"><span class="stamp-small">O teu próximo passo</span><strong>começa<br><em>aqui.</em></strong><span class="stamp-arrow"><svg class="ui-icon ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10"/></svg></span></div>
       <div class="hero-bottom">
@@ -207,8 +195,5 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="account-type-choice.js?v=20261129-02"></script>
   <script src="./pwa.js?v=20261121-06" defer></script>
-  <script>
-    (()=>{const notice=document.getElementById('appDownloadNotice');const close=document.getElementById('appDownloadClose');if(!notice||!close)return;const hide=()=>{notice.classList.add('is-hidden');window.clearTimeout(timer)};const timer=window.setTimeout(hide,5350);close.addEventListener('click',hide)})();
-  </script>
 </body>
 </html>
