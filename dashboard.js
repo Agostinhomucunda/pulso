@@ -52,6 +52,8 @@ const AVATAR_LABELS = { male: 'masculino', female: 'feminino', admin: 'Pulso Com
 const PULSO_ADMIN_USER_ID = 'b6d8e061-1bf5-4b4e-81e8-e65245a562a7';
 const PULSO_ADMIN_NAME = 'Pulso Comunidade';
 const PULSO_ADMIN_BANNER = 'assets/publications/community/pulso-comunidade-banner.jpg';
+let tutorialPlayer = null;
+let tutorialYoutubeApiPromise = null;
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 let supabaseClient = null;
@@ -2076,6 +2078,7 @@ function openTutorialDialog() {
     dialog.classList.add('is-open');
     dialog.setAttribute('open', '');
   }
+  ensureTutorialPlayer();
 }
 
 function closeTutorialDialog() {
@@ -2085,6 +2088,31 @@ function closeTutorialDialog() {
   dialog.classList.remove('is-open');
   if (typeof dialog.close === 'function') dialog.close();
   else dialog.removeAttribute('open');
+}
+
+function ensureTutorialPlayer() {
+  const createPlayer = () => {
+    if (!window.YT?.Player || tutorialPlayer) return;
+    tutorialPlayer = new window.YT.Player('tutorialPlayer', {
+      events: {
+        onStateChange: event => {
+          if (event.data === window.YT.PlayerState.ENDED) event.target.stopVideo();
+        },
+      },
+    });
+  };
+  if (window.YT?.Player) { createPlayer(); return; }
+  if (!tutorialYoutubeApiPromise) {
+    tutorialYoutubeApiPromise = new Promise(resolve => {
+      const previousReady = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { previousReady?.(); resolve(); };
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.async = true;
+      document.head.appendChild(script);
+    });
+  }
+  tutorialYoutubeApiPromise.then(createPlayer);
 }
 
 document.addEventListener('click', event => {
