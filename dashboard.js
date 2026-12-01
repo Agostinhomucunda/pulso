@@ -52,7 +52,7 @@ const AVATAR_LABELS = { male: 'masculino', female: 'feminino', admin: 'Pulso Com
 const PULSO_ADMIN_USER_ID = 'b6d8e061-1bf5-4b4e-81e8-e65245a562a7';
 const PULSO_ADMIN_NAME = 'Pulso Comunidade';
 const PULSO_ADMIN_BANNER = 'assets/publications/community/pulso-comunidade-banner.jpg';
-const TUTORIAL_EMBED_URL = 'https://www.youtube.com/embed/-suKNyCU6nY?enablejsapi=1&origin=https%3A%2F%2Fpulsoa.online&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3';
+const TUTORIAL_EMBED_URL = 'https://www.youtube.com/embed/-suKNyCU6nY?enablejsapi=1&origin=https%3A%2F%2Fpulsoa.online&autoplay=1&mute=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3';
 let tutorialPlayer = null;
 let tutorialYoutubeApiPromise = null;
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -2108,6 +2108,7 @@ function ensureTutorialPlayer() {
     if (!window.YT?.Player || tutorialPlayer) return;
     tutorialPlayer = new window.YT.Player('tutorialPlayer', {
       events: {
+        onReady: event => { event.target.mute(); event.target.playVideo(); },
         onStateChange: event => {
           if (event.data === window.YT.PlayerState.ENDED) event.target.stopVideo();
         },
