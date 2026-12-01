@@ -2064,9 +2064,36 @@ function activateStatsFilter(category) {
 
 initializeDashboardTheme();
 
+function openTutorialDialog() {
+  const dialog = $('#tutorialDialog');
+  if (!dialog) return;
+  if (dialog.open || dialog.classList.contains('is-open')) return;
+  document.body.classList.add('tutorial-open');
+  try {
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else { dialog.classList.add('is-open'); dialog.setAttribute('open', ''); }
+  } catch {
+    dialog.classList.add('is-open');
+    dialog.setAttribute('open', '');
+  }
+}
+
+function closeTutorialDialog() {
+  const dialog = $('#tutorialDialog');
+  if (!dialog) return;
+  document.body.classList.remove('tutorial-open');
+  dialog.classList.remove('is-open');
+  if (typeof dialog.close === 'function') dialog.close();
+  else dialog.removeAttribute('open');
+}
+
+document.addEventListener('click', event => {
+  const tutorialTrigger = event.target.closest('[data-tutorial-open]');
+  if (tutorialTrigger) { event.preventDefault(); openTutorialDialog(); }
+});
+
 function bindEvents() {
   $$('[data-view]').forEach(button => button.addEventListener('click', () => activateView(button.dataset.view)));
-  $$('[data-tutorial-open]').forEach(button => button.addEventListener('click', () => $('#tutorialDialog').showModal()));
   $$('[data-admin-group-button]').forEach(button => button.addEventListener('click', () => setAdminGroup(button.dataset.adminGroupButton)));
   $$('[data-filter-category]').forEach(card => {
     const activate = () => activateStatsFilter(card.dataset.filterCategory || '');
@@ -2220,10 +2247,11 @@ function bindEvents() {
   $('#opportunityDialog').addEventListener('click', event => {
     if (event.target === $('#opportunityDialog')) $('#opportunityDialog').close();
   });
-  $('#tutorialClose').addEventListener('click', () => $('#tutorialDialog').close());
+  $('#tutorialClose').addEventListener('click', closeTutorialDialog);
   $('#tutorialDialog').addEventListener('click', event => {
-    if (event.target === $('#tutorialDialog')) $('#tutorialDialog').close();
+    if (event.target === $('#tutorialDialog')) closeTutorialDialog();
   });
+  $('#tutorialDialog').addEventListener('close', () => document.body.classList.remove('tutorial-open'));
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') void loadNotifications({ poll: true });
   });
