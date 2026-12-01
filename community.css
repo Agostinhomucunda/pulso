@@ -9,3 +9,19 @@
 
 /* Remove apenas as contagens duplicadas acima das acções no cartão da comunidade/admin. */
 .community-admin-post .community-post-summary{display:none}
+
+
+.community-imported-post{border-color:#f0d8dc;background:linear-gradient(180deg,#fff 0%,#fffafa 100%)}
+.community-imported-post .community-card-main{display:flex;flex-direction:column}
+.community-imported-post .community-post-description{order:3;color:#26344c;font-size:13px;line-height:1.62;font-weight:600;-webkit-line-clamp:unset}
+.community-imported-post .community-import-image{order:1;margin:0 0 14px;max-height:260px;object-fit:cover}
+.community-imported-post .community-import-title{order:2;margin:0 0 8px;color:#bd2035;font-size:18px;line-height:1.25;font-weight:900;letter-spacing:-.2px}
+.community-imported-post .community-import-meta{order:4;display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:13px;padding-top:11px;border-top:1px solid #f0dfe2;color:#6d7180;font-size:10px;line-height:1.45}
+.community-imported-post .community-import-meta b{color:#c32639;font-weight:800}
+.community-imported-post .community-import-meta a{color:#c32639;font-weight:800;text-decoration:none}
+.community-imported-post .community-import-meta a:hover{text-decoration:underline}
+.community-imported-post .community-admin-role{background:#fff0f1;color:#c32639}
+.community-imported-post .community-author-copy b{color:#a7192d}
+.community-import-panel{margin:-3px 0 24px}
+.community-import-panel .smart-import-format-help{margin-top:12px}
+@media(max-width:620px){.community-imported-post .community-post-description{font-size:11px;line-height:1.55}.community-imported-post .community-import-title{font-size:15px}.community-imported-post .community-import-image{max-height:210px;margin-bottom:10px}.community-imported-post .community-import-meta{font-size:8px}}

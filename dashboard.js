@@ -73,6 +73,7 @@ let automationSources = [];
 let partnershipRequests = [];
 let businessSubmissions = [];
 let smartImportRows = [];
+let communityImportRows = [];
 let selectedAvatar = 'male';
 let communityPosts = [];
 let communityLikes = new Set();
@@ -415,6 +416,7 @@ function communityRelativeTime(value) {
 function renderCommunityPost(post) {
   const author = post.author || {};
   const adminPost = isPulsoAdminUser(post.author_id);
+  const importedPost = adminPost && post.is_admin_import;
   const comments = (post.comments || []).slice(0, 3).map(comment => `<div class="community-comment"><b>${escapeHtml(comment.author?.full_name || 'Utilizador')}:</b> ${escapeHtml(comment.body)}</div>`).join('');
   const saved = communitySaved.has(post.id);
   const body = String(post.description || post.title || '').trim();
@@ -428,9 +430,12 @@ function renderCommunityPost(post) {
   const summary = adminPost
     ? `<div class="community-post-summary"><span>${communitySocialIconMarkup('like')} ${safeCount(post.likes_count)}</span><span>${communitySocialIconMarkup('comment')} ${safeCount(post.comments_count)} comentários</span></div>`
     : '';
-  return `<article class="community-post-card${adminPost ? ' community-admin-post' : ''}" data-community-post="${escapeHtml(post.id)}">
+  const image = importedPost ? safeUrl(post.image_url) : '';
+  const source = importedPost ? safeUrl(post.source_url) : '';
+  const adminMeta = importedPost ? `<div class="community-import-meta">${post.organization ? `<span><b>Organização:</b> ${escapeHtml(post.organization)}</span>` : ''}${post.source_name ? `<span><b>Fonte:</b> ${escapeHtml(post.source_name)}</span>` : ''}${source ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">Abrir publicação original ↗︎</a>` : ''}</div>` : '';
+  return `<article class="community-post-card${adminPost ? ' community-admin-post' : ''}${importedPost ? ' community-imported-post' : ''}" data-community-post="${escapeHtml(post.id)}">
     <div class="community-card-top"><div class="community-post-author">${avatar}<span class="community-author-copy"><b>${escapeHtml(authorName)} <img class="community-verified-badge" src="assets/logos/verified-3d.png" alt="Perfil verificado"></b><small>${context}</small></span></div><button class="community-more-button" type="button" aria-label="Mais opções">•••</button></div>
-    <div class="community-card-main"><p class="community-post-description">${escapeHtml(body)}</p>${adminPost ? `<img class="community-admin-banner" src="${PULSO_ADMIN_BANNER}" alt="Imagem da comunidade PULSO" loading="lazy">` : ''}</div>
+    <div class="community-card-main">${importedPost && image ? `<img class="community-admin-banner community-import-image" src="${escapeHtml(image)}" alt="Imagem da publicação${post.organization ? ` de ${escapeHtml(post.organization)}` : ''}" loading="lazy">` : adminPost ? `<img class="community-admin-banner" src="${PULSO_ADMIN_BANNER}" alt="Imagem da comunidade PULSO" loading="lazy">` : ''}${importedPost && post.title ? `<h3 class="community-import-title">${escapeHtml(post.title)}</h3>` : ''}<p class="community-post-description">${escapeHtml(body)}</p>${adminMeta}</div>
     ${summary}<div class="community-post-stats"><button class="community-social-action community-like-button ${communityLikes.has(post.id) ? 'liked' : ''}" type="button" data-community-like="${escapeHtml(post.id)}">${communitySocialIconMarkup('like')}<span>Gostar</span> <b>${safeCount(post.likes_count)}</b></button><button class="community-social-action" type="button" data-community-comment-toggle="${escapeHtml(post.id)}">${communitySocialIconMarkup('comment')}<span>Comentar</span> <b>${safeCount(post.comments_count)}</b></button><button class="community-social-action" type="button" data-community-share="${escapeHtml(post.id)}">${communitySocialIconMarkup('share')}<span>Partilhar</span></button><button class="community-social-action community-save-button ${saved ? 'saved' : ''}" type="button" data-community-save="${escapeHtml(post.id)}">${communitySocialIconMarkup('save')}<span>Guardar</span></button></div>
     <div class="community-comments">${comments || ''}<form class="community-comment-form" data-community-comment-form="${escapeHtml(post.id)}"><input name="body" maxlength="600" placeholder="Pedir mais informações…" required><button type="submit">Enviar</button></form></div>
   </article>`;
@@ -440,7 +445,7 @@ async function loadCommunityPosts() {
   const target = $('#communityPostList');
   if (!target || !supabaseClient) return;
   target.innerHTML = '<div class="empty-state community-empty"><b>A carregar publicações da comunidade…</b></div>';
-  const result = await supabaseClient.from('community_posts').select('id,author_id,title,category,type_label,description,likes_count,comments_count,shares_count,saves_count,views_count,created_at').eq('status', 'active').order('created_at', { ascending: false }).limit(40);
+  const result = await supabaseClient.from('community_posts').select('id,author_id,title,category,type_label,description,likes_count,comments_count,shares_count,saves_count,views_count,created_at,image_url,organization,source_name,source_url,is_admin_import').eq('status', 'active').order('created_at', { ascending: false }).limit(40);
   if (result.error) { console.error('PULSO community feed failed', result.error); target.innerHTML = '<div class="empty-state community-empty"><b>Não foi possível carregar o feed comunitário.</b>Tenta novamente dentro de instantes.</div>'; return; }
   communityPosts = result.data || [];
   const ids = communityPosts.map(item => item.id);
@@ -657,6 +662,8 @@ async function loadAdminAccess() {
   window.__pulsoAdminAccess = true;
   $('#adminNavLink').hidden = false;
   $('#whatsappAdminNavLink').hidden = false;
+  $('#communityImportPanel').hidden = false;
+  bindCommunityImport();
   window.dispatchEvent(new CustomEvent('pulso:whatsapp-admin-access', { detail: { isAdmin: true } }));
   renderOpportunityLists();
   void Promise.all([loadPartnershipRequests(), loadAdminAssets(), loadAutomationAdmin(), loadBusinessSubmissions()]);
@@ -947,6 +954,80 @@ function renderSmartImportPreview() {
 async function handleSmartImportFile(file) {
   if (!file) return; if (file.size > 10 * 1024 * 1024) { setFeedback($('#smartImportFeedback'), 'O ficheiro excede o limite de 10 MB.', 'error'); return; }
   try { let records = []; if (/\.zip$/i.test(file.name) || file.type === 'application/zip') { const entries = await readZipEntries(file); records = entries.flatMap(entry => parseTextRecords(entry.content, entry.name)); } else records = parseTextRecords(await file.text(), file.name); smartImportRows = records.slice(0, 200); $('#smartImportFileName').textContent = file.name; renderSmartImportPreview(); setFeedback($('#smartImportFeedback'), smartImportRows.length ? 'Pré-visualização pronta. Revê os avisos antes de importar.' : 'Não encontrei cartões com campos reconhecíveis.', smartImportRows.length ? 'success' : 'error'); } catch (error) { smartImportRows = []; renderSmartImportPreview(); setFeedback($('#smartImportFeedback'), `Não foi possível ler o ficheiro: ${error.message}`, 'error'); }
+}
+
+function normalizeCommunityImportRecord(row) {
+  const normalized = { ...row };
+  normalized.title = String(normalized.title || normalized.organization || 'Publicação PULSO').trim();
+  normalized.description = String(normalized.description || '').trim();
+  normalized.organization = String(normalized.organization || '').trim();
+  normalized.source_name = String(normalized.source_name || normalized.organization || '').trim();
+  normalized.image_url = httpsUrl(normalized.image_url);
+  normalized.source_url = httpsUrl(normalized.source_url);
+  normalized.valid = Boolean(normalized.description && (normalized.image_url || normalized.source_url || normalized.organization));
+  normalized.issue = normalized.valid ? '' : 'Falta descrição e imagem, organização ou link HTTPS.';
+  return normalized;
+}
+
+function renderCommunityImportPreview() {
+  const preview = $('#communityImportPreview');
+  const valid = communityImportRows.filter(row => row.valid).length;
+  $('#communityImportToolbar').hidden = !communityImportRows.length;
+  $('#communityImportActions').hidden = !communityImportRows.length;
+  $('#communityImportSummary').textContent = `${communityImportRows.length} cartão(ões) · ${valid} pronto(s) · ${communityImportRows.length - valid} com avisos`;
+  preview.hidden = !communityImportRows.length;
+  preview.innerHTML = communityImportRows.map((row, index) => `<article class="smart-import-row ${row.valid ? '' : 'has-issue'}"><span class="smart-import-index">${index + 1}</span><div><b>${escapeHtml(row.title)}</b><small>${escapeHtml(row.organization || 'Sem organização')} · ${escapeHtml(row.source_name || 'Sem fonte')}</small><p>${escapeHtml(row.description || 'Sem descrição')}</p></div><span class="smart-import-state">${row.valid ? 'Pronto' : escapeHtml(row.issue)}</span></article>`).join('');
+}
+
+async function handleCommunityImportFile(file) {
+  if (!isAdmin || !file) return;
+  if (file.size > 10 * 1024 * 1024) { setFeedback($('#communityImportFeedback'), 'O ficheiro excede o limite de 10 MB.', 'error'); return; }
+  try {
+    let records = [];
+    if (/\.zip$/i.test(file.name) || file.type === 'application/zip') {
+      const entries = await readZipEntries(file);
+      records = entries.flatMap(entry => parseTextRecords(entry.content, entry.name));
+    } else records = parseTextRecords(await file.text(), file.name);
+    communityImportRows = records.slice(0, 200).map(normalizeCommunityImportRecord);
+    $('#communityImportFileName').textContent = file.name;
+    renderCommunityImportPreview();
+    setFeedback($('#communityImportFeedback'), communityImportRows.length ? 'Pré-visualização pronta. Revê os avisos antes de publicar.' : 'Não encontrei publicações com campos reconhecíveis.', communityImportRows.length ? 'success' : 'error');
+  } catch (error) {
+    communityImportRows = [];
+    renderCommunityImportPreview();
+    setFeedback($('#communityImportFeedback'), `Não foi possível ler o ficheiro: ${error.message}`, 'error');
+  }
+}
+
+async function publishCommunityImport() {
+  if (!isAdmin) return;
+  const rows = communityImportRows.filter(row => row.valid);
+  if (!rows.length) { setFeedback($('#communityImportFeedback'), 'Não há cartões válidos para publicar.', 'error'); return; }
+  const button = $('#communityImportPublishButton'); button.disabled = true;
+  try {
+    const payload = rows.map(row => ({ author_id: currentUser.id, title: row.title, category: 'other', type_label: 'Publicação administrativa', description: row.description, image_url: row.image_url || null, organization: row.organization || null, source_name: row.source_name || null, source_url: row.source_url || null, is_admin_import: true, status: 'active', likes_count: 0, comments_count: 0, shares_count: 0, saves_count: 0 }));
+    const { error } = await supabaseClient.from('community_posts').insert(payload);
+    if (error) throw error;
+    communityImportRows = [];
+    $('#communityImportFile').value = '';
+    renderCommunityImportPreview();
+    setFeedback($('#communityImportFeedback'), `${payload.length} publicação(ões) administrativa(s) publicada(s).`, 'success');
+    await loadCommunityPosts();
+  } catch (error) {
+    console.error('PULSO community import failed', error);
+    setFeedback($('#communityImportFeedback'), error.message || 'Não foi possível publicar os cartões importados.', 'error');
+  } finally { button.disabled = false; }
+}
+
+function bindCommunityImport() {
+  const input = $('#communityImportFile'); const dropzone = $('#communityImportDropzone');
+  if (!input || !dropzone || !isAdmin) return;
+  input.addEventListener('change', () => void handleCommunityImportFile(input.files[0]));
+  ['dragenter', 'dragover'].forEach(type => dropzone.addEventListener(type, event => { event.preventDefault(); dropzone.classList.add('is-dragging'); }));
+  ['dragleave', 'drop'].forEach(type => dropzone.addEventListener(type, event => { event.preventDefault(); dropzone.classList.remove('is-dragging'); }));
+  dropzone.addEventListener('drop', event => void handleCommunityImportFile(event.dataTransfer.files[0]));
+  $('#clearCommunityImport').addEventListener('click', () => { communityImportRows = []; input.value = ''; renderCommunityImportPreview(); $('#communityImportFileName').textContent = ''; $('#communityImportFeedback').hidden = true; });
+  $('#communityImportPublishButton').addEventListener('click', async () => { if (await showPulsoConfirm({ title: 'Publicar cartões?', message: 'Confirma a publicação dos cartões válidos deste lote no feed comunitário.', confirmLabel: 'Publicar cartões' })) void publishCommunityImport(); });
 }
 
 async function ensureSmartImportOrganization(row) {
