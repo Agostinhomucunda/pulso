@@ -69,7 +69,7 @@
       <nav class="dash-navigation">
         <button class="dash-nav-link active" type="button" data-view="overview"><span>⌂</span> Painel inicial</button>
         <button class="dash-nav-link" type="button" data-view="opportunities"><span>▤</span> Oportunidades</button>
-        <a class="dash-nav-link tutorial-nav-link" href="https://youtu.be/-suKNyCU6nY?si=re1fQRd8TqlU7vVS" target="_blank" rel="noopener noreferrer"><span class="tutorial-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5z"></path></svg></span> Ver tutorial</a>
+        <button class="dash-nav-link tutorial-nav-link" type="button" data-tutorial-open><span class="tutorial-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5z"></path></svg></span> Ver tutorial</button>
         <button class="dash-nav-link" type="button" data-view="publications"><span>✦</span> Publicações</button>
         <button class="dash-nav-link" type="button" data-view="saved"><span>♡</span> Guardadas <span class="nav-count" id="savedNavCount">0</span></button>
         <button class="dash-nav-link" type="button" data-view="alerts"><span>⌁</span> Os meus alertas</button>
@@ -107,11 +107,11 @@
           <div class="hero-hero-mark" aria-hidden="true">P<span>·</span></div>
         </div>
 
-        <a class="tutorial-card" href="https://youtu.be/-suKNyCU6nY?si=re1fQRd8TqlU7vVS" target="_blank" rel="noopener noreferrer">
+        <button class="tutorial-card" type="button" data-tutorial-open>
           <span class="tutorial-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5z"></path></svg></span>
           <span class="tutorial-card-copy"><strong>Aprende a usar o PULSO</strong><small>Vê o tutorial sobre como encontrar e acompanhar oportunidades.</small></span>
           <span class="tutorial-card-action">Ver tutorial <span aria-hidden="true">↗</span></span>
-        </a>
+        </button>
 
         <div class="section-title-row overview-section-heading"><div class="overview-section-copy"><span class="section-kicker">ACTIVIDADE REAL</span><p>Os indicadores reflectem apenas publicações verificadas disponíveis agora.</p></div><h2 class="overview-title-right">O teu espaço de procura.</h2></div>
         <div class="dashboard-stats">
@@ -301,6 +301,7 @@
   </div>
 
   <dialog class="opportunity-dialog" id="opportunityDialog" aria-labelledby="detailTitle"><button class="detail-close" id="detailClose" type="button" aria-label="Fechar detalhe">×</button><div id="opportunityDetail"></div></dialog>
+  <dialog class="tutorial-dialog" id="tutorialDialog" aria-labelledby="tutorialDialogTitle"><button class="tutorial-close" id="tutorialClose" type="button" aria-label="Fechar tutorial">×</button><div class="tutorial-dialog-inner"><span class="section-kicker">GUIA PULSO</span><h2 id="tutorialDialogTitle">Como usar o PULSO</h2><p>Assiste ao tutorial directamente no dashboard.</p><div class="tutorial-embed"><iframe src="https://www.youtube.com/embed/-suKNyCU6nY?si=re1fQRd8TqlU7vVS" title="PULSO AO | plataforma de oportunidades para Angolanos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div></dialog>
   <div class="dash-toast" id="dashboardToast" role="status" aria-live="polite"></div>
   <script src="./pwa.js?v=20261125-01" defer></script>
 </body>

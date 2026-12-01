@@ -2066,6 +2066,7 @@ initializeDashboardTheme();
 
 function bindEvents() {
   $$('[data-view]').forEach(button => button.addEventListener('click', () => activateView(button.dataset.view)));
+  $$('[data-tutorial-open]').forEach(button => button.addEventListener('click', () => $('#tutorialDialog').showModal()));
   $$('[data-admin-group-button]').forEach(button => button.addEventListener('click', () => setAdminGroup(button.dataset.adminGroupButton)));
   $$('[data-filter-category]').forEach(card => {
     const activate = () => activateStatsFilter(card.dataset.filterCategory || '');
@@ -2218,6 +2219,10 @@ function bindEvents() {
   $('#detailClose').addEventListener('click', () => $('#opportunityDialog').close());
   $('#opportunityDialog').addEventListener('click', event => {
     if (event.target === $('#opportunityDialog')) $('#opportunityDialog').close();
+  });
+  $('#tutorialClose').addEventListener('click', () => $('#tutorialDialog').close());
+  $('#tutorialDialog').addEventListener('click', event => {
+    if (event.target === $('#tutorialDialog')) $('#tutorialDialog').close();
   });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') void loadNotifications({ poll: true });
