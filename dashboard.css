@@ -705,3 +705,84 @@ html[data-theme="night"] .profile-showcase-theme-toggle .theme-toggle-orb{left:1
   .hero-depth-front small{margin-top:2px;font-size:5px}
   .hero-depth-back{right:28px;top:auto;bottom:21px;width:171px;height:66px;max-width:none}
 }
+
+
+/* Glass finish do dashboard — apenas apresentação. */
+.dash-topbar,
+.dash-sidebar,
+.profile-menu,
+.dash-nav-link,
+.browser-alert-btn,
+.dash-bell,
+.profile-trigger,
+.tutorial-card,
+.sidebar-alert-card,
+.opportunity-tools,
+.dash-panel,
+.dash-op-card,
+.btn-primary,
+.btn-primary-soft,
+.dash-op-save,
+.dash-op-detail,
+.hero-action,
+.whatsapp-button,
+.dash-load-more,
+.detail-copy-btn,
+.detail-links a,
+.detail-close {
+  background-clip: padding-box;
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+}
+
+.dash-topbar {
+  background: rgba(255,255,255,.74);
+  border-bottom-color: rgba(214,224,239,.8);
+  box-shadow: 0 9px 30px rgba(10,40,101,.1), inset 0 1px rgba(255,255,255,.9);
+}
+
+.dash-sidebar {
+  background: rgba(255,255,255,.68);
+  border-right-color: rgba(218,227,241,.78);
+}
+
+.browser-alert-btn,
+.dash-bell,
+.profile-trigger,
+.tutorial-card,
+.opportunity-tools,
+.dash-panel,
+.dash-op-card,
+.dash-op-save,
+.dash-load-more,
+.detail-copy-btn,
+.detail-close {
+  border-color: rgba(214,225,241,.78);
+  box-shadow: 0 8px 22px rgba(23,57,101,.07), inset 0 1px rgba(255,255,255,.82);
+}
+
+.browser-alert-btn,
+.dash-bell,
+.tutorial-card,
+.dash-op-save,
+.dash-load-more,
+.detail-copy-btn,
+.detail-close { background: rgba(255,255,255,.68); }
+
+.profile-menu { background: rgba(255,255,255,.84); border-color: rgba(220,229,242,.8); }
+.dash-nav-link:hover,
+.profile-trigger:hover,
+.profile-trigger[aria-expanded="true"] { background: rgba(241,245,252,.74); }
+.dash-nav-link.active { background: linear-gradient(105deg, rgba(234,241,255,.88), rgba(246,248,255,.68)); box-shadow: inset 3px 0 #1461ed, inset 0 1px rgba(255,255,255,.72); }
+.sidebar-alert-card { background: linear-gradient(145deg, rgba(247,250,255,.78), rgba(234,242,255,.68)); }
+.opportunity-tools { background: rgba(255,255,255,.67); }
+.dash-panel { background: rgba(255,255,255,.72); }
+.dash-op-card { background: linear-gradient(120deg, rgba(255,255,255,.78), rgba(252,253,255,.6)); }
+.btn-primary,.btn-primary-soft,.dash-op-detail,.hero-action { border: 1px solid rgba(145,194,255,.5); box-shadow: 0 8px 17px rgba(18,86,210,.2), inset 0 1px rgba(255,255,255,.25); }
+.btn-primary { background: linear-gradient(110deg, rgba(13,83,210,.92), rgba(38,117,237,.82)); }
+.btn-primary-soft { background: rgba(237,244,255,.78); box-shadow: inset 0 1px rgba(255,255,255,.9); }
+.dash-op-detail { background: rgba(19,89,216,.88); }
+.hero-action { background: rgba(255,207,69,.92); }
+.whatsapp-button { background: rgba(255,255,255,.17); border-color: rgba(255,255,255,.38); box-shadow: inset 0 1px rgba(255,255,255,.22); }
+.detail-links a { background: rgba(21,88,213,.88); border: 1px solid rgba(145,194,255,.5); box-shadow: inset 0 1px rgba(255,255,255,.22); }
+.detail-links a.secondary-link { background: rgba(255,255,255,.72); border-color: rgba(219,228,242,.86); }

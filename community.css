@@ -25,3 +25,56 @@
 .community-import-panel{margin:-3px 0 24px}
 .community-import-panel .smart-import-format-help{margin-top:12px}
 @media(max-width:620px){.community-imported-post .community-post-description{font-size:11px;line-height:1.55}.community-imported-post .community-import-title{font-size:15px}.community-imported-post .community-import-image{max-height:210px;margin-bottom:10px}.community-imported-post .community-import-meta{font-size:8px}}
+
+
+/* Glass finish da comunidade — cartões de acção e barras sociais. */
+.community-composer,
+.community-post-card,
+.community-post-stats,
+.community-more-button,
+.community-contact-link,
+.community-comment-form input,
+.community-comment-form button {
+  background-clip: padding-box;
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+}
+
+.community-composer,
+.community-post-card {
+  background: rgba(255,255,255,.72);
+  border-color: rgba(218,227,241,.82);
+  box-shadow: 0 10px 25px rgba(23,56,101,.08), inset 0 1px rgba(255,255,255,.85);
+}
+
+.community-post-stats {
+  background: rgba(239,245,255,.58);
+  border-top-color: rgba(191,207,232,.72);
+}
+
+.community-social-action,
+.community-like-button,
+.community-comment-form button,
+.community-more-button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.community-social-action::before,
+.community-more-button::before,
+.community-comment-form button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255,255,255,.35), transparent 48%);
+  pointer-events: none;
+}
+
+.community-social-action:hover { background: rgba(255,255,255,.42); }
+.community-more-button { background: rgba(234,242,255,.75); border: 1px solid rgba(197,215,243,.84); box-shadow: inset 0 1px rgba(255,255,255,.8); }
+.community-contact-link.whatsapp { background: rgba(240,251,245,.72); border: 1px solid rgba(205,238,219,.72); }
+.community-contact-link.phone { background: rgba(243,247,255,.72); border: 1px solid rgba(209,222,246,.72); }
+.community-comment-form input { background: rgba(255,255,255,.78); border-color: rgba(214,225,239,.84); box-shadow: inset 0 1px rgba(255,255,255,.9); }
+.community-comment-form button { background: rgba(237,243,255,.82); border: 1px solid rgba(204,218,243,.78); box-shadow: inset 0 1px rgba(255,255,255,.8); }

@@ -172,3 +172,91 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* Cartão de acesso às oportunidades: aviso compacto para visitantes. */
 .access-gate-copy{text-align:center}.access-gate-copy .modal-brand{justify-content:center}.access-gate-copy h2{margin-top:16px}.access-gate-copy p{max-width:340px;margin-left:auto;margin-right:auto}.access-gate-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}.access-gate-actions .btn{width:100%;min-height:43px;padding-left:10px;padding-right:10px}
+
+
+/* Glass finish — barras e botões, sem alterar interacções. */
+.site-header,
+.main-nav,
+.trust-strip,
+.search-box,
+.filter-chip,
+.load-more,
+.btn,
+.icon-btn,
+.menu-toggle,
+.save-btn,
+.detail-btn,
+.source-3d-btn,
+.app-download-button,
+.modal-close,
+.home-contact-modal a {
+  border-color: rgba(255,255,255,.34);
+  background-clip: padding-box;
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+}
+
+.site-header {
+  background: linear-gradient(110deg, rgba(7,55,159,.88), rgba(8,87,233,.78));
+  border-bottom: 1px solid rgba(255,255,255,.2);
+  box-shadow: 0 8px 26px rgba(2,23,68,.18), inset 0 1px rgba(255,255,255,.13);
+}
+
+.search-box {
+  background: rgba(255,255,255,.82);
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 12px 32px rgba(4,22,67,.22), inset 0 1px rgba(255,255,255,.8);
+}
+
+.btn,
+.icon-btn,
+.menu-toggle,
+.filter-chip,
+.load-more,
+.save-btn,
+.detail-btn,
+.app-download-button,
+.home-contact-modal a {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn::before,
+.icon-btn::before,
+.menu-toggle::before,
+.filter-chip::before,
+.load-more::before,
+.save-btn::before,
+.detail-btn::before,
+.source-3d-btn::before,
+.app-download-button::before,
+.home-contact-modal a::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255,255,255,.28), transparent 42%);
+  pointer-events: none;
+}
+
+.btn-yellow { background: rgba(255,207,69,.9); border: 1px solid rgba(255,245,190,.75); box-shadow: 0 7px 19px rgba(255,202,58,.25), inset 0 1px rgba(255,255,255,.55); }
+.btn-outline-light { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.48); box-shadow: inset 0 1px rgba(255,255,255,.2); }
+.btn-ghost { background: rgba(238,243,255,.72); border: 1px solid rgba(255,255,255,.78); }
+.btn-outline-blue { background: rgba(255,255,255,.74); border-color: rgba(203,216,242,.82); box-shadow: inset 0 1px rgba(255,255,255,.9); }
+.icon-btn { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); box-shadow: inset 0 1px rgba(255,255,255,.22); }
+.menu-toggle { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.36); }
+.filter-chip { background: rgba(255,255,255,.72); border-color: rgba(210,220,239,.82); }
+.filter-chip.selected { background: rgba(10,87,237,.86); border-color: rgba(135,182,255,.7); box-shadow: 0 7px 18px rgba(7,85,229,.25), inset 0 1px rgba(255,255,255,.22); }
+.load-more { background: rgba(242,245,251,.76); border: 1px solid rgba(214,224,241,.8); box-shadow: inset 0 1px rgba(255,255,255,.7); }
+.save-btn { background: rgba(255,255,255,.7); border-color: rgba(218,227,242,.86); }
+.detail-btn { background: rgba(10,87,237,.86); border-color: rgba(129,180,255,.68); box-shadow: 0 6px 14px rgba(5,67,190,.2), inset 0 1px rgba(255,255,255,.22); }
+.source-3d-btn { background: linear-gradient(145deg, rgba(39,116,242,.92), rgba(6,66,189,.88) 72%); border-color: rgba(150,198,255,.58); box-shadow: 0 5px 0 rgba(6,44,128,.82), 0 10px 18px rgba(6,66,189,.25), inset 0 1px rgba(255,255,255,.27); }
+.app-download-button { background: rgba(255,255,255,.82); border-color: rgba(220,230,245,.9); box-shadow: 0 8px 20px rgba(3,26,75,.18), inset 0 1px rgba(255,255,255,.95); }
+.modal-close { background: rgba(239,243,250,.82); border: 1px solid rgba(255,255,255,.9); }
+
+@supports not ((backdrop-filter: blur(1px))) {
+  .site-header { background: #0751d0; }
+  .search-box,.btn-outline-blue,.filter-chip,.load-more,.save-btn,.app-download-button { background: #fff; }
+  .btn-outline-light,.icon-btn,.menu-toggle { background: #2467d9; }
+}
