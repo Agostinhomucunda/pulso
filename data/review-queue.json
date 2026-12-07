@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T07:37:45.635139+00:00",
+  "generated_at": "2026-12-07T08:25:33.526518+00:00",
   "items": [
     {
       "id": "auto-4db8075d747041934036",
@@ -76,6 +76,16 @@
       "source_id": "us-embassy-luanda",
       "url": "https://ao.usembassy.gov/feed/",
       "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source_id": "angola-government",
+      "url": "https://governo.gov.ao/",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "source_id": "angola-government",
+      "url": "https://governo.gov.ao/noticias/",
+      "error": "HTTP Error 429: Too Many Requests"
     }
   ]
 }
