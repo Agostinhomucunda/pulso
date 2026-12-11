@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T22:56:45.738951+00:00",
+  "generated_at": "2026-12-11T15:17:35.522145+00:00",
   "items": [
     {
       "id": "auto-8b6b1e5845dc1ab1df9c",
@@ -25,9 +25,9 @@
     },
     {
       "id": "auto-eff3c897c327d6d2a0ca",
-      "title": "\"Formação e qualidade dos dados são factores-chave para a implementação da inteligência artificial na economia angolana\"",
-      "public_summary": "\"Formação e qualidade dos dados são factores-chave para a implementação da inteligência artificial na economia angolana\"",
-      "category": "training",
+      "title": "Dívida e acções empurram bolsa para o maior volume de negócios de sempre",
+      "public_summary": "Dívida e acções empurram bolsa para o maior volume de negócios de sempre",
+      "category": "scholarship",
       "sector": "",
       "province": "Angola",
       "municipality": "",
@@ -61,6 +61,11 @@
       "source_id": "angop",
       "url": "https://angop.ao/sitemap.xml/",
       "error": "[Errno 104] Connection reset by peer"
+    },
+    {
+      "source_id": "jornal-de-angola",
+      "url": "https://jornaldeangola.ao/noticias/3/sociedade",
+      "error": "The read operation timed out"
     },
     {
       "source_id": "us-embassy-luanda",
