@@ -1,28 +1,6 @@
 {
-  "generated_at": "2026-12-13T04:35:44.326456+00:00",
+  "generated_at": "2026-12-14T14:21:28.523337+00:00",
   "items": [
-    {
-      "id": "auto-8b6b1e5845dc1ab1df9c",
-      "title": "Manuel Homem, a nova geração do MPLA chega à corrida presidencial Com 47 anos acabados de completar, o actual ministro do Interior foi escolhido para encabeçar a lista do MPLA às e",
-      "public_summary": "Manuel Homem, a nova geração do MPLA chega à corrida presidencial Com 47 anos acabados de completar, o actual ministro do Interior foi escolhido para encabeçar a lista do MPLA às eleições gerais de Agosto de 2027. Nascido depois da independência, engenheiro informático de formação, pertence a uma nova geração de políticos angolanos, mas apresenta já um percu",
-      "category": "training",
-      "sector": "",
-      "province": "Angola",
-      "municipality": "",
-      "vacancies": null,
-      "application_deadline": null,
-      "published_at": null,
-      "source_name": "Expansão",
-      "source_url": "https://www.expansao.co.ao/angola/detalhe/manuel-homem-a-nova-geracao-do-mpla-chega-a-corrida-presidencial-76595.html",
-      "application_url": "https://www.expansao.co.ao/angola/detalhe/manuel-homem-a-nova-geracao-do-mpla-chega-a-corrida-presidencial-76595.html",
-      "organization": {
-        "name": "Expansão",
-        "official_website": "https://www.expansao.co.ao"
-      },
-      "source_id": "expansao",
-      "collection_method": "automatic",
-      "verification_status": "pending_review"
-    },
     {
       "id": "auto-eff3c897c327d6d2a0ca",
       "title": "Dívida e acções empurram bolsa para o maior volume de negócios de sempre",
@@ -63,6 +41,11 @@
       "error": "[Errno 104] Connection reset by peer"
     },
     {
+      "source_id": "jornal-de-angola",
+      "url": "https://jornaldeangola.ao/pesquisar/?q=emprego",
+      "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+    },
+    {
       "source_id": "us-embassy-luanda",
       "url": "https://ao.usembassy.gov/pt/job-opportunities-pt/",
       "error": "HTTP Error 403: Forbidden"
@@ -76,16 +59,6 @@
       "source_id": "us-embassy-luanda",
       "url": "https://ao.usembassy.gov/feed/",
       "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "source_id": "german-embassy-luanda",
-      "url": "https://luanda.diplo.de/ao-pt/ueber-uns/jobs",
-      "error": "HTTP Error 400: Bad Request"
-    },
-    {
-      "source_id": "german-embassy-luanda",
-      "url": "https://luanda.diplo.de/ao-pt/ueber-uns/seite-stellenangebote-877978",
-      "error": "HTTP Error 400: Bad Request"
     }
   ]
 }

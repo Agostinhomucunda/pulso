@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-19T13:23:17.172862+00:00",
+  "generated_at": "2026-12-14T14:21:28.523337+00:00",
   "source_count": 11,
   "opportunities": [
     {
@@ -69,28 +69,6 @@
       "verification_status": "verified"
     },
     {
-      "id": "auto-1a610516c3b24991b40b",
-      "title": "Comunicado sobre publicação da lista de classificação provisória do teste psicotécnico C.P – MINPLAN",
-      "public_summary": "Fonte: DTI. Clique aqui para aceder a lista de classificação provisória do teste psicotécnico do concurso publico de ingresso externo ao Ministério do Planeamento.",
-      "category": "public_competition",
-      "sector": "",
-      "province": "Angola",
-      "municipality": "",
-      "vacancies": null,
-      "application_deadline": null,
-      "published_at": null,
-      "source_name": "ENAPP — Escola Nacional de Administração e Políticas Públicas",
-      "source_url": "https://enapp.gov.ao/comunicado-sobre-publicacao-da-lista-definitiva-dos-candidatos-admitidos-e-excluidos-ao-c-p-minplan.htm",
-      "application_url": "https://enapp.gov.ao/comunicado-sobre-publicacao-da-lista-definitiva-dos-candidatos-admitidos-e-excluidos-ao-c-p-minplan.htm",
-      "organization": {
-        "name": "ENAPP — Escola Nacional de Administração e Políticas Públicas",
-        "official_website": "https://enapp.gov.ao"
-      },
-      "source_id": "enapp",
-      "collection_method": "automatic",
-      "verification_status": "verified"
-    },
-    {
       "id": "auto-1871b4f559a1c9e92488",
       "title": "Comunicado sobre a publicação da lista de classificação provisória do teste psicotécnico, CP – INCA",
       "public_summary": "Clique aqui para aceder a lista de classificação provisória do teste psicotécnico do concurso publico de ingresso externo ao Instituto Nacional do Café. Fonte: DTI.",
@@ -104,28 +82,6 @@
       "source_name": "ENAPP — Escola Nacional de Administração e Políticas Públicas",
       "source_url": "https://enapp.gov.ao/comunicado-sobre-a-publicacao-da-lista-de-classificacao-provisoria-do-teste-psicotecnico-cp-inca.htm",
       "application_url": "https://enapp.gov.ao/comunicado-sobre-a-publicacao-da-lista-de-classificacao-provisoria-do-teste-psicotecnico-cp-inca.htm",
-      "organization": {
-        "name": "ENAPP — Escola Nacional de Administração e Políticas Públicas",
-        "official_website": "https://enapp.gov.ao"
-      },
-      "source_id": "enapp",
-      "collection_method": "automatic",
-      "verification_status": "verified"
-    },
-    {
-      "id": "auto-8f0d88b26528f1695e6b",
-      "title": "Abertura de Concurso Público de Ingresso Externo para o Ministério do Turismo",
-      "public_summary": "Fonte: DTI.",
-      "category": "public_competition",
-      "sector": "",
-      "province": "Angola",
-      "municipality": "",
-      "vacancies": null,
-      "application_deadline": null,
-      "published_at": null,
-      "source_name": "ENAPP — Escola Nacional de Administração e Políticas Públicas",
-      "source_url": "https://enapp.gov.ao/abertura-de-concurso-publico-de-ingresso-externo-para-o-ministerio-do-turismo.htm",
-      "application_url": "https://enapp.gov.ao/abertura-de-concurso-publico-de-ingresso-externo-para-o-ministerio-do-turismo.htm",
       "organization": {
         "name": "ENAPP — Escola Nacional de Administração e Políticas Públicas",
         "official_website": "https://enapp.gov.ao"
