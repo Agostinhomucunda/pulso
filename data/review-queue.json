@@ -1,29 +1,6 @@
 {
-  "generated_at": "2026-12-14T14:21:28.523337+00:00",
-  "items": [
-    {
-      "id": "auto-eff3c897c327d6d2a0ca",
-      "title": "Dívida e acções empurram bolsa para o maior volume de negócios de sempre",
-      "public_summary": "Dívida e acções empurram bolsa para o maior volume de negócios de sempre",
-      "category": "scholarship",
-      "sector": "",
-      "province": "Angola",
-      "municipality": "",
-      "vacancies": null,
-      "application_deadline": null,
-      "published_at": null,
-      "source_name": "Expansão",
-      "source_url": "https://expansao.co.ao/google_news.ashx",
-      "application_url": "https://expansao.co.ao/google_news.ashx",
-      "organization": {
-        "name": "Expansão",
-        "official_website": "https://expansao.co.ao"
-      },
-      "source_id": "expansao",
-      "collection_method": "automatic",
-      "verification_status": "pending_review"
-    }
-  ],
+  "generated_at": "2026-12-15T14:02:18.521009+00:00",
+  "items": [],
   "errors": [
     {
       "source_id": "angop",
@@ -39,11 +16,6 @@
       "source_id": "angop",
       "url": "https://angop.ao/sitemap.xml/",
       "error": "[Errno 104] Connection reset by peer"
-    },
-    {
-      "source_id": "jornal-de-angola",
-      "url": "https://jornaldeangola.ao/pesquisar/?q=emprego",
-      "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
     },
     {
       "source_id": "us-embassy-luanda",
