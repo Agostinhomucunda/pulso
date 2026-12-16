@@ -1,6 +1,29 @@
 {
-  "generated_at": "2026-12-16T08:40:49.430692+00:00",
-  "items": [],
+  "generated_at": "2026-12-16T21:09:43.371697+00:00",
+  "items": [
+    {
+      "id": "auto-a7ec7ae73fc6679942b1",
+      "title": "Bolsas Bem-Vindo à universidades.ao Damo-vos as boas-vindass ao portal universidades.ao 11 Jul 2025 universidades.ao",
+      "public_summary": "Bolsas Bem-Vindo à universidades.ao Damo-vos as boas-vindass ao portal universidades.ao 11 Jul 2025 universidades.ao",
+      "category": "scholarship",
+      "sector": "",
+      "province": "Angola",
+      "municipality": "",
+      "vacancies": null,
+      "application_deadline": null,
+      "published_at": null,
+      "source_name": "Universidades.ao",
+      "source_url": "https://universidades.ao/eventos/noticias/bem-vindo-a-universidadesao",
+      "application_url": "https://universidades.ao/eventos/noticias/bem-vindo-a-universidadesao",
+      "organization": {
+        "name": "Universidades.ao",
+        "official_website": "https://universidades.ao"
+      },
+      "source_id": "universidades-ao",
+      "collection_method": "automatic",
+      "verification_status": "pending_review"
+    }
+  ],
   "errors": [
     {
       "source_id": "angop",
@@ -18,14 +41,19 @@
       "error": "[Errno 104] Connection reset by peer"
     },
     {
-      "source_id": "jornal-de-angola",
-      "url": "https://jornaldeangola.ao/pesquisar/?q=emprego",
-      "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+      "source_id": "us-embassy-luanda",
+      "url": "https://ao.usembassy.gov/pt/job-opportunities-pt/",
+      "error": "HTTP Error 403: Forbidden"
     },
     {
-      "source_id": "jornal-de-angola",
-      "url": "https://jornaldeangola.ao/pesquisar/?q=concurso%20p%C3%BAblico",
-      "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+      "source_id": "us-embassy-luanda",
+      "url": "https://ao.usembassy.gov/pt/education-pt/oportunidades-de-financiamento/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source_id": "us-embassy-luanda",
+      "url": "https://ao.usembassy.gov/feed/",
+      "error": "HTTP Error 403: Forbidden"
     }
   ]
 }
