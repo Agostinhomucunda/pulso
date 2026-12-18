@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T05:31:17.178435+00:00",
+  "generated_at": "2026-12-18T12:55:13.949306+00:00",
   "items": [
     {
       "id": "auto-a7ec7ae73fc6679942b1",
@@ -39,11 +39,6 @@
       "source_id": "angop",
       "url": "https://angop.ao/sitemap.xml/",
       "error": "[Errno 104] Connection reset by peer"
-    },
-    {
-      "source_id": "jornal-de-angola",
-      "url": "https://jornaldeangola.ao/noticias/3/sociedade",
-      "error": "The read operation timed out"
     },
     {
       "source_id": "us-embassy-luanda",

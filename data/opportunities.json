@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T14:02:18.521009+00:00",
+  "generated_at": "2026-12-18T12:55:13.949306+00:00",
   "source_count": 11,
   "opportunities": [
     {
@@ -16,28 +16,6 @@
       "source_name": "ENAPP — Escola Nacional de Administração e Políticas Públicas",
       "source_url": "https://enapp.gov.ao/enapp-realiza-20-concursos-publicos-desde-2020-e-integra-3-692-novos-funcionarios-na-administracao-publica.htm",
       "application_url": "https://enapp.gov.ao/enapp-realiza-20-concursos-publicos-desde-2020-e-integra-3-692-novos-funcionarios-na-administracao-publica.htm",
-      "organization": {
-        "name": "ENAPP — Escola Nacional de Administração e Políticas Públicas",
-        "official_website": "https://enapp.gov.ao"
-      },
-      "source_id": "enapp",
-      "collection_method": "automatic",
-      "verification_status": "verified"
-    },
-    {
-      "id": "auto-1c18df96b89f3e5be699",
-      "title": "ENAPP acolhe 25 Estagiários no âmbito do Projecto Jovem+",
-      "public_summary": "A Escola Nacional de Administração e Políticas Públicas (ENAPP) acolheu no dia 6 de Novembro de 2026, 25 estagiários, no âmbito do Projecto Jovem+, uma iniciativa promovida pelo Instituto Nacional de Emprego e Formação Profissional- INEFOP, que visa promover a inserção dos jovens no mercado de trabalho, através da aquisição de experiência profissional e do [",
-      "category": "employment",
-      "sector": "",
-      "province": "Angola",
-      "municipality": "",
-      "vacancies": null,
-      "application_deadline": null,
-      "published_at": null,
-      "source_name": "ENAPP — Escola Nacional de Administração e Políticas Públicas",
-      "source_url": "https://enapp.gov.ao/enapp-acolhe-25-estagiarios-no-ambito-do-projecto-jovem.htm",
-      "application_url": "https://enapp.gov.ao/enapp-acolhe-25-estagiarios-no-ambito-do-projecto-jovem.htm",
       "organization": {
         "name": "ENAPP — Escola Nacional de Administração e Políticas Públicas",
         "official_website": "https://enapp.gov.ao"
