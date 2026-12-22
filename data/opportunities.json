@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T12:55:13.949306+00:00",
+  "generated_at": "2026-12-22T14:13:09.054244+00:00",
   "source_count": 11,
   "opportunities": [
     {
@@ -38,6 +38,28 @@
       "source_name": "ENAPP — Escola Nacional de Administração e Políticas Públicas",
       "source_url": "https://enapp.gov.ao/comunicado-sobre-a-publicacao-da-lista-de-classificacao-provisoria-do-teste-psicotecnico-cp-inca.htm",
       "application_url": "https://enapp.gov.ao/comunicado-sobre-a-publicacao-da-lista-de-classificacao-provisoria-do-teste-psicotecnico-cp-inca.htm",
+      "organization": {
+        "name": "ENAPP — Escola Nacional de Administração e Políticas Públicas",
+        "official_website": "https://enapp.gov.ao"
+      },
+      "source_id": "enapp",
+      "collection_method": "automatic",
+      "verification_status": "verified"
+    },
+    {
+      "id": "auto-564183a636476aab8c99",
+      "title": "Comunicado sobre a prorrogação do prazo de avaliação das candidaturas CP-MINTUR",
+      "public_summary": "Comunicado sobre a prorrogação do prazo de avaliação das candidaturas CP-MINTUR",
+      "category": "employment",
+      "sector": "",
+      "province": "Angola",
+      "municipality": "",
+      "vacancies": null,
+      "application_deadline": null,
+      "published_at": null,
+      "source_name": "ENAPP — Escola Nacional de Administração e Políticas Públicas",
+      "source_url": "https://enapp.gov.ao/comunicado-sobre-a-prorrogacao-do-prazo-de-avaliacao-das-candidaturas-cp-mintur.htm",
+      "application_url": "https://enapp.gov.ao/comunicado-sobre-a-prorrogacao-do-prazo-de-avaliacao-das-candidaturas-cp-mintur.htm",
       "organization": {
         "name": "ENAPP — Escola Nacional de Administração e Políticas Públicas",
         "official_website": "https://enapp.gov.ao"
