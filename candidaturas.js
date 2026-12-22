@@ -1,5 +1,6 @@
 import { LOCALITIES_BY_PROVINCE } from './candidaturas-localidades.js';
 import { CLINICS_BY_PROVINCE } from './candidaturas-clinicas.js';
+import { EDUCATION_BY_PROVINCE } from './candidaturas-educacao.js';
 
 const PROVINCES = [
   'Bengo', 'Benguela', 'Bié', 'Cabinda', 'Cuando', 'Cubango', 'Cuanza Norte',
@@ -27,23 +28,26 @@ function localityOptions(province) {
   return ['<option value="">Escolhe o bairro ou localidade</option>', ...localities.map(locality => `<option value="${escapeHtml(locality)}">${escapeHtml(locality)}</option>`)].join('');
 }
 
-function clinicCards(province, locality = '') {
-  const clinics = CLINICS_BY_PROVINCE[province] || [];
-  if (!clinics.length) {
-    return `<div class="candidaturas-empty-state"><span class="candidaturas-empty-icon" aria-hidden="true">+</span><strong>Ainda não há clínicas disponíveis</strong><p>Estamos a confirmar as instituições desta província para apresentar oportunidades reais.</p></div>`;
+function institutionCards(province, locality = '', category = 'all') {
+  const health = (CLINICS_BY_PROVINCE[province] || []).map(([name, place, image]) => ({ name, place, image, category: 'Saúde' }));
+  const education = (EDUCATION_BY_PROVINCE[province] || []).map(([name, place, image]) => ({ name, place, image, category: 'Educação' }));
+  const institutions = [...health, ...education];
+  if (!institutions.length) {
+    return `<div class="candidaturas-empty-state"><span class="candidaturas-empty-icon" aria-hidden="true">+</span><strong>Ainda não há instituições disponíveis</strong><p>Estamos a confirmar as instituições desta província para apresentar oportunidades reais.</p></div>`;
   }
-  const filtered = locality ? clinics.filter(([, place]) => place === locality) : clinics;
-  const visibleClinics = filtered.length ? filtered : clinics;
-  return visibleClinics.map(([name, place, image], index) => `
+  const byCategory = category === 'all' ? institutions : institutions.filter(institution => institution.category === category);
+  const byLocality = locality ? byCategory.filter(institution => institution.place === locality) : byCategory;
+  const visibleInstitutions = byLocality.length ? byLocality : byCategory;
+  return visibleInstitutions.map(({ name, place, image, category: institutionCategory }, index) => `
     <article class="candidaturas-clinic-card">
       <div class="candidaturas-clinic-photo"><img src="${escapeHtml(image)}" alt="Imagem de referência de ${escapeHtml(name)}" loading="lazy"><span class="candidaturas-clinic-rank">#${index + 1}</span></div>
       <div class="candidaturas-clinic-body">
-        <span class="candidaturas-clinic-type">CLÍNICA · ${escapeHtml(province)}</span>
+        <span class="candidaturas-clinic-type">${escapeHtml(institutionCategory)} · ${escapeHtml(province)}</span>
         <h3>${escapeHtml(name)}</h3>
         <p class="candidaturas-clinic-location">${escapeHtml(place)}</p>
         <div class="candidaturas-clinic-rating" aria-label="Classificação de 4 em 5">★★★★<span>★</span></div>
         <div class="candidaturas-clinic-vacancies"><span>Vagas disponíveis</span><strong>Indisponível por enquanto</strong></div>
-        <button class="candidaturas-clinic-apply" type="button" data-clinic-name="${escapeHtml(name)}">Enviar candidatura</button>
+        <button class="candidaturas-clinic-apply" type="button" data-institution-name="${escapeHtml(name)}">Enviar candidatura</button>
       </div>
     </article>`).join('');
 }
@@ -70,7 +74,7 @@ function renderEmployment() {
       <label>Bairro / localidade<select id="candidaturasDistrict" disabled><option value="">Escolhe primeiro a província</option></select></label>
     </div>
     <div class="candidaturas-note">A lista apresenta bairros, distritos e municípios disponíveis publicamente para a província escolhida. Escolhe uma localidade para filtrar as clínicas ou continua para ver todas as instituições recebidas.</div>
-    <button class="candidaturas-primary" type="button" data-candidaturas-clinics disabled>Ver clínicas</button>`;
+    <button class="candidaturas-primary" type="button" data-candidaturas-clinics disabled>Ver instituições</button>`;
 
   const province = content.querySelector('#candidaturasProvince');
   const district = content.querySelector('#candidaturasDistrict');
@@ -85,12 +89,18 @@ function renderEmployment() {
 }
 
 function renderClinics(province, locality = '') {
+  const category = window.__pulsoClinicCategory || 'all';
   content.innerHTML = `
     <button class="candidaturas-back" type="button" data-candidaturas-back>Voltar</button>
     <span class="candidaturas-kicker">CANDIDATURA · EMPREGO</span>
     <h2 id="candidaturasTitle">Instituições disponíveis</h2>
-    <p>Escolhe uma clínica para veres o estado actual das vagas e iniciares a candidatura.</p>
-    <div class="candidaturas-clinic-grid">${clinicCards(province, locality)}</div>`;
+    <p>Consulta instituições de Saúde e Educação — incluindo ensino primário e várias áreas de docência — e filtra o sector que procuras.</p>
+    <div class="candidaturas-institution-filters" role="group" aria-label="Filtrar instituições">
+      <button type="button" class="${category === 'all' ? 'is-active' : ''}" data-institution-filter="all">Todas</button>
+      <button type="button" class="${category === 'Saúde' ? 'is-active' : ''}" data-institution-filter="Saúde">Saúde</button>
+      <button type="button" class="${category === 'Educação' ? 'is-active' : ''}" data-institution-filter="Educação">Educação</button>
+    </div>
+    <div class="candidaturas-clinic-grid">${institutionCards(province, locality, category)}</div>`;
 }
 
 function renderApplicationNotice(clinicName) {
@@ -162,7 +172,12 @@ content?.addEventListener('click', event => {
     window.__pulsoClinicLocality = content.querySelector('#candidaturasDistrict')?.value || '';
     render('clinics');
   }
-  const clinicButton = event.target.closest('[data-clinic-name]');
+  const filterButton = event.target.closest('[data-institution-filter]');
+  if (filterButton) {
+    window.__pulsoClinicCategory = filterButton.dataset.institutionFilter || 'all';
+    render('clinics');
+  }
+  const clinicButton = event.target.closest('[data-institution-name]');
   if (clinicButton) {
     window.__pulsoClinicName = clinicButton.dataset.clinicName || '';
     render('application');
