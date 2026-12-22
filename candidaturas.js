@@ -1,3 +1,5 @@
+import { LOCALITIES_BY_PROVINCE } from './candidaturas-localidades.js';
+
 const PROVINCES = [
   'Bengo', 'Benguela', 'Bié', 'Cabinda', 'Cuando', 'Cubango', 'Cuanza Norte',
   'Cuanza Sul', 'Cunene', 'Huambo', 'Huíla', 'Icolo e Bengo', 'Luanda',
@@ -19,49 +21,54 @@ function provinceOptions(selected = '') {
   return ['<option value="">Escolhe a província</option>', ...PROVINCES.map(province => `<option value="${escapeHtml(province)}"${province === selected ? ' selected' : ''}>${escapeHtml(province)}</option>`)].join('');
 }
 
+function localityOptions(province) {
+  const localities = LOCALITIES_BY_PROVINCE[province] || [];
+  return ['<option value="">Escolhe o bairro ou localidade</option>', ...localities.map(locality => `<option value="${escapeHtml(locality)}">${escapeHtml(locality)}</option>`)].join('');
+}
+
 function renderRoot() {
   content.innerHTML = `
     <span class="candidaturas-kicker">PULSO · CANDIDATURAS</span>
     <h2 id="candidaturasTitle">Que tipo de candidatura procuras?</h2>
     <p>Escolhe uma opção para começarmos a preparar o teu caminho. Esta área está a ser construída para ti.</p>
     <div class="candidaturas-choice-grid">
-      <button class="candidaturas-choice candidaturas-choice--employment" type="button" data-candidaturas-step="employment"><span class="candidaturas-choice-icon">▰</span><strong>Emprego</strong><small>Procura por província e bairro.</small><span class="candidaturas-choice-arrow">→</span></button>
-      <button class="candidaturas-choice candidaturas-choice--scholarship" type="button" data-candidaturas-step="scholarship"><span class="candidaturas-choice-icon">◇</span><strong>Bolsa</strong><small>Escolhe entre bolsa interna ou externa.</small><span class="candidaturas-choice-arrow">→</span></button>
+      <button class="candidaturas-choice candidaturas-choice--employment" type="button" data-candidaturas-step="employment"><span class="candidaturas-choice-icon"><img src="assets/logos/employment-3d.png" alt=""></span><strong>Emprego</strong><small>Procura por província e bairro.</small></button>
+      <button class="candidaturas-choice candidaturas-choice--scholarship" type="button" data-candidaturas-step="scholarship"><span class="candidaturas-choice-icon"><img src="assets/logos/scholarship-3d.png" alt=""></span><strong>Bolsa</strong><small>Escolhe entre bolsa interna ou externa.</small></button>
     </div>`;
 }
 
 function renderEmployment() {
   content.innerHTML = `
-    <button class="candidaturas-back" type="button" data-candidaturas-back>← Voltar</button>
+    <button class="candidaturas-back" type="button" data-candidaturas-back>Voltar</button>
     <span class="candidaturas-kicker">CANDIDATURA · EMPREGO</span>
     <h2 id="candidaturasTitle">Onde procuras emprego?</h2>
-    <p>Primeiro escolhe a província e depois o bairro. A pesquisa de oportunidades será activada numa próxima fase.</p>
+    <p>Primeiro escolhe a província e depois o bairro ou localidade.</p>
     <div class="candidaturas-form-grid">
       <label>Província<select id="candidaturasProvince">${provinceOptions()}</select></label>
-      <label>Bairro<select id="candidaturasDistrict" disabled><option value="">Escolhe primeiro a província</option></select></label>
+      <label>Bairro / localidade<select id="candidaturasDistrict" disabled><option value="">Escolhe primeiro a província</option></select></label>
     </div>
-    <div class="candidaturas-note">A lista completa de bairros de cada província será ligada quando a área de candidaturas for activada.</div>
-    <button class="candidaturas-primary" type="button" data-candidaturas-soon>Continuar <span>→</span></button>`;
+    <div class="candidaturas-note">A lista apresenta bairros, distritos e municípios disponíveis publicamente para a província escolhida. Será refinada quando a candidatura for activada.</div>
+    <button class="candidaturas-primary" type="button" data-candidaturas-soon>Continuar</button>`;
 
   const province = content.querySelector('#candidaturasProvince');
   const district = content.querySelector('#candidaturasDistrict');
   province.addEventListener('change', () => {
     district.disabled = !province.value;
     district.innerHTML = province.value
-      ? '<option value="">Escolhe o bairro</option><option value="all">Todos os bairros</option>'
+      ? localityOptions(province.value)
       : '<option value="">Escolhe primeiro a província</option>';
   });
 }
 
 function renderScholarship() {
   content.innerHTML = `
-    <button class="candidaturas-back" type="button" data-candidaturas-back>← Voltar</button>
+    <button class="candidaturas-back" type="button" data-candidaturas-back>Voltar</button>
     <span class="candidaturas-kicker">CANDIDATURA · BOLSA</span>
     <h2 id="candidaturasTitle">Que tipo de bolsa procuras?</h2>
     <p>Escolhe a origem da bolsa para prepararmos a pesquisa certa.</p>
     <div class="candidaturas-choice-grid candidaturas-choice-grid--stacked">
-      <button class="candidaturas-choice" type="button" data-candidaturas-soon><span class="candidaturas-choice-icon">◆</span><strong>Bolsa interna</strong><small>Oportunidades de estudo dentro de Angola.</small><span class="candidaturas-choice-arrow">→</span></button>
-      <button class="candidaturas-choice" type="button" data-candidaturas-soon><span class="candidaturas-choice-icon">↗</span><strong>Bolsa externa</strong><small>Oportunidades de estudo fora de Angola.</small><span class="candidaturas-choice-arrow">→</span></button>
+      <button class="candidaturas-choice" type="button" data-candidaturas-soon><span class="candidaturas-choice-icon"><img src="assets/logos/scholarship-3d.png" alt=""></span><strong>Bolsa interna</strong><small>Oportunidades de estudo dentro de Angola.</small></button>
+      <button class="candidaturas-choice" type="button" data-candidaturas-soon><span class="candidaturas-choice-icon"><img src="assets/logos/scholarship-3d.png" alt=""></span><strong>Bolsa externa</strong><small>Oportunidades de estudo fora de Angola.</small></button>
     </div>`;
 }
 
