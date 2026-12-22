@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="pulso-dialogs.css?v=20261125-01">
   <link rel="stylesheet" href="automation.css?v=20261120-20">
   <link rel="stylesheet" href="whatsapp-alerts.css?v=20261129-03">
+  <link rel="stylesheet" href="candidaturas.css?v=20261222-01">
   <script type="module" src="dashboard.js?v=20261126-06"></script>
   <script type="module" src="whatsapp-alerts.js?v=20261126-01"></script>
   <link rel="manifest" href="./manifest.webmanifest?v=20261121-07">
@@ -101,7 +102,7 @@
       <section class="dash-view" data-panel="overview" hidden>
         <div class="dashboard-hero">
           <div class="dashboard-hero-glow"></div><div class="dashboard-hero-orbit orbit-a"></div><div class="dashboard-hero-orbit orbit-b"></div><video class="pulso-device-video dashboard-device-video" src="assets/video/pulso-laptop.webm?v=20261120-17" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-          <div class="dash-hero-copy"><span class="hero-overline"><span class="dash-live-dot"></span> O TEU PAINEL PULSO</span><h1 id="welcomeHeading">Olá. O teu próximo passo começa aqui.</h1><p>Acompanha oportunidades confirmadas, organiza a tua procura e recebe alertas que fazem sentido para ti.</p><button class="hero-action" type="button" data-view="opportunities">Explorar oportunidades <span>→</span></button></div>
+          <div class="dash-hero-copy"><span class="hero-overline"><span class="dash-live-dot"></span> O TEU PAINEL PULSO</span><h1 id="welcomeHeading">Olá. O teu próximo passo começa aqui.</h1><p>Acompanha oportunidades confirmadas, organiza a tua procura e recebe alertas que fazem sentido para ti.</p><button class="hero-action" type="button" data-view="opportunities">Explorar oportunidades <span>→</span></button><button class="candidaturas-hero-button candidaturas-dashboard-button" type="button" data-open-candidaturas>Candidaturas <span>→</span></button></div>
           <div class="hero-depth-card hero-depth-front"><span>O teu caminho</span><b>Mais foco.<br><em>Mais possibilidades.</em></b><small>Informação com fonte e contexto.</small></div>
           <div class="hero-depth-card hero-depth-back" aria-hidden="true"><span>P·</span></div>
           <div class="hero-hero-mark" aria-hidden="true">P<span>·</span></div>
@@ -311,7 +312,9 @@
 
   <dialog class="opportunity-dialog" id="opportunityDialog" aria-labelledby="detailTitle"><button class="detail-close" id="detailClose" type="button" aria-label="Fechar detalhe">×</button><div id="opportunityDetail"></div></dialog>
   <dialog class="tutorial-dialog" id="tutorialDialog" aria-labelledby="tutorialDialogTitle"><button class="tutorial-close" id="tutorialClose" type="button" aria-label="Fechar tutorial">×</button><div class="tutorial-dialog-inner"><span class="section-kicker">GUIA PULSO</span><h2 id="tutorialDialogTitle">Como usar o PULSO</h2><p>Assiste ao tutorial directamente no dashboard.</p><div class="tutorial-embed"><iframe id="tutorialPlayer" src="about:blank" title="PULSO AO | plataforma de oportunidades para Angolanos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div></dialog>
+  <dialog class="candidaturas-dialog" id="candidaturasDialog" aria-labelledby="candidaturasTitle"><button class="candidaturas-dialog-close" id="candidaturasClose" type="button" aria-label="Fechar candidaturas">×</button><div class="candidaturas-content" id="candidaturasContent"></div></dialog>
   <div class="dash-toast" id="dashboardToast" role="status" aria-live="polite"></div>
   <script src="./pwa.js?v=20261125-01" defer></script>
+  <script type="module" src="candidaturas.js?v=20261222-01"></script>
 </body>
 </html>

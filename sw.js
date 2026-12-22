@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pulso-shell-v22';
+const CACHE_NAME = 'pulso-shell-v23';
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
   'index.html',
@@ -23,6 +23,8 @@ const CORE_FILES = [
   'whatsapp-alerts.js',
   'organizational-dashboard.js',
   'organizational-dashboard.css',
+  'candidaturas.css',
+  'candidaturas.js',
   'parceiro-dashboard.html',
   'empresa-dashboard.html',
   'supabase-config.js',
