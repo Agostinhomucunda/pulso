@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pulso-shell-v24';
+const CACHE_NAME = 'pulso-shell-v25';
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
   'index.html',
@@ -26,6 +26,7 @@ const CORE_FILES = [
   'candidaturas.css',
   'candidaturas.js',
   'candidaturas-localidades.js',
+  'candidaturas-clinicas.js',
   'parceiro-dashboard.html',
   'empresa-dashboard.html',
   'supabase-config.js',
@@ -34,7 +35,11 @@ const CORE_FILES = [
   'assets/pulso-mark-3d-small.png',
   'assets/pulso-logo-test.png',
   'assets/whatsapp-alert-card.png',
-  'assets/luanda-hero.jpg'
+  'assets/luanda-hero.jpg',
+  'assets/clinics/huambo-medical-center.jpg',
+  'assets/clinics/luanda-healthcare.jpg',
+  'assets/clinics/angola-mother-child-hospital.jpg',
+  'assets/clinics/angola-healthcare-campus.png'
 ];
 const PAGE_FILES = new Set([
   'index.html',

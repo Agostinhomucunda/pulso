@@ -1,4 +1,5 @@
 import { LOCALITIES_BY_PROVINCE } from './candidaturas-localidades.js';
+import { CLINICS_BY_PROVINCE } from './candidaturas-clinicas.js';
 
 const PROVINCES = [
   'Bengo', 'Benguela', 'Bié', 'Cabinda', 'Cuando', 'Cubango', 'Cuanza Norte',
@@ -26,6 +27,27 @@ function localityOptions(province) {
   return ['<option value="">Escolhe o bairro ou localidade</option>', ...localities.map(locality => `<option value="${escapeHtml(locality)}">${escapeHtml(locality)}</option>`)].join('');
 }
 
+function clinicCards(province, locality = '') {
+  const clinics = CLINICS_BY_PROVINCE[province] || [];
+  if (!clinics.length) {
+    return `<div class="candidaturas-empty-state"><span class="candidaturas-empty-icon" aria-hidden="true">+</span><strong>Ainda não há clínicas disponíveis</strong><p>Estamos a confirmar as instituições desta província para apresentar oportunidades reais.</p></div>`;
+  }
+  const filtered = locality ? clinics.filter(([, place]) => place === locality) : clinics;
+  const visibleClinics = filtered.length ? filtered : clinics;
+  return visibleClinics.map(([name, place, image], index) => `
+    <article class="candidaturas-clinic-card">
+      <div class="candidaturas-clinic-photo"><img src="${escapeHtml(image)}" alt="Imagem de referência de ${escapeHtml(name)}" loading="lazy"><span class="candidaturas-clinic-rank">#${index + 1}</span></div>
+      <div class="candidaturas-clinic-body">
+        <span class="candidaturas-clinic-type">CLÍNICA · ${escapeHtml(province)}</span>
+        <h3>${escapeHtml(name)}</h3>
+        <p class="candidaturas-clinic-location">${escapeHtml(place)}</p>
+        <div class="candidaturas-clinic-rating" aria-label="Classificação de 4 em 5">★★★★<span>★</span></div>
+        <div class="candidaturas-clinic-vacancies"><span>Vagas disponíveis</span><strong>Indisponível por enquanto</strong></div>
+        <button class="candidaturas-clinic-apply" type="button" data-clinic-name="${escapeHtml(name)}">Enviar candidatura</button>
+      </div>
+    </article>`).join('');
+}
+
 function renderRoot() {
   content.innerHTML = `
     <span class="candidaturas-kicker">PULSO · CANDIDATURAS</span>
@@ -47,17 +69,40 @@ function renderEmployment() {
       <label>Província<select id="candidaturasProvince">${provinceOptions()}</select></label>
       <label>Bairro / localidade<select id="candidaturasDistrict" disabled><option value="">Escolhe primeiro a província</option></select></label>
     </div>
-    <div class="candidaturas-note">A lista apresenta bairros, distritos e municípios disponíveis publicamente para a província escolhida. Será refinada quando a candidatura for activada.</div>
-    <button class="candidaturas-primary" type="button" data-candidaturas-soon>Continuar</button>`;
+    <div class="candidaturas-note">A lista apresenta bairros, distritos e municípios disponíveis publicamente para a província escolhida. Escolhe uma localidade para filtrar as clínicas ou continua para ver todas as instituições recebidas.</div>
+    <button class="candidaturas-primary" type="button" data-candidaturas-clinics disabled>Ver clínicas</button>`;
 
   const province = content.querySelector('#candidaturasProvince');
   const district = content.querySelector('#candidaturasDistrict');
+  const continueButton = content.querySelector('[data-candidaturas-clinics]');
   province.addEventListener('change', () => {
     district.disabled = !province.value;
+    continueButton.disabled = !province.value;
     district.innerHTML = province.value
       ? localityOptions(province.value)
       : '<option value="">Escolhe primeiro a província</option>';
   });
+}
+
+function renderClinics(province, locality = '') {
+  content.innerHTML = `
+    <button class="candidaturas-back" type="button" data-candidaturas-back>Voltar</button>
+    <span class="candidaturas-kicker">CANDIDATURA · EMPREGO</span>
+    <h2 id="candidaturasTitle">Instituições disponíveis</h2>
+    <p>Escolhe uma clínica para veres o estado actual das vagas e iniciares a candidatura.</p>
+    <div class="candidaturas-clinic-grid">${clinicCards(province, locality)}</div>`;
+}
+
+function renderApplicationNotice(clinicName) {
+  content.innerHTML = `
+    <div class="candidaturas-soon-screen candidaturas-application-notice">
+      <span class="candidaturas-soon-lock" aria-hidden="true">✓</span>
+      <span class="candidaturas-kicker">CANDIDATURA · EMPREGO</span>
+      <h2 id="candidaturasTitle">Candidatura em preparação.</h2>
+      <p>Seleccionaste <strong>${escapeHtml(clinicName)}</strong>. As vagas e os requisitos ainda estão a ser confirmados pela instituição.</p>
+      <span class="candidaturas-soon-status">O botão de envio ficará activo assim que recebermos o número de vagas e os sectores disponíveis.</span>
+      <button class="candidaturas-primary" type="button" data-candidaturas-close>Fechar</button>
+    </div>`;
 }
 
 function renderScholarship() {
@@ -86,6 +131,8 @@ function renderSoon() {
 
 function render(step = 'root') {
   if (step === 'employment') renderEmployment();
+  else if (step === 'clinics') renderClinics(window.__pulsoClinicProvince || '', window.__pulsoClinicLocality || '');
+  else if (step === 'application') renderApplicationNotice(window.__pulsoClinicName || 'esta clínica');
   else if (step === 'scholarship') renderScholarship();
   else if (step === 'soon') renderSoon();
   else renderRoot();
@@ -110,6 +157,16 @@ content?.addEventListener('click', event => {
   const step = event.target.closest('[data-candidaturas-step]')?.dataset.candidaturasStep;
   if (step) render(step);
   if (event.target.closest('[data-candidaturas-back]')) render();
+  if (event.target.closest('[data-candidaturas-clinics]')) {
+    window.__pulsoClinicProvince = content.querySelector('#candidaturasProvince')?.value || '';
+    window.__pulsoClinicLocality = content.querySelector('#candidaturasDistrict')?.value || '';
+    render('clinics');
+  }
+  const clinicButton = event.target.closest('[data-clinic-name]');
+  if (clinicButton) {
+    window.__pulsoClinicName = clinicButton.dataset.clinicName || '';
+    render('application');
+  }
   if (event.target.closest('[data-candidaturas-soon]')) render('soon');
   if (event.target.closest('[data-candidaturas-close]')) closeCandidaturas();
 });
