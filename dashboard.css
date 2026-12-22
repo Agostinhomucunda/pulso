@@ -4,7 +4,7 @@
 .dashboard-body button,.dashboard-body input,.dashboard-body select{font:inherit}
 .dash-topbar{height:78px;position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(20px,4vw,62px);background:rgba(255,255,255,.94);border-bottom:1px solid #e7ecf5;backdrop-filter:blur(18px);box-shadow:0 8px 28px #0a28650b}
 .dash-brand{display:flex;align-items:center;gap:10px;min-width:200px;color:#0746c8}
-.dash-brand img{width:41px;height:41px;object-fit:contain;filter:drop-shadow(0 5px 8px #0750ce2c)}
+.dash-brand img{width:41px;height:41px;object-fit:cover;object-position:center;border-radius:12px;filter:drop-shadow(0 5px 8px #0750ce2c)}
 .dash-brand span{display:grid;line-height:1}
 .dash-brand strong{font:800 23px 'Manrope',sans-serif;letter-spacing:-1px;color:#1046ba}
 .dash-brand small{margin-top:5px;color:#7886a4;font-size:9px;font-weight:600}

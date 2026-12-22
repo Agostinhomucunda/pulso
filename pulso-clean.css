@@ -1,0 +1,223 @@
+/* PULSO — limpeza visual (v2)
+   Só aparência. Não altera estrutura funcional, ids nem scripts.
+   Carregado depois de styles.css, apenas no index.html.
+   Para voltar ao visual anterior: remover a linha <link> deste ficheiro no index.html. */
+
+:root{
+  --font:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --navy:#061a52;
+  --royal:#0a57ed;
+  --yellow:#ffcf45;
+  --ink:#14213d;
+  --muted:#5b6784;
+  --line:#e3e8f1;
+}
+
+/* ---------- Tipografia: uma só família, pesos e espaçamento normais ---------- */
+*{font-family:var(--font)!important}
+h1,h2,h3,.brand-copy strong,.modal h2{font-weight:700!important;letter-spacing:-.015em!important}
+body{font-size:16px;color:var(--ink)}
+
+/* ---------- Sem efeito vidro, sem brilho, sem elevação ao passar o rato ---------- */
+.site-header,.main-nav,.search-box,.filter-chip,.load-more,.btn,.icon-btn,.menu-toggle,
+.save-btn,.detail-btn,.source-3d-btn,.app-download-button,.modal-close,.home-contact-modal a,.quick-category{
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.btn::before,.icon-btn::before,.menu-toggle::before,.filter-chip::before,.load-more::before,
+.save-btn::before,.detail-btn::before,.source-3d-btn::before,.app-download-button::before,
+.home-contact-modal a::before{display:none!important}
+.btn:hover,.quick-category:hover,.premium-op-card:hover,.op-card:hover,.company-card:hover,
+.home-contact-card:hover,.app-download-button:hover,.source-3d-btn:hover,.source-3d-btn:active{transform:none!important}
+
+/* ---------- Cabeçalho ---------- */
+.site-header{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.1);box-shadow:none}
+.site-header .brand img{background:none;border-radius:10px;padding:0;box-shadow:none}
+.brand-copy small{display:none}
+.brand-copy strong{font-size:24px}
+.brand-country i{background:linear-gradient(to bottom,#cc092f 0 50%,#000 50% 100%)}
+.nav-link{font-size:14px;font-weight:500}
+.nav-link.active:after{height:2px;bottom:-14px}
+.btn{border-radius:8px;font-size:13px;font-weight:600;padding:11px 18px;box-shadow:none}
+.btn-yellow{background:var(--yellow);border:0;color:#10204a;box-shadow:none}
+.btn-yellow:hover{background:#ffd96b}
+.btn-outline-light{background:transparent;border:1px solid rgba(255,255,255,.45);box-shadow:none}
+.btn-outline-light:hover{background:rgba(255,255,255,.1)}
+.btn-ghost{background:#eef3ff;border:0;color:var(--royal)}
+.btn-outline-blue{background:#fff;border:1px solid #c9d6ee;box-shadow:none}
+.icon-btn,.menu-toggle{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);box-shadow:none}
+
+/* ---------- Hero: foto real de Luanda, sem lavagem azul ---------- */
+.hero{background:#0b1d45;min-height:560px;padding-top:72px}
+.hero-image{inset:0;opacity:1;background-position:center 58%}
+.hero-shade{background:linear-gradient(90deg,rgba(5,18,50,.92) 0%,rgba(5,18,50,.78) 38%,rgba(5,18,50,.3) 74%,rgba(5,18,50,.08) 100%),
+  linear-gradient(0deg,rgba(5,18,50,.55) 0%,transparent 40%)}
+.hero h1{font-size:clamp(34px,4.2vw,56px)!important;line-height:1.1;letter-spacing:-.02em!important;max-width:680px;margin-bottom:16px}
+.hero-content>p{font-size:17px;line-height:1.55;max-width:520px;color:#e6edfb;margin-bottom:26px}
+.search-box{height:58px;max-width:620px;border:0;border-radius:10px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.search-box input{font-size:15px}
+.search-box input::placeholder{color:#7d889f}
+.search-box button{height:46px;padding:0 22px;border-radius:8px;background:var(--royal);font-size:14px;font-weight:600}
+.app-download-button{margin:18px 0 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+  color:#fff;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.app-download-button:hover{background:transparent;box-shadow:none;color:var(--yellow)}
+.app-download-button svg{width:16px;height:16px}
+.hero-bottom{max-width:900px;gap:10px}
+.quick-category{min-height:60px;padding:12px 14px;gap:10px;border:0;border-radius:10px;background:#fff;color:var(--ink)}
+.quick-category:hover{background:#eef4ff}
+.cat-icon{width:30px;height:30px;border-radius:0;background:transparent}
+.quick-category b{font-size:14px;font-weight:600}
+
+/* ---------- Lista de oportunidades ---------- */
+.section-heading h2{font-size:clamp(26px,2.6vw,34px)!important}
+.section-heading p{font-size:15px;color:var(--muted)}
+.text-link{font-size:14px;font-weight:600}
+.filter-chip{border-radius:8px;padding:9px 14px;font-size:13px;font-weight:500;color:#44526f;background:#fff;border:1px solid #dfe5f0;box-shadow:none}
+.filter-chip.selected{background:var(--royal);border-color:var(--royal);color:#fff;box-shadow:none}
+.search-results-note{font-size:13px}
+.load-more{background:#f2f5fb;border:1px solid #e1e7f2;box-shadow:none;font-size:13px}
+.premium-op-card{border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.premium-op-card:hover,.op-card:hover{box-shadow:0 4px 14px rgba(10,30,80,.08)}
+.premium-op-card .op-image-empty{font-size:0;color:transparent;background:#eef3fb url('assets/pulso-mark-3d-small.png') center/56px no-repeat}
+.premium-op-card .org-mark{border-radius:10px;box-shadow:none}
+.premium-op-card .op-caption{font-size:11px;letter-spacing:.06em}
+.premium-op-card .op-copy h3{font-size:16px;line-height:1.4;font-weight:600!important;letter-spacing:-.005em!important}
+.premium-op-card .op-copy .org-name{font-size:13px}
+.premium-op-card .op-meta{font-size:12px}
+.premium-op-card .op-badge{font-size:11px}
+.premium-op-card .op-badge i{box-shadow:none}
+.category-3d-img,.premium-op-card .op-caption .category-3d-img{width:18px;height:18px}
+.verified-check-img{width:18px;height:18px;vertical-align:-3px}
+.source-3d-btn{min-height:40px;padding:0 16px;border:0!important;border-radius:8px!important;background:var(--royal)!important;box-shadow:none!important;font-size:13px;font-weight:600}
+.source-3d-btn:hover{background:#0649cf!important}
+.source-3d-btn span{color:#fff}
+.save-btn,.detail-btn{border-radius:8px;box-shadow:none}
+.save-btn{background:#fff;border:1px solid #dfe5f0}
+.detail-btn{background:var(--royal);border:0}
+
+/* ---------- Radar (sem órbitas, brilho nem ícones decorativos) ---------- */
+.radar-card{border-radius:12px;background:#0d2a6b;box-shadow:none;padding:22px}
+.radar-card:before{display:none}
+.radar-live{font-size:12px;letter-spacing:.04em}
+.radar-copy{margin-top:10px}
+.radar-copy h3{font-size:20px;line-height:1.25;margin:0 0 10px}
+.radar-copy p{font-size:14px;line-height:1.6;color:#c6d4f0}
+.radar-disclaimer{display:block;border-radius:8px;background:rgba(255,255,255,.08);font-size:13px;line-height:1.5;padding:10px 12px}
+.radar-link{font-size:14px;color:#ffe070}
+
+/* ---------- Faixa "Como funciona" ---------- */
+.insight-band{grid-template-columns:1fr 1fr;gap:48px;background:#f3f6fc}
+.insight-content h2{font-size:clamp(26px,2.6vw,32px)!important}
+.insight-content .section-kicker{font-size:12px;letter-spacing:.08em}
+.insight-content p{font-size:15px;line-height:1.65;max-width:460px;color:var(--muted)}
+.insight-steps{gap:0}
+.insight-steps div{display:block;padding:12px 0 12px 16px;border-left:3px solid #c9d8f5}
+.insight-steps b{display:block;font-size:15px}
+.insight-steps small{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+
+/* ---------- Organizações ---------- */
+.company-card{border-radius:12px}
+.company-card b{font-size:14px}
+.company-card small{font-size:12px}
+.data-disclaimer{font-size:12px}
+
+/* ---------- Chamada para criar conta (sem círculos nem estrela) ---------- */
+.cta-section{min-height:0;border-radius:14px;background:var(--navy);padding:44px clamp(24px,5vw,64px)}
+.cta-copy h2{font-size:clamp(26px,3vw,36px)!important;line-height:1.15;letter-spacing:-.02em!important}
+.cta-copy p{font-size:15px;line-height:1.6;max-width:480px;color:#cfdbf5}
+.cta-actions>small{font-size:12px}
+.btn-large{font-size:14px;padding:14px 22px}
+
+/* ---------- Sobre ---------- */
+.about-body h2{font-size:clamp(26px,2.6vw,32px)!important;line-height:1.2}
+.about-body p{font-size:15px;line-height:1.7;color:var(--muted)}
+.about-feature h3{font-size:16px}
+.about-feature p{font-size:14px;line-height:1.55}
+
+/* ---------- Contactos ---------- */
+.contact-section{background:#f6f8fc}
+.contact-section:before{display:none}
+.contact-section-heading h2{font-size:clamp(24px,2.6vw,30px)!important}
+.home-contact-card{min-height:76px;border-radius:10px;box-shadow:none}
+.home-contact-card:hover{box-shadow:0 4px 14px rgba(10,30,80,.08)}
+.home-contact-card small{font-size:11px;letter-spacing:.08em}
+.home-contact-card b{font-size:14px}
+.home-contact-card em{font-size:12px}
+.home-whatsapp-card{background:#fff}
+
+
+/* ---------- Acabamentos adicionais: ícones planos, sem relevo 3D ---------- */
+.bell-icon{transform:none}
+.hero h1{max-width:760px}
+.companies-section .text-link{margin-top:12px}
+.about-feature{border-radius:12px;box-shadow:none}
+.about-feature-icon{width:46px;height:46px;border-radius:10px;background:#eef4ff;box-shadow:none}
+.about-feature-icon img{width:28px!important;height:28px!important;filter:none!important;transform:none!important}
+.gmail-contact-icon,.whatsapp-contact-icon,.gmail-icon,.whatsapp-icon,
+.home-contact-card:hover .whatsapp-contact-icon,.home-contact-card:hover .gmail-contact-icon{transform:none!important;box-shadow:none!important;border:0!important}
+.gmail-contact-icon svg,.whatsapp-contact-icon svg,.gmail-icon svg,.whatsapp-icon svg{filter:none!important}
+.pulso-social-link{background:#fff!important;border:1px solid #dfe5f0!important;box-shadow:none!important;color:#33415f!important;border-radius:8px!important}
+.pulso-social-link span{color:#33415f!important}
+.pulso-social-link img{filter:brightness(0)!important;opacity:.65}
+.contact-section{padding-left:clamp(24px,7.4vw,112px);padding-right:clamp(24px,7.4vw,112px)}
+.contact-section-heading,.home-contact-grid{max-width:none;margin-left:0;margin-right:0}
+.contact-section-heading{margin-bottom:20px}
+
+/* ---------- Rodapé ---------- */
+.site-footer{font-size:13px}
+.site-footer a{font-size:13px}
+
+/* ---------- Ecrã de arranque da app (PWA): simples ---------- */
+.pwa-launch-screen::before,.pwa-launch-screen::after{display:none}
+.pwa-launch-screen__emblem{border:0;border-radius:24px;background:none;box-shadow:none}
+.pwa-launch-screen__emblem::before{display:none}
+
+/* ---------- Janelas (login, registo, escolha de conta) ---------- */
+.modal,.account-type-modal{border-radius:14px}
+.account-type-option{border-radius:12px;box-shadow:none}
+
+/* ---------- Ajustes de ecrã pequeno ---------- */
+@media(max-width:800px){
+  .site-header{background:var(--navy)}
+  .main-nav{background:var(--navy)}
+  .hero{min-height:620px;padding-top:44px}
+  .hero-shade{background:linear-gradient(180deg,rgba(5,18,50,.8) 0%,rgba(5,18,50,.72) 55%,rgba(5,18,50,.55) 100%)}
+  .hero h1{font-size:clamp(32px,8.6vw,44px)!important}
+  .hero-content>p{font-size:15px}
+  .radar-card{display:block}
+  .insight-band{grid-template-columns:1fr;gap:20px}
+  .insight-steps{grid-column:1;grid-template-columns:1fr;gap:0}
+  .insight-steps div{display:block}
+  .insight-steps b{font-size:15px}
+  .insight-steps small{font-size:13px}
+}
+@media(max-width:520px){
+  .search-box{height:52px}
+  .search-box input{font-size:14px}
+  .search-box button{padding:0 14px;font-size:13px}
+  .premium-op-card .op-copy h3{font-size:13px}
+  .premium-op-card .op-caption{font-size:9px}
+  .premium-op-card .op-copy .org-name{font-size:11px}
+  .premium-op-card .op-meta{font-size:10px}
+  .premium-op-card .op-badge{font-size:9px}
+  .premium-op-card .source-3d-btn{font-size:11px;min-height:34px;padding:0 10px}
+  .company-card b{font-size:12px}
+  .company-card small{font-size:10px}
+  .home-contact-card b{font-size:11px}
+  .home-contact-card em{font-size:10px}
+  .home-contact-card small{font-size:9px}
+}
+
+/* ---------- Correções de alinhamento ---------- */
+.filter-chip{flex:none}
+.cta-section{margin-left:clamp(24px,7.4vw,112px);margin-right:clamp(24px,7.4vw,112px);padding-left:clamp(24px,4vw,56px);padding-right:clamp(24px,4vw,56px)}
+.site-footer{padding-left:clamp(24px,7.4vw,112px);padding-right:clamp(24px,7.4vw,112px)}
+@media(max-width:800px){.cta-section{margin-left:20px;margin-right:20px}}
+@media(max-width:520px){.cta-section{margin-left:14px;margin-right:14px}}
+
+@media(min-width:801px) and (max-width:1100px){
+  .nav-link{font-size:13px}
+  .main-nav{gap:14px}
+  .header-actions .btn{padding:9px 12px;font-size:12px}
+  .brand-country{display:none}
+  .brand{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

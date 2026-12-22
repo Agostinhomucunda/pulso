@@ -66,3 +66,5 @@ O painel não aparece antes da conta estar na allowlist. As políticas RLS conti
 Não há compilação nem dependências npm locais. Na raiz do repositório, iniciar `python3 -m http.server 8000` e abrir `http://localhost:8000/`.
 
 O catálogo pode continuar vazio até serem inseridos e aprovados registos reais. O painel administrativo está no código, mas requer o esquema Supabase aplicado e uma conta na allowlist. O workflow de recolha está activo e tem uma execução manual bem-sucedida; no histórico consultado ainda não foi observada uma execução agendada bem-sucedida. Testes completos de inscrição, entrega de e-mail e acesso admin precisam de uma conta controlada pelo proprietário.
+
+<!-- GitHub Pages deployment trigger -->
