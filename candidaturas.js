@@ -1,6 +1,7 @@
 import { LOCALITIES_BY_PROVINCE } from './candidaturas-localidades.js';
 import { CLINICS_BY_PROVINCE } from './candidaturas-clinicas.js';
 import { EDUCATION_BY_PROVINCE } from './candidaturas-educacao.js';
+import { BUSINESSES_BY_PROVINCE } from './candidaturas-empresas.js';
 
 const PROVINCES = [
   'Bengo', 'Benguela', 'Bié', 'Cabinda', 'Cuando', 'Cubango', 'Cuanza Norte',
@@ -31,7 +32,8 @@ function localityOptions(province) {
 function institutionCards(province, locality = '', category = 'all') {
   const health = (CLINICS_BY_PROVINCE[province] || []).map(([name, place, image]) => ({ name, place, image, category: 'Saúde' }));
   const education = (EDUCATION_BY_PROVINCE[province] || []).map(([name, place, image]) => ({ name, place, image, category: 'Educação' }));
-  const institutions = [...health, ...education];
+  const businesses = (BUSINESSES_BY_PROVINCE[province] || []).map(([name, place, image]) => ({ name, place, image, category: 'Empresas e Serviços' }));
+  const institutions = [...health, ...education, ...businesses];
   if (!institutions.length) {
     return `<div class="candidaturas-empty-state"><span class="candidaturas-empty-icon" aria-hidden="true">+</span><strong>Ainda não há instituições disponíveis</strong><p>Estamos a confirmar as instituições desta província para apresentar oportunidades reais.</p></div>`;
   }
@@ -94,11 +96,12 @@ function renderClinics(province, locality = '') {
     <button class="candidaturas-back" type="button" data-candidaturas-back>Voltar</button>
     <span class="candidaturas-kicker">CANDIDATURA · EMPREGO</span>
     <h2 id="candidaturasTitle">Instituições disponíveis</h2>
-    <p>Consulta instituições de Saúde e Educação — incluindo ensino primário e várias áreas de docência — e filtra o sector que procuras.</p>
+    <p>Consulta instituições de Saúde, Educação e Empresas e Serviços — incluindo ensino primário e várias áreas de docência — e filtra o sector que procuras.</p>
     <div class="candidaturas-institution-filters" role="group" aria-label="Filtrar instituições">
       <button type="button" class="${category === 'all' ? 'is-active' : ''}" data-institution-filter="all">Todas</button>
       <button type="button" class="${category === 'Saúde' ? 'is-active' : ''}" data-institution-filter="Saúde">Saúde</button>
       <button type="button" class="${category === 'Educação' ? 'is-active' : ''}" data-institution-filter="Educação">Educação</button>
+      <button type="button" class="${category === 'Empresas e Serviços' ? 'is-active' : ''}" data-institution-filter="Empresas e Serviços">Empresas e Serviços</button>
     </div>
     <div class="candidaturas-clinic-grid">${institutionCards(province, locality, category)}</div>`;
 }
@@ -179,7 +182,7 @@ content?.addEventListener('click', event => {
   }
   const clinicButton = event.target.closest('[data-institution-name]');
   if (clinicButton) {
-    window.__pulsoClinicName = clinicButton.dataset.clinicName || '';
+    window.__pulsoClinicName = clinicButton.dataset.institutionName || '';
     render('application');
   }
   if (event.target.closest('[data-candidaturas-soon]')) render('soon');
