@@ -72,6 +72,8 @@ let activeAdminGroup = 'requests';
 let automationSources = [];
 let partnershipRequests = [];
 let businessSubmissions = [];
+let myApplications = [];
+let adminApplications = [];
 let smartImportRows = [];
 let communityImportRows = [];
 let selectedAvatar = 'male';
@@ -310,6 +312,7 @@ function activateView(view, { updateHash = true } = {}) {
   if (updateHash) history.replaceState(null, '', `#${view}`);
   if (view === 'notifications') void loadNotifications({ poll: true }).then(() => markAllNotificationsRead());
   if (view === 'saved') void loadSavedOpportunities();
+  if (view === 'applications') void loadMyApplications();
   if (view === 'publications') void loadCommunityPosts();
   if (view === 'alerts') void loadAlerts();
   if (view === 'whatsapp-alerts') window.dispatchEvent(new CustomEvent('pulso:whatsapp-view'));
@@ -318,6 +321,7 @@ function activateView(view, { updateHash = true } = {}) {
     void loadPartnershipRequests();
     void loadAdminAssets();
     void loadAutomationAdmin();
+    void loadAdminApplications();
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -666,7 +670,7 @@ async function loadAdminAccess() {
   bindCommunityImport();
   window.dispatchEvent(new CustomEvent('pulso:whatsapp-admin-access', { detail: { isAdmin: true } }));
   renderOpportunityLists();
-  void Promise.all([loadPartnershipRequests(), loadAdminAssets(), loadAutomationAdmin(), loadBusinessSubmissions()]);
+  void Promise.all([loadPartnershipRequests(), loadAdminAssets(), loadAutomationAdmin(), loadBusinessSubmissions(), loadAdminApplications()]);
 }
 
 function partnershipStatusLabel(status) {
@@ -883,6 +887,141 @@ async function reviewBusinessSubmission(id, action, button) {
     ? digest.ok ? 'Publicação aceite e publicada no dashboard normal.' : 'Publicação aceite; não foi possível enviar o resumo aos utilizadores.'
     : 'Publicação rejeitada e mantida fora do catálogo.');
   await Promise.allSettled([loadBusinessSubmissions(), loadOpportunities(), loadStats()]);
+}
+
+
+const JOB_APPLICATION_STATUSES = ['Recebida', 'Em análise', 'Pré-selecionado', 'Aprovado', 'Rejeitado'];
+const JOB_APPLICATION_FIELDS = 'id,numero,codigo,user_id,full_name,birth_date,phone,email,bi_number,institution_name,institution_sector,province,municipality,role_name,vacancies_total,cv_filename,cv_storage_path,cv_uploaded_at,status,status_note,reviewed_by,reviewed_at,created_at';
+
+function jobApplicationStatusClass(status) {
+  return ({ 'Recebida': 'is-recebida', 'Em análise': 'is-analise', 'Pré-selecionado': 'is-preselecionado', 'Aprovado': 'is-aprovado', 'Rejeitado': 'is-rejeitado' })[status] || 'is-recebida';
+}
+
+function jobApplicationWhatsApp(phone) {
+  const normalized = normalizeAngolaPhone(phone);
+  if (normalized) return `https://wa.me/${normalized}`;
+  const digits = String(phone || '').replace(/\D/g, '');
+  return digits.length >= 9 ? `https://wa.me/${digits}` : '';
+}
+
+function jobApplicationPlace(item) {
+  return [item.municipality, item.province].filter(Boolean).join(' · ');
+}
+
+function renderMyApplications() {
+  const target = $('#myApplicationList');
+  if (!target) return;
+  const count = $('#applicationsNavCount');
+  if (count) { count.textContent = safeCount(myApplications.length); count.hidden = myApplications.length === 0; }
+  if (!myApplications.length) {
+    target.innerHTML = '<div class="empty-state"><b>Ainda não submeteste nenhuma candidatura com esta conta.</b>Explora as vagas e clica em “Candidatar-me” — a candidatura fica ligada à tua conta e aparece aqui.</div>';
+    return;
+  }
+  target.innerHTML = myApplications.map(item => {
+    const place = jobApplicationPlace(item);
+    return `<article class="partnership-request-card"><div class="partnership-request-copy"><div class="partnership-request-title"><span class="job-application-status ${jobApplicationStatusClass(item.status)}">${escapeHtml(item.status)}</span><h3>${escapeHtml(item.role_name || 'Função')} — ${escapeHtml(item.institution_name || 'Instituição')}</h3></div><p><b>Número:</b> ${escapeHtml(item.numero || '—')} · <b>Código:</b> ${escapeHtml(item.codigo || '—')}</p><div class="partnership-request-details"><span><b>Setor:</b> ${escapeHtml(item.institution_sector || '—')}</span>${place ? `<span><b>Localização:</b> ${escapeHtml(place)}</span>` : ''}<span><b>Enviada em:</b> ${escapeHtml(formatDateTime(item.created_at))}</span>${item.status_note ? `<span><b>Nota:</b> ${escapeHtml(item.status_note)}</span>` : ''}${item.reviewed_at ? `<span><b>Actualizado em:</b> ${escapeHtml(formatDateTime(item.reviewed_at))}</span>` : ''}</div></div><div class="partnership-request-actions">${item.cv_storage_path ? `<button class="btn btn-primary-soft" type="button" data-my-application-cv="${escapeHtml(item.id)}">Baixar currículo</button>` : ''}<a class="btn btn-primary" href="./candidaturas.html">Candidatar-me</a></div></article>`;
+  }).join('');
+}
+
+async function loadMyApplications() {
+  if (!supabaseClient || !currentUser) return;
+  const target = $('#myApplicationList');
+  if (!target) return;
+  target.innerHTML = '<div class="empty-state"><b>A carregar as tuas candidaturas…</b></div>';
+  const { data, error } = await supabaseClient.from('job_applications').select(JOB_APPLICATION_FIELDS)
+    .eq('user_id', currentUser.id).order('created_at', { ascending: false }).limit(50);
+  if (error) {
+    console.error('PULSO my job applications failed', error);
+    target.innerHTML = '<div class="empty-state" role="alert"><b>Não foi possível carregar as tuas candidaturas.</b>Tenta novamente dentro de instantes.</div>';
+    return;
+  }
+  myApplications = data || [];
+  renderMyApplications();
+}
+
+function renderAdminApplications() {
+  const target = $('#jobApplicationList');
+  if (!target) return;
+  const pending = adminApplications.filter(item => ['Recebida', 'Em análise'].includes(item.status)).length;
+  const countEl = $('#jobApplicationCount');
+  if (countEl) countEl.textContent = `${safeCount(adminApplications.length)} candidatura(s) · ${safeCount(pending)} por rever`;
+  const badge = $('#adminApplicationsCount');
+  if (badge) { badge.textContent = safeCount(pending); badge.hidden = pending === 0; }
+  if (!adminApplications.length) {
+    target.innerHTML = '<div class="empty-state"><b>Ainda não há candidaturas submetidas.</b>Quando um candidato submeter pelo cartão de uma instituição, a candidatura aparece aqui com o currículo e os contactos.</div>';
+    return;
+  }
+  target.innerHTML = adminApplications.map(item => {
+    const place = jobApplicationPlace(item);
+    const whatsapp = jobApplicationWhatsApp(item.phone);
+    const statusButton = (status, label, cls) => item.status === status
+      ? `<span class="job-application-status ${jobApplicationStatusClass(status)}">Actual: ${escapeHtml(label)}</span>`
+      : `<button class="${cls}" type="button" data-jobapp-status="${escapeHtml(status)}" data-jobapp-id="${escapeHtml(item.id)}">${escapeHtml(label)}</button>`;
+    return `<article class="partnership-request-card"><div class="partnership-request-copy"><div class="partnership-request-title"><span class="job-application-status ${jobApplicationStatusClass(item.status)}">${escapeHtml(item.status)}</span><h3>${escapeHtml(item.full_name || 'Candidato')}</h3></div><p><b>Vaga:</b> ${escapeHtml(item.role_name || '—')} — ${escapeHtml(item.institution_name || '—')}${item.institution_sector ? ` (${escapeHtml(item.institution_sector)})` : ''}</p><div class="partnership-request-details"><span><b>Número:</b> ${escapeHtml(item.numero || '—')}</span><span><b>Código:</b> ${escapeHtml(item.codigo || '—')}</span>${place ? `<span><b>Localização:</b> ${escapeHtml(place)}</span>` : ''}${item.bi_number ? `<span><b>BI:</b> ${escapeHtml(item.bi_number)}</span>` : ''}<span><b>Enviada em:</b> ${escapeHtml(formatDateTime(item.created_at))}</span>${item.reviewed_at ? `<span><b>Revisto em:</b> ${escapeHtml(formatDateTime(item.reviewed_at))}</span>` : ''}</div><div class="job-application-contacts">${item.email ? `<a href="mailto:${escapeHtml(item.email)}">✉ ${escapeHtml(item.email)}</a>` : ''}${item.phone ? `<a href="tel:${escapeHtml(item.phone.replace(/[^\d+]/g, ''))}">☎ ${escapeHtml(item.phone)}</a>` : ''}${whatsapp ? `<a href="${escapeHtml(whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp ↗︎</a>` : ''}</div></div><div class="partnership-request-actions">${item.cv_storage_path ? `<button class="btn btn-primary-soft" type="button" data-admin-application-cv="${escapeHtml(item.id)}">Baixar currículo (${escapeHtml(item.cv_filename || 'PDF')})</button>` : '<small>Sem currículo anexado</small>'}${statusButton('Em análise', 'Em análise', 'btn btn-primary-soft')}${statusButton('Pré-selecionado', 'Pré-selecionado', 'btn btn-primary-soft')}${statusButton('Aprovado', 'Aprovar', 'btn btn-primary')}${statusButton('Rejeitado', 'Rejeitar', 'automation-remove')}</div></article>`;
+  }).join('');
+}
+
+async function loadAdminApplications() {
+  if (!isAdmin || !supabaseClient) return;
+  const target = $('#jobApplicationList');
+  if (!target) return;
+  target.innerHTML = '<div class="empty-state"><b>A carregar candidaturas submetidas…</b></div>';
+  const { data, error } = await supabaseClient.from('job_applications').select(JOB_APPLICATION_FIELDS)
+    .order('created_at', { ascending: false }).limit(100);
+  if (error) {
+    console.error('PULSO admin job applications failed', error);
+    const countEl = $('#jobApplicationCount');
+    if (countEl) countEl.textContent = 'Indisponível';
+    target.innerHTML = '<div class="empty-state" role="alert"><b>Não foi possível carregar as candidaturas.</b>Confirma as permissões administrativas e tenta novamente.</div>';
+    return;
+  }
+  adminApplications = data || [];
+  renderAdminApplications();
+}
+
+async function downloadJobApplicationCv(path, button) {
+  if (!path || !supabaseClient) return;
+  if (button) button.disabled = true;
+  try {
+    const { data, error } = await supabaseClient.storage.from('pulso-candidatura-cvs').createSignedUrl(path, 120);
+    if (error || !data?.signedUrl) throw error || new Error('Sem URL de download.');
+    window.open(data.signedUrl, '_blank', 'noopener');
+  } catch (error) {
+    console.error('PULSO job application CV download failed', error);
+    notify('Não foi possível gerar o link do currículo. Tenta novamente.');
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+async function reviewJobApplication(id, status, button) {
+  if (!isAdmin || !id || !JOB_APPLICATION_STATUSES.includes(status)) return;
+  const item = adminApplications.find(row => row.id === id);
+  if (!item) { notify('Actualiza a lista e tenta novamente.'); await loadAdminApplications(); return; }
+  if (item.status === status) return;
+  const labels = { 'Em análise': 'colocar em análise', 'Pré-selecionado': 'pré-selecionar', 'Aprovado': 'aprovar', 'Rejeitado': 'rejeitar' };
+  const label = labels[status] || 'actualizar';
+  if (!await showPulsoConfirm({ title: `Confirmar: ${label}?`, message: `Queres ${label} a candidatura de ${item.full_name} (${item.numero}) para ${item.role_name} — ${item.institution_name}?${status === 'Aprovado' ? ' Ao aprovar, uma vaga é descontada no cartão da instituição.' : ''}`, confirmLabel: status === 'Aprovado' ? 'Aprovar candidatura' : 'Confirmar', variant: status === 'Rejeitado' ? 'danger' : 'confirm' })) return;
+  if (button) button.disabled = true;
+  const reviewedAt = new Date().toISOString();
+  const { data, error } = await supabaseClient.from('job_applications')
+    .update({ status, reviewed_by: currentUser.id, reviewed_at: reviewedAt })
+    .eq('id', id).select('id').maybeSingle();
+  if (error || !data) {
+    console.error('PULSO job application review failed', error);
+    notify(error?.message || 'Não foi possível guardar o estado. Tenta novamente.');
+    if (button) button.disabled = false;
+    return;
+  }
+  if (item.user_id) {
+    const title = 'Estado da tua candidatura';
+    const message = `A tua candidatura ${item.numero} (${item.role_name} — ${item.institution_name}) está agora: ${status}.`;
+    let note = await supabaseClient.from('notifications').insert({ user_id: item.user_id, title, message, notification_type: 'personal_alert', target_url: 'dashboard.html#applications' });
+    if (note.error) note = await supabaseClient.from('notifications').insert({ user_id: item.user_id, title, message });
+    if (note.error) console.warn('PULSO job application notification failed', note.error.message);
+  }
+  notify(status === 'Aprovado' ? 'Candidatura aprovada. A vaga foi descontada no cartão.' : `Estado actualizado para “${status}”.`);
+  await Promise.allSettled([loadAdminApplications(), loadMyApplications()]);
 }
 
 function importKey(value) {
@@ -2291,6 +2430,24 @@ function bindEvents() {
   });
   $('#refreshAdminAssets').addEventListener('click', () => void loadAdminAssets());
   $('#refreshBusinessSubmissions').addEventListener('click', () => void loadBusinessSubmissions());
+  $('#refreshMyApplications')?.addEventListener('click', () => void loadMyApplications());
+  $('#myApplicationList')?.addEventListener('click', event => {
+    const cvButton = event.target.closest('[data-my-application-cv]');
+    if (!cvButton) return;
+    const app = myApplications.find(row => row.id === cvButton.dataset.myApplicationCv);
+    if (app) void downloadJobApplicationCv(app.cv_storage_path, cvButton);
+  });
+  $('#refreshJobApplications')?.addEventListener('click', () => void loadAdminApplications());
+  $('#jobApplicationList')?.addEventListener('click', event => {
+    const cvButton = event.target.closest('[data-admin-application-cv]');
+    if (cvButton) {
+      const app = adminApplications.find(row => row.id === cvButton.dataset.adminApplicationCv);
+      if (app) void downloadJobApplicationCv(app.cv_storage_path, cvButton);
+      return;
+    }
+    const action = event.target.closest('[data-jobapp-status]');
+    if (action) void reviewJobApplication(action.dataset.jobappId, action.dataset.jobappStatus, action);
+  });
   $('#businessSubmissionList').addEventListener('click', event => {
     const remove = event.target.closest('[data-delete-rejected-business]');
     if (remove) { void deleteRejectedBusinessSubmission(remove.dataset.deleteRejectedBusiness, remove); return; }

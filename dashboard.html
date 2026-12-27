@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="pulso-dialogs.css?v=20261125-01">
   <link rel="stylesheet" href="automation.css?v=20261120-20">
   <link rel="stylesheet" href="whatsapp-alerts.css?v=20261129-03">
-  <link rel="stylesheet" href="candidaturas.css?v=20261222-01">
-  <script type="module" src="dashboard.js?v=20261126-06"></script>
+  <link rel="stylesheet" href="candidaturas.css?v=20261227-01">
+  <script type="module" src="dashboard.js?v=20261227-01"></script>
   <script type="module" src="whatsapp-alerts.js?v=20261126-01"></script>
   <link rel="manifest" href="./manifest.webmanifest?v=20261121-07">
   <link rel="apple-touch-icon" href="./assets/pwa-icon-192-v2.png">
@@ -73,6 +73,7 @@
         <button class="dash-nav-link tutorial-nav-link" type="button" data-tutorial-open><span class="tutorial-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5z"></path></svg></span> Ver tutorial</button>
         <button class="dash-nav-link" type="button" data-view="publications"><span>✦</span> Publicações</button>
         <button class="dash-nav-link" type="button" data-view="saved"><span>♡</span> Guardadas <span class="nav-count" id="savedNavCount">0</span></button>
+        <button class="dash-nav-link" type="button" data-view="applications"><span>✎</span> As minhas candidaturas <span class="nav-count" id="applicationsNavCount" hidden>0</span></button>
         <button class="dash-nav-link" type="button" data-view="alerts"><span>⌁</span> Os meus alertas</button>
         <button class="dash-nav-link" type="button" data-view="whatsapp-alerts"><span>◉</span> Alertas WhatsApp</button>
         <button class="dash-nav-link" type="button" data-view="notifications"><span>♧</span> Notificações <span class="nav-count nav-alert-count" id="notificationNavCount" hidden>0</span></button>
@@ -144,6 +145,14 @@
       <section class="dash-view" data-panel="saved" hidden>
         <div class="page-intro"><span class="section-kicker">A TUA LISTA PESSOAL</span><h1>Oportunidades guardadas.</h1><p>Os teus favoritos ficam associados à conta e disponíveis quando voltares.</p></div>
         <div class="dashboard-opportunity-list" id="savedOpportunityList"><div class="empty-state"><b>A carregar guardadas…</b></div></div>
+      </section>
+
+      <section class="dash-view" data-panel="applications" hidden>
+        <div class="page-intro"><span class="section-kicker">O TEU PROCESSO</span><h1>As minhas candidaturas.</h1><p>Acompanha o estado de cada candidatura submetida com a tua conta PULSO, da recepção à aprovação.</p></div>
+        <section class="dash-panel job-applications-panel">
+          <div class="panel-heading"><div><span class="section-kicker">CANDIDATURAS DE EMPREGO</span><h2>Estado das tuas candidaturas.</h2><p>Quando um administrador actualiza o estado, recebes também uma notificação na tua conta.</p></div><div class="admin-panel-actions"><a class="btn btn-primary" href="./candidaturas.html">Candidatar-me a uma vaga <span>→</span></a><button class="filter-reset" type="button" id="refreshMyApplications">Actualizar</button></div></div>
+          <div id="myApplicationList"><div class="empty-state"><b>A carregar as tuas candidaturas…</b></div></div>
+        </section>
       </section>
 
       <section class="dash-view" data-panel="publications" hidden>
@@ -242,6 +251,7 @@
         <div class="page-intro admin-page-intro"><div><span class="section-kicker">PAINEL RESTRITO</span><h1>Administração PULSO.</h1><p>Completa imagens em falta e regista oportunidades que o colector não encontrou.</p></div><button class="admin-wa-shortcut" type="button" data-view="whatsapp-admin">Fila de alertas WhatsApp <b aria-hidden="true">→</b></button></div>
         <nav class="admin-section-nav" aria-label="Secções da administração">
           <button type="button" class="admin-section-tab is-active" aria-pressed="true" data-admin-group-button="requests">Pedidos</button>
+          <button type="button" class="admin-section-tab" aria-pressed="false" data-admin-group-button="applications">Candidaturas <span class="nav-count nav-alert-count" id="adminApplicationsCount" hidden>0</span></button>
           <button type="button" class="admin-section-tab" aria-pressed="false" data-admin-group-button="opportunities">Oportunidades</button>
           <button type="button" class="admin-section-tab" aria-pressed="false" data-admin-group-button="collection">Recolha automática</button>
           <button type="button" class="admin-section-tab" aria-pressed="false" data-admin-group-button="announcements">Avisos gerais</button>
@@ -253,6 +263,10 @@
         <section class="dash-panel business-submissions-panel" id="businessSubmissionsPanel" data-admin-group="requests">
           <div class="panel-heading business-submissions-heading"><div><span class="section-kicker">REVISÃO EMPRESARIAL</span><h2>Publicações empresariais.</h2><p>Vê a empresa e a conta que submeteu cada oportunidade. Ao aceitar, a publicação fica verificada e entra no dashboard normal.</p></div><div class="business-submissions-controls"><span class="automation-count" id="businessSubmissionCount">A carregar…</span><button class="filter-reset" type="button" id="refreshBusinessSubmissions">Actualizar</button></div></div>
           <div id="businessSubmissionList"><div class="empty-state"><b>A carregar submissões empresariais…</b></div></div>
+        </section>
+        <section class="dash-panel job-applications-admin-panel" id="jobApplicationsPanel" data-admin-group="applications">
+          <div class="panel-heading"><div><span class="section-kicker">REVISÃO DE CANDIDATURAS</span><h2>Candidaturas submetidas.</h2><p>Vê o currículo de cada candidato, contacta por e-mail ou WhatsApp e actualiza o estado. Ao aprovar, a vaga é descontada no cartão da instituição.</p></div><div class="admin-panel-actions"><span class="admin-request-count" id="jobApplicationCount">—</span><button class="filter-reset" type="button" id="refreshJobApplications">Actualizar</button></div></div>
+          <div id="jobApplicationList"><div class="empty-state"><b>A carregar candidaturas submetidas…</b></div></div>
         </section>
         <section class="dash-panel admin-alert-panel" id="adminAssetAlert" data-admin-group="opportunities" hidden><b>Há cartões que precisam de imagens.</b><span id="adminAssetAlertText">A carregar…</span></section>
         <section class="dash-panel admin-assets-panel" data-admin-group="opportunities"><div class="panel-heading"><div><span class="section-kicker">ACÇÕES PENDENTES</span><h2>Completar cartões.</h2></div><button class="filter-reset" type="button" id="refreshAdminAssets">Actualizar</button></div><div id="adminAssetList"><div class="empty-state"><b>A carregar oportunidades…</b></div></div></section>
