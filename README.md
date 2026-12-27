@@ -21,9 +21,8 @@ Os alertas podem filtrar por categoria, província e palavras-chave. O dashboard
 
 ## Contactos publicados
 
-- Telefone: [+244 936 975 657](tel:+244936975657)
-- Telefone: [+244 955 614 045](tel:+244955614045)
-- WhatsApp: [abrir conversa](https://wa.me/244955614045)
+- Telefone: [+244 929 315 327](tel:+244929315327)
+- WhatsApp: [abrir conversa](https://wa.me/244929315327)
 - E-mail: [pulsobussines@gmail.com](mailto:pulsobussines@gmail.com)
 
 O endereço de e-mail acima mantém a grafia fornecida pelo proprietário. A informação legal, o responsável pelo tratamento e os procedimentos de privacidade ainda devem ser revistos pelo proprietário antes de depender de inscrições públicas em produção.

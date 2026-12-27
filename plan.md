@@ -33,7 +33,7 @@ A autorização do browser só é pedida por acção explícita. O dashboard ref
 
 ## Contactos oficiais fornecidos
 
-Apresentar na home e no dashboard: `+244 936 975 657` (`tel:+244936975657`), `+244 955 614 045` (`tel:+244955614045`, WhatsApp `https://wa.me/244955614045`) e `pulsobussines@gmail.com` (`mailto:pulsobussines@gmail.com`). O endereço preserva exactamente a grafia recebida; não foram inventados outros canais.
+Apresentar na home e no dashboard: `+244 929 315 327` (`tel:+244929315327`), `+244 929 315 327` (`tel:+244929315327`, WhatsApp `https://wa.me/244929315327`) e `pulsobussines@gmail.com` (`mailto:pulsobussines@gmail.com`). O endereço preserva exactamente a grafia recebida; não foram inventados outros canais.
 
 ## Estado, dependências e âmbito futuro
 

@@ -6,7 +6,7 @@
 - [x] Página responsiva, catálogo Supabase real e apenas registos publicados/verificados; sem dados fictícios.
 - [x] Homepage ligada à RPC pública limitada a cinco cartões, sem `select` anónimo directo da tabela completa de oportunidades.
 - [x] Pesquisa, filtros, detalhes, fontes originais e ligações de candidatura.
-- [x] Contactos na navegação e secção pública: `+244 936 975 657`, `+244 955 614 045`, `pulsobussines@gmail.com` e WhatsApp em `wa.me/244955614045`.
+- [x] Contactos na navegação e secção pública: `+244 929 315 327`, `+244 929 315 327`, `pulsobussines@gmail.com` e WhatsApp em `wa.me/244929315327`.
 - [x] Ligações `tel:`, `mailto:` e WhatsApp testadas também em ecrã móvel.
 
 ### Conta e autenticação
