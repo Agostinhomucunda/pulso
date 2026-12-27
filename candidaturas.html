@@ -59,8 +59,8 @@ dialog.app-dialog label{display:block;font-size:13px;font-weight:700;color:#2234
 dialog.app-dialog label small{display:block;font-weight:500;color:#8494ad;font-size:11.5px;margin-top:2px}
 dialog.app-dialog input,dialog.app-dialog select{width:100%;margin-top:6px;padding:12px;border:1.5px solid #d3e0f0;border-radius:12px;font:inherit;background:#fff;color:var(--n)}
 dialog.app-dialog input:focus,dialog.app-dialog select:focus{border-color:#0739a8;outline:3px solid #0739a81f}
-.bai-row{display:flex;gap:10px;align-items:flex-end}
-.bai-row .grow{flex:1}
+.bi-row{display:flex;gap:10px;align-items:flex-end}
+.bi-row .grow{flex:1}
 .btn-validar{flex:none;padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(145deg,#ffe071,#f5bc20);box-shadow:0 3px 0 #b77d08;font:800 14px 'DM Sans';color:#172956;cursor:pointer}
 .btn-validar:disabled{background:#e3e8f1;box-shadow:none;color:#5b6880;cursor:not-allowed}
 .feedback{margin-top:10px;padding:11px 14px;border-radius:12px;font-size:13.5px;font-weight:700;display:none}
@@ -94,7 +94,7 @@ dialog.app-dialog input:focus,dialog.app-dialog select:focus{border-color:#0739a
 .timeline li.done .tdot{background:#0a9d6c;border-color:#0a9d6c;color:#fff}
 .timeline li.current{color:#16283f;font-weight:700}
 .timeline li.current .tdot{border-color:#f5bc20;background:#fff8df}
-@media(max-width:560px){.f-grid,.kv{grid-template-columns:1fr}.bai-row{flex-direction:column;align-items:stretch}.dlg-actions{flex-direction:column}}
+@media(max-width:560px){.f-grid,.kv{grid-template-columns:1fr}.bi-row{flex-direction:column;align-items:stretch}.dlg-actions{flex-direction:column}}
 </style></head><body>
 <header><div class="w"><a href="index.html"><img src="assets/pulso-logo-test.png" alt="">PULSO · Voltar ao início</a><h1>Candidaturas de emprego</h1><p>20.000 vagas em 165 instituições de saúde, educação e serviços. Abre as áreas de cada cartão para veres a distribuição por função.</p><button class="consult-top" id="consultTop" type="button">Consultar candidatura</button></div></header>
 <main class="w"><div class="f"><div class="chips" id="chips"></div><div class="s"><input id="q" type="search" placeholder="Pesquisar instituição" aria-label="Pesquisar"><select id="pr" aria-label="Província"></select><select id="mu" aria-label="Município"></select></div></div>
@@ -122,9 +122,9 @@ dialog.app-dialog input:focus,dialog.app-dialog select:focus{border-color:#0739a
 <div class="f-sec"><h3>2 · Vaga pretendida</h3><div class="f-grid">
 <label class="full">Função pretendida<select id="funcao"></select></label>
 </div></div>
-<div class="f-sec"><h3>3 · Código de ordem BAI</h3><div class="f-grid">
-<label class="full">Código da ordem (BAI)<small>Insere o código e carrega em Validar. A candidatura só pode ser enviada com a ordem validada.</small><span class="bai-row"><span class="grow"><input id="fBai" autocomplete="off" inputmode="text" placeholder="Ex.: BAI-2026-000123" style="text-transform:uppercase"></span><button type="button" class="btn-validar" id="baiBtn">Validar</button></span></label>
-</div><p class="feedback" id="baiMsg" role="status" aria-live="polite"></p></div>
+<div class="f-sec"><h3>3 · Número do Bilhete de Identidade (BI)</h3><div class="f-grid">
+<label class="full">Número do BI<small>Formato angolano: 9 dígitos + 2 letras da província + 3 dígitos (14 caracteres). Ex.: 123456789LA041. Carrega em Validar.</small><span class="bi-row"><span class="grow"><input id="fBi" autocomplete="off" inputmode="text" maxlength="20" placeholder="Ex.: 123456789LA041" style="text-transform:uppercase"></span><button type="button" class="btn-validar" id="biBtn">Validar</button></span></label>
+</div><p class="feedback" id="biMsg" role="status" aria-live="polite"></p></div>
 <div class="f-sec"><h3>4 · Currículo</h3><div class="cv-drop"><b>Envia o teu currículo em PDF</b><br><input id="fCv" type="file" accept=".pdf,application/pdf"><div class="cv-name" id="cvName" hidden></div></div></div>
 <p class="feedback info" id="appMsg" role="status" aria-live="polite"></p>
 <div class="dlg-actions"><button type="button" class="btn-cancel" id="appCancel">Cancelar</button><button type="submit" class="btn-submit" id="appSubmit" disabled>Enviar candidatura</button></div>
@@ -183,27 +183,29 @@ $('g').onclick=e=>{
     const chosen=card.dataset.area||'';if(chosen)[...fn.options].forEach(o=>{o.selected=o.value===chosen});
     const d=$('d');if(!d.open)d.showModal();}
 };
-/* ===== Validação da ordem BAI (demonstração) =====
-   Regra atual: 4 letras (BAI) + ano 19xx/20xx + sequência de 4 a 10 dígitos.
-   Ex.: BAI-2026-000123. Ligar depois ao serviço oficial do BAI. */
-const baiValido=c=>/^BAI-(19|20)\d{2}-\d{4,10}$/.test(String(c||'').trim().toUpperCase().replace(/\s+/g,''));
-let baiOK=false,currentApp=null;
+/* ===== Validação do número de BI de Angola (demonstração) =====
+   Formato correcto: 14 caracteres = 9 dígitos + 2 letras da província + 3 dígitos.
+   Ex.: 123456789LA041. Aceita espaços/pontos/traços como separadores e valida o formato;
+   não confirma que o BI foi emitido nem o dígito de controlo (algoritmo não publicado). */
+const biNormalizado=c=>String(c||'').trim().toUpperCase().replace(/[\s.\-/]/g,'');
+const biValido=c=>/^\d{9}[A-Z]{2}\d{3}$/.test(biNormalizado(c));
+let biOK=false,currentApp=null;
 const appKey='pulso_candidaturas_demo_v1';
 const loadApps=()=>{try{return JSON.parse(localStorage.getItem(appKey)||'[]')}catch(e){return[]}};
 const saveApps=a=>{try{localStorage.setItem(appKey,JSON.stringify(a))}catch(e){}};
-function baiFeedback(ok,msg){const m=$('baiMsg');m.className='feedback '+(ok?'ok':'err');m.textContent=msg;$('appSubmit').disabled=!ok;}
+function biFeedback(ok,msg){const m=$('biMsg');m.className='feedback '+(ok?'ok':'err');m.textContent=msg;$('appSubmit').disabled=!ok;}
 function resetAppForm(){
-  baiOK=false;$('appForm').reset();$('baiMsg').className='feedback';$('baiMsg').textContent='';
+  biOK=false;$('appForm').reset();$('biMsg').className='feedback';$('biMsg').textContent='';
   $('appMsg').className='feedback';$('appMsg').textContent='';
   $('cvName').hidden=true;$('cvName').textContent='';$('appSubmit').disabled=true;
 }
-$('baiBtn').onclick=()=>{
-  const v=$('fBai').value.trim().toUpperCase();
-  if(!v){baiOK=false;baiFeedback(false,'Insere o código da ordem BAI para validar.');return;}
-  if(baiValido(v)){baiOK=true;baiFeedback(true,'✓ Ordem BAI válida. Podes enviar a candidatura.');}
-  else{baiOK=false;baiFeedback(false,'Ordem inválida. Confere o código e tenta novamente.');}
+$('biBtn').onclick=()=>{
+  const v=$('fBi').value.trim().toUpperCase();
+  if(!v){biOK=false;biFeedback(false,'Insere o número do BI para validar.');return;}
+  if(biValido(v)){biOK=true;biFeedback(true,'✓ Número de BI válido. Podes enviar a candidatura.');}
+  else{biOK=false;biFeedback(false,'Número de BI inválido. Confere o formato: 9 dígitos + 2 letras da província + 3 dígitos (14 caracteres).');}
 };
-$('fBai').addEventListener('input',()=>{if(baiOK){baiOK=false;$('baiMsg').className='feedback';$('appSubmit').disabled=true;}});
+$('fBi').addEventListener('input',()=>{if(biOK){biOK=false;$('biMsg').className='feedback';$('appSubmit').disabled=true;}});
 $('fCv').addEventListener('change',e=>{
   const f=e.target.files&&e.target.files[0];const el=$('cvName');
   if(!f){el.hidden=true;el.textContent='';return;}
@@ -224,7 +226,7 @@ $('appForm').addEventListener('submit',e=>{
   if(tel.replace(/\D/g,'').length<9)return show('Insere um telefone/WhatsApp válido com pelo menos 9 dígitos.');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return show('Insere um e-mail válido.');
   if(!funcao)return show('Escolhe a função pretendida.');
-  if(!baiOK)return show('Valida primeiro o código da ordem BAI.');
+  if(!biOK)return show('Valida primeiro o número do BI.');
   if(!cv)return show('Envia o currículo em PDF.');
   if(!(/\.pdf$/i.test(cv.name)||cv.type==='application/pdf'))return show('O currículo tem de ser um ficheiro PDF.');
   const x=currentApp;if(!x)return show('Escolhe primeiro uma instituição.');
@@ -233,7 +235,7 @@ $('appForm').addEventListener('submit',e=>{
   const seq=String(apps.length+1).padStart(4,'0');
   const numero='PULSO-'+ano+'-'+seq;
   const codigo='PLS-'+ano+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
-  const reg={numero,codigo,nome,nasc,tel,email,funcao,instituicao:x.nome,setor:x.setor,provincia:x.prov.join(' e '),municipio:x.mun.join(' e '),vagas:x.total,bai:$('fBai').value.trim().toUpperCase(),cv:cv.name,status:'Recebida',data:new Date().toISOString()};
+  const reg={numero,codigo,nome,nasc,tel,email,funcao,instituicao:x.nome,setor:x.setor,provincia:x.prov.join(' e '),municipio:x.mun.join(' e '),vagas:x.total,bi:biNormalizado($('fBi').value),cv:cv.name,status:'Recebida',data:new Date().toISOString()};
   apps.push(reg);saveApps(apps);
   msg.className='feedback ok';
   msg.innerHTML='✓ Candidatura enviada com sucesso!<br><strong>Número:</strong> '+esc(numero)+'<br><strong>Código de consulta:</strong> '+esc(codigo)+'<br>Guarda este código e usa-o no botão “Consultar candidatura”.';
@@ -248,7 +250,7 @@ const STATUS_FLOW=['Recebida','Em análise','Pré-selecionado','Aprovado'];
 function consultHTML(r){
   const idx=STATUS_FLOW.indexOf(r.status);
   const data=r.data?new Date(r.data).toLocaleDateString('pt-AO'):'—';
-  const rows=[['Número da candidatura',r.numero],['Código de consulta',r.codigo],['Candidato',r.nome],['Função pretendida',r.funcao],['Instituição',r.instituicao],['Setor',r.setor],['Província',r.provincia],['Município',r.municipio||'—'],['Vagas da instituição',r.vagas],['Data de envio',data],['Ordem BAI',r.bai],['Currículo',r.cv]];
+  const rows=[['Número da candidatura',r.numero],['Código de consulta',r.codigo],['Candidato',r.nome],['Função pretendida',r.funcao],['Instituição',r.instituicao],['Setor',r.setor],['Província',r.provincia],['Município',r.municipio||'—'],['Vagas da instituição',r.vagas],['Data de envio',data],['Número de BI',r.bi||r.bai||'—'],['Currículo',r.cv]];
   return '<div class="status-hero"><span class="dot" aria-hidden="true"></span><div><strong>Estado: '+esc(r.status)+'</strong><span>'+esc(r.instituicao)+' · '+esc(r.provincia)+'</span></div></div>'
   +'<dl class="kv">'+rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v??'—')+'</dd></div>').join('')+'</dl>'
   +'<ol class="timeline">'+STATUS_FLOW.map((s,i)=>'<li class="'+(i<idx?'done':i===idx?'current':'')+'"><span class="tdot">'+(i<idx?'✓':(i+1))+'</span><span>'+s+'</span></li>').join('')+'</ol>'
