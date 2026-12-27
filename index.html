@@ -61,7 +61,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="./pwa.css?v=20261121-07">
   <link rel="stylesheet" href="social-links.css?v=20261123-01">
-  <link rel="stylesheet" href="candidaturas.css?v=20261222-01">
+  <link rel="stylesheet" href="candidaturas.css?v=20261227-01">
+  <link rel="stylesheet" href="anuncio-candidaturas.css?v=20261227-01">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="pulso-clean.css?v=20261205-01">
 </head>
@@ -189,8 +190,15 @@
     </div>
     <p class="account-type-note">Os pedidos empresariais e de parceria usam a conta PULSO normal; se ainda não tens uma, cria primeiro uma conta normal e depois regressa para submeter o pedido.</p>
   </dialog>
+  <dialog class="anuncio-dialog" id="anuncioDialog" aria-label="Anúncio PULSO: candidaturas abertas">
+    <button class="anuncio-close" id="anuncioClose" type="button" aria-label="Fechar anúncio">×</button>
+    <a class="anuncio-media" href="./candidaturas.html" aria-label="Candidaturas abertas em Saúde, Educação e Empresas e Serviços, em todas as províncias de Angola. Candidata-te já.">
+      <img src="assets/anuncio-candidaturas-pulso.jpg" alt="Candidaturas abertas PULSO. Saúde, Educação e Empresas e Serviços. Em todas as províncias de Angola. Candidata-te já." width="1080" height="1350" fetchpriority="high">
+    </a>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="account-type-choice.js?v=20261129-02"></script>
   <script src="./pwa.js?v=20261121-06" defer></script>
+  <script src="anuncio-candidaturas.js?v=20261227-01" defer></script>
 </body>
 </html>
