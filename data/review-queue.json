@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T23:07:06.526737+00:00",
+  "generated_at": "2026-12-28T22:35:49.226104+00:00",
   "items": [
     {
       "id": "auto-dd7c6efcde79c1c4a548",
@@ -76,16 +76,6 @@
       "source_id": "us-embassy-luanda",
       "url": "https://ao.usembassy.gov/feed/",
       "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "source_id": "german-embassy-luanda",
-      "url": "https://luanda.diplo.de/ao-pt/ueber-uns/jobs",
-      "error": "HTTP Error 400: Bad Request"
-    },
-    {
-      "source_id": "german-embassy-luanda",
-      "url": "https://luanda.diplo.de/ao-pt/ueber-uns/seite-stellenangebote-877978",
-      "error": "HTTP Error 400: Bad Request"
     }
   ]
 }
