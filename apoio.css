@@ -8,9 +8,11 @@
 .nav-mobile-actions .support-cta{padding:0 13px}
 .home-hero-actions{display:flex;align-items:center;gap:10px;margin-top:13px}
 .home-hero-actions .candidaturas-hero-button,.home-hero-actions .hero-support-cta{flex:1 1 0;min-width:0;width:100%;min-height:43px;margin:0;padding:0 18px;border-radius:11px;font-size:11px;font-weight:900;text-align:center}
-.home-hero-actions .hero-support-cta{border:1px solid #ffffffd9;background:#fff;color:#174baa;box-shadow:0 4px 12px #031c5720}
-.home-hero-actions .hero-support-cta:hover{background:#f4f7ff;border-color:#fff}
-.candidaturas-support-row .support-cta{min-height:43px;padding:0 15px;border:1px solid #b9cbed;background:#fff;color:#174baa;border-radius:12px;box-shadow:0 2px 7px #061a380d}
+.support-cta-icon{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.home-hero-actions .hero-support-cta{border:1px solid #ffffff9c;background:rgba(255,255,255,.13);color:#fff;box-shadow:inset 0 1px rgba(255,255,255,.28),0 6px 18px rgba(1,18,50,.22);backdrop-filter:blur(12px) saturate(145%);-webkit-backdrop-filter:blur(12px) saturate(145%)}
+.home-hero-actions .hero-support-cta:hover{background:rgba(255,255,255,.2);border-color:#fff}
+.candidaturas-support-row .support-cta{min-height:43px;padding:0 15px;border:1px solid #ffffff9c;background:rgba(255,255,255,.13);color:#fff;border-radius:12px;box-shadow:inset 0 1px rgba(255,255,255,.28),0 6px 18px rgba(1,18,50,.22);backdrop-filter:blur(12px) saturate(145%);-webkit-backdrop-filter:blur(12px) saturate(145%)}
+.candidaturas-support-row .support-cta:hover{background:rgba(255,255,255,.2);border-color:#fff}
 .dashboard-body .dash-top-actions .support-cta{min-height:35px;padding:0 13px;border:1px solid #f3c43b;background:#ffcf45;color:#172956;font-size:11px;box-shadow:none}
 .profile-menu-link{display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:#374869;text-align:left;font-size:11px;font-weight:700;text-decoration:none}
 .profile-menu-link:hover{background:#f1f5fc;color:#0d4bc5}
@@ -22,3 +24,9 @@ html[data-theme="night"] .profile-menu-link:hover{background:#1a2a43;color:#9fc3
 .candidaturas-support-row>button{flex:1 1 0;min-width:0;width:100%;min-height:43px;margin-top:0;padding:0 12px;white-space:nowrap}
 .candidaturas-support-row .consult-top{margin-top:0!important;border-radius:12px;font-size:13px}
 .candidaturas-support-row .support-cta{justify-content:center}
+.consult-instructions{margin:0;color:#56657b;font-size:12px;line-height:1.5}
+.consult-forgot-code{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;color:#315f96;font-size:13px;font-weight:700;text-decoration:none}
+.consult-forgot-code svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.consult-forgot-code:hover{text-decoration:underline}
+.consult-help-divider{height:1px;margin:18px 0 16px;background:#e1e6ee}
+@media(max-width:360px){.candidaturas-support-row .consult-top{padding-left:4px;padding-right:4px;font-size:10px}}
