@@ -1,0 +1,63 @@
+/* Atalho de pedido de documento: destaque suave dentro dos cartões de categorias. */
+.document-quick-card{position:relative;border-color:#a9e5dc;background:linear-gradient(145deg,rgba(220,255,248,.96),rgba(222,243,255,.94));color:#123b49;box-shadow:inset 0 1px rgba(255,255,255,.88),0 8px 22px rgba(0,31,66,.15)}
+.document-quick-card:hover{background:linear-gradient(145deg,#e9fff9,#e8f5ff);border-color:#75d4c6}
+.document-quick-card .cat-icon{background:#fff9;color:#14766f}
+.document-quick-card .cat-icon svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.document-quick-card b{color:#163e4b;font-size:11.5px;line-height:1.2}
+.document-quick-card small{color:#53757a;font-size:9px}
+.document-new-badge{position:absolute;top:-8px;right:9px;padding:3px 8px;border-radius:999px;background:#35b8a2;color:#fff;font-size:8px;font-weight:800;line-height:1.2;box-shadow:0 3px 8px #0a76664a}
+@media(min-width:801px){.hero-bottom{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* Atalho amplo na página de vagas. */
+.document-request-banner{display:flex!important;align-items:center;gap:13px;width:100%;margin-top:17px;padding:12px 16px;border:1px solid #a6ece1;border-radius:13px;background:linear-gradient(105deg,#d5fff4,#dcefff);color:#123d4a!important;text-decoration:none!important;box-shadow:inset 0 1px #ffffffd9,0 6px 17px #03174420;transition:transform .18s ease,box-shadow .18s ease}
+.document-request-banner:hover{transform:translateY(-1px);box-shadow:inset 0 1px #ffffffd9,0 9px 22px #0317442c}
+.document-request-banner:focus-visible,.document-quick-card:focus-visible{outline:3px solid #ffe071;outline-offset:3px}
+.document-banner-icon{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:11px;background:#ffffffb8;color:#087b72}
+.document-banner-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.document-banner-copy{display:grid;gap:2px;min-width:0;flex:1}
+.document-banner-copy strong{font-size:13px;line-height:1.25;color:#123d4a}
+.document-banner-copy small{font-size:11px;color:#527179}
+.document-banner-arrow{width:18px;height:18px;flex:none;color:#0d7772}
+.document-banner-arrow svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.document-request-banner{margin-top:15px;padding:11px 12px}.document-banner-copy strong{font-size:12px}}
+
+/* Página de solicitação. */
+html,body.document-page{min-height:100%;margin:0}
+.document-page,.document-page *,.document-page *::before,.document-page *::after{box-sizing:border-box}
+.document-page{min-height:100vh;background:#f4f7fd;color:#14223b;font-family:'DM Sans',Arial,sans-serif}
+.document-site-header{position:relative;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100vw - 900px)/2));background:#061a38;color:#fff}
+.document-site-brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-size:16px;font-weight:800;letter-spacing:.01em}
+.document-site-brand img{display:block;width:31px;height:31px;object-fit:contain}
+.document-menu-toggle{display:grid;place-items:center;width:38px;height:38px;border:1px solid #ffffff32;border-radius:10px;background:#ffffff0d;color:#fff;cursor:pointer}
+.document-menu-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.document-site-nav{position:absolute;z-index:5;top:calc(100% + 7px);right:max(18px,calc((100vw - 900px)/2));min-width:170px;padding:7px;border:1px solid #dce5f0;border-radius:12px;background:#fff;box-shadow:0 12px 30px #061a3826}
+.document-site-nav[hidden]{display:none}
+.document-site-nav a{display:block;padding:10px;border-radius:8px;color:#19365a;text-decoration:none;font-size:12px;font-weight:700}
+.document-site-nav a:hover{background:#eef5ff;color:#0b4ba8}
+.document-page-main{width:min(100% - 28px,560px);margin:0 auto;padding:25px 0 42px}
+.document-back-link{display:inline-flex;align-items:center;gap:7px;color:#536580;text-decoration:none;font-size:12px;font-weight:700;margin-bottom:13px}
+.document-back-link:hover{color:#0b4ba8}
+.document-page-heading h1{margin:0;color:#14223b;font-family:Manrope,'DM Sans',Arial,sans-serif;font-size:clamp(25px,6vw,31px);line-height:1.15;letter-spacing:-.04em}
+.document-page-heading p{margin:8px 0 18px;color:#53617a;font-size:13px;line-height:1.55}
+.document-form-card{padding:18px;border:1px solid #e0e7f0;border-radius:16px;background:#fff;box-shadow:0 8px 25px #172b4d0e}
+.document-form-card label{display:block;color:#1c2942;font-size:13px;font-weight:800;margin-bottom:8px}
+.document-form-card textarea{display:block;box-sizing:border-box;width:100%;min-height:104px;resize:vertical;padding:12px;border:1px solid #d7dce5;border-radius:10px;background:#fff;color:#243149;font:13px/1.5 'DM Sans',Arial,sans-serif;outline:none}
+.document-form-card textarea::placeholder{color:#7b8491}
+.document-form-card textarea:focus{border-color:#1e9e8b;box-shadow:0 0 0 3px #1e9e8b1d}
+.document-suggestions{margin-top:13px}
+.document-suggestions-title{margin:0 0 8px;color:#526078;font-size:11px;font-weight:800}
+.document-suggestion-list{display:flex;flex-wrap:wrap;gap:7px}
+.document-suggestion{display:inline-flex;align-items:center;gap:6px;min-height:31px;padding:6px 9px;border:1px solid #e0e6ed;border-radius:8px;background:#fff;color:#344159;font:600 11px 'DM Sans',Arial,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.document-suggestion:hover,.document-suggestion[aria-pressed=true]{border-color:#a9d8cf;background:#edfaf7;color:#087364}
+.document-suggestion svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.document-whatsapp-button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;margin-top:17px;padding:12px 14px;border:0;border-radius:10px;background:#2bb765;color:#fff;text-decoration:none;font:800 14px 'DM Sans',Arial,sans-serif;box-shadow:0 3px 0 #188447;cursor:pointer;transition:background .15s,transform .15s}
+.document-whatsapp-button:hover{background:#22a85a;transform:translateY(-1px)}
+.document-whatsapp-button:focus-visible{outline:3px solid #155c3b;outline-offset:3px}
+.document-whatsapp-button svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.document-form-note{margin:11px 0 0;color:#53617a;text-align:center;font-size:10px;line-height:1.45}
+.document-trust-card{display:grid;gap:10px;margin-top:13px;padding:13px;border:1px solid #e2e8ef;border-radius:13px;background:#fff;box-shadow:0 4px 14px #172b4d08}
+.document-trust-card p{display:flex;align-items:flex-start;gap:8px;margin:0;color:#29364d;font-size:11px;line-height:1.4}
+.document-trust-card svg{width:15px;height:15px;flex:none;margin-top:1px;fill:none;stroke:#169778;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.document-page-footer{margin-top:22px;color:#76839a;text-align:center;font-size:10px}
+@media(max-width:420px){.document-page-main{padding-top:20px}.document-form-card{padding:15px}}
+@media(prefers-reduced-motion:reduce){.document-request-banner,.document-whatsapp-button,.document-suggestion{transition:none}}
