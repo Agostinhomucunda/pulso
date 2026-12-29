@@ -58,9 +58,10 @@
     position: absolute;
     top: 14px;
     right: 70px;
-    gap: 0;
+    gap: 6px;
+    flex-direction: row-reverse;
   }
-  .site-header .header-actions > :not(.notification-trigger) {
+  .site-header .header-actions > :not(.notification-trigger):not([data-open="login"]) {
     display: none !important;
   }
   .site-header .notification-trigger {
@@ -68,6 +69,18 @@
     place-items: center;
     width: 39px;
     height: 39px;
+  }
+  .site-header .header-actions [data-open="login"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 39px;
+    padding: 0 10px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .site-header .header-actions > [hidden] {
+    display: none !important;
   }
 }
 

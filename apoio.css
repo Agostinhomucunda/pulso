@@ -7,7 +7,7 @@
 .support-cta:hover{background:#ffd965;transform:translateY(-1px);box-shadow:none}
 .nav-mobile-actions .support-cta{padding:0 13px}
 .home-hero-actions{display:flex;align-items:center;gap:10px;margin-top:13px}
-.home-hero-actions .candidaturas-hero-button,.home-hero-actions .hero-support-cta{min-height:43px;margin:0;padding:0 18px;border-radius:11px;font-size:11px;font-weight:900}
+.home-hero-actions .candidaturas-hero-button,.home-hero-actions .hero-support-cta{flex:1 1 0;min-width:0;width:100%;min-height:43px;margin:0;padding:0 18px;border-radius:11px;font-size:11px;font-weight:900;text-align:center}
 .home-hero-actions .hero-support-cta{border:1px solid #ffffffd9;background:#fff;color:#174baa;box-shadow:0 4px 12px #031c5720}
 .home-hero-actions .hero-support-cta:hover{background:#f4f7ff;border-color:#fff}
 .candidaturas-support-row .support-cta{min-height:43px;padding:0 15px;border:1px solid #b9cbed;background:#fff;color:#174baa;border-radius:12px;box-shadow:0 2px 7px #061a380d}
@@ -16,6 +16,9 @@
 .profile-menu-link:hover{background:#f1f5fc;color:#0d4bc5}
 html[data-theme="night"] .profile-menu-link{color:#b4c4df}
 html[data-theme="night"] .profile-menu-link:hover{background:#1a2a43;color:#9fc3ff}
-@media(max-width:800px){.home-hero-actions .candidaturas-hero-button{width:auto;flex:0 1 auto}.home-hero-actions .hero-support-cta{flex:0 0 auto}}
 @media(max-width:520px){.home-hero-actions{gap:8px}.home-hero-actions .candidaturas-hero-button,.home-hero-actions .hero-support-cta{min-height:40px;padding:0 14px;font-size:10px}}
 @media(max-width:375px){.home-hero-actions{gap:7px}.home-hero-actions .candidaturas-hero-button,.home-hero-actions .hero-support-cta{padding:0 11px;font-size:9px}}
+.candidaturas-support-row{display:flex;align-items:stretch;gap:10px;margin-top:14px;flex-wrap:nowrap}
+.candidaturas-support-row>button{flex:1 1 0;min-width:0;width:100%;min-height:43px;margin-top:0;padding:0 12px;white-space:nowrap}
+.candidaturas-support-row .consult-top{margin-top:0!important;border-radius:12px;font-size:13px}
+.candidaturas-support-row .support-cta{justify-content:center}
