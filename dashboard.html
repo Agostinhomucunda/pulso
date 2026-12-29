@@ -10,6 +10,7 @@
   <link rel="icon" href="assets/pulso-mark-3d-small.png" type="image/png">
   <link rel="stylesheet" href="styles.css?v=20261127-01">
   <link rel="stylesheet" href="dashboard.css?v=20261127-05">
+  <link rel="stylesheet" href="apoio.css?v=20261229-01">
   <link rel="stylesheet" href="community.css?v=20261124-09">
   <link rel="stylesheet" href="pulso-dialogs.css?v=20261125-01">
   <link rel="stylesheet" href="automation.css?v=20261120-20">
@@ -17,6 +18,7 @@
   <link rel="stylesheet" href="candidaturas.css?v=20261227-01">
   <script type="module" src="dashboard.js?v=20261227-01"></script>
   <script type="module" src="whatsapp-alerts.js?v=20261126-01"></script>
+  <script src="apoio.js?v=20261229-01" defer></script>
   <link rel="manifest" href="./manifest.webmanifest?v=20261121-07">
   <link rel="apple-touch-icon" href="./assets/pwa-icon-192-v2.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -40,6 +42,7 @@
       <span><strong>PULSO</strong><small>Oportunidades em movimento.</small></span>
     </a>
     <div class="dash-top-actions">
+      <button class="support-cta dash-support-cta" type="button" data-support-open>Apoiar</button>
       <button class="browser-alert-btn" id="browserAlertButton" type="button" aria-label="Activar notificações neste dispositivo"><svg class="browser-alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="browserAlertLabel">Activar avisos</span></button>
       <button class="dash-bell" id="notificationBell" type="button" aria-label="Abrir notificações">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
@@ -103,7 +106,7 @@
       <section class="dash-view" data-panel="overview" hidden>
         <div class="dashboard-hero">
           <div class="dashboard-hero-glow"></div><div class="dashboard-hero-orbit orbit-a"></div><div class="dashboard-hero-orbit orbit-b"></div><video class="pulso-device-video dashboard-device-video" src="assets/video/pulso-laptop.webm?v=20261120-17" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-          <div class="dash-hero-copy"><span class="hero-overline"><span class="dash-live-dot"></span> O TEU PAINEL PULSO</span><h1 id="welcomeHeading">Olá. O teu próximo passo começa aqui.</h1><p>Acompanha oportunidades confirmadas, organiza a tua procura e recebe alertas que fazem sentido para ti.</p><button class="hero-action" type="button" data-view="opportunities">Explorar oportunidades <span>→</span></button><a class="candidaturas-hero-button candidaturas-dashboard-button" href="./candidaturas.html">Candidaturas</a></div>
+          <div class="dash-hero-copy"><span class="hero-overline"><span class="dash-live-dot"></span> O TEU PAINEL PULSO</span><h1 id="welcomeHeading">Olá. O teu próximo passo começa aqui.</h1><p>Acompanha oportunidades confirmadas, organiza a tua procura e recebe alertas que fazem sentido para ti.</p><button class="hero-action" type="button" data-view="opportunities">Explorar oportunidades <span>→</span></button><a class="candidaturas-hero-button candidaturas-dashboard-button" href="./candidaturas.html">Candidaturas</a> <button class="support-cta" type="button" data-support-open>Apoiar</button></div>
           <div class="hero-depth-card hero-depth-front"><span>O teu caminho</span><b>Mais foco.<br><em>Mais possibilidades.</em></b><small>Informação com fonte e contexto.</small></div>
           <div class="hero-depth-card hero-depth-back" aria-hidden="true"><span>P·</span></div>
           <div class="hero-hero-mark" aria-hidden="true">P<span>·</span></div>

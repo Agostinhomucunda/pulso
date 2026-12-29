@@ -2566,9 +2566,6 @@ async function initializeDashboard() {
     }
     currentUser = data.session.user;
     window.__pulsoDashboardState = { client: supabaseClient, user: currentUser };
-    window.dispatchEvent(new CustomEvent('pulso:dashboard-ready', {
-      detail: { client: supabaseClient, user: currentUser },
-    }));
     supabaseClient.auth.onAuthStateChange((_event, session) => {
       if (!session?.user) window.location.replace('./index.html');
       else {
@@ -2589,6 +2586,8 @@ async function initializeDashboard() {
     updateBrowserAlertButtons();
     $('#dashboardLoading').hidden = true;
     activateView(firstView, { updateHash: false });
+    window.__pulsoDashboardReady = true;
+    window.dispatchEvent(new CustomEvent('pulso:dashboard-ready', { detail: { client: supabaseClient, user: currentUser } }));
     window.setInterval(() => {
       if (document.visibilityState === 'visible') void loadNotifications({ poll: true });
     }, 45000);

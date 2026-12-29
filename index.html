@@ -50,6 +50,7 @@
   <title>PULSO — Empregos, bolsas e concursos em Angola</title>
   <link rel="icon" href="assets/pulso-mark-3d-small.png" type="image/png">
   <link rel="stylesheet" href="styles.css?v=20261127-01">
+  <link rel="stylesheet" href="apoio.css?v=20261229-01">
   <link rel="stylesheet" href="account-type-choice.css?v=20261121-04">
   <link rel="stylesheet" href="whatsapp-alerts-home.css?v=20261121-04">
   <script type="module" src="app.js?v=20261129-04"></script>
@@ -90,9 +91,9 @@
       <a class="nav-link" href="#bolsas">Bolsas</a>
       <a class="nav-link" href="#sobre">Sobre</a>
       <a class="nav-link" href="#contacto">Contactos</a>
-      <div class="nav-mobile-actions"><button class="btn btn-ghost" data-open="login" data-auth-state="signed-out">Entrar</button><button class="btn btn-yellow" data-open="register" data-auth-state="signed-out">Criar conta</button><button class="btn btn-ghost" data-open="account" data-auth-state="signed-in" hidden>A minha conta</button><button class="btn btn-outline-light" data-auth-signout data-auth-state="signed-in" hidden>Sair</button></div>
+      <div class="nav-mobile-actions"><button class="support-cta" type="button" data-support-open>Apoiar</button><button class="btn btn-ghost" data-open="login" data-auth-state="signed-out">Entrar</button><button class="btn btn-yellow" data-open="register" data-auth-state="signed-out">Criar conta</button><button class="btn btn-ghost" data-open="account" data-auth-state="signed-in" hidden>A minha conta</button><button class="btn btn-outline-light" data-auth-signout data-auth-state="signed-in" hidden>Sair</button></div>
     </nav>
-    <div class="header-actions"><button class="icon-btn notification-trigger" aria-label="Notificações" data-open="notifications"><svg class="bell-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><a class="btn btn-yellow whatsapp-alert-shortcut" href="./dashboard.html#whatsapp-alerts" data-auth-state="signed-in" hidden>Alertas WhatsApp</a><button class="btn btn-outline-light" data-open="login" data-auth-state="signed-out">Entrar</button><button class="btn btn-yellow" data-open="register" data-auth-state="signed-out">Criar conta</button><button class="btn btn-outline-light" data-open="account" data-auth-state="signed-in" hidden>A minha conta</button><button class="btn btn-outline-light" data-auth-signout data-auth-state="signed-in" hidden>Sair</button></div>
+    <div class="header-actions"><button class="support-cta" type="button" data-support-open>Apoiar</button><button class="icon-btn notification-trigger" aria-label="Notificações" data-open="notifications"><svg class="bell-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><a class="btn btn-yellow whatsapp-alert-shortcut" href="./dashboard.html#whatsapp-alerts" data-auth-state="signed-in" hidden>Alertas WhatsApp</a><button class="btn btn-outline-light" data-open="login" data-auth-state="signed-out">Entrar</button><button class="btn btn-yellow" data-open="register" data-auth-state="signed-out">Criar conta</button><button class="btn btn-outline-light" data-open="account" data-auth-state="signed-in" hidden>A minha conta</button><button class="btn btn-outline-light" data-auth-signout data-auth-state="signed-in" hidden>Sair</button></div>
   </header>
 
   <main>
@@ -104,6 +105,7 @@
         <form class="search-box" id="heroSearch"><label class="sr-only" for="heroQuery">Pesquisar oportunidades</label><span class="search-icon"><svg class="ui-icon ui-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.5 15.5 4.3 4.3"/></svg></span><input id="heroQuery" type="search" placeholder="Pesquisar por cargo, empresa ou área..." autocomplete="off"><button type="submit">Pesquisar</button></form>
         <a class="app-download-button" href="https://www.mediafire.com/file/pq93keli2fg9lxw/PULSO_AO.apk/file" target="_blank" rel="noopener noreferrer" aria-label="Baixar aplicação PULSO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v3h14v-3"/></svg><span>Baixar aplicação</span></a>
         <a class="candidaturas-hero-button" href="./candidaturas.html">Candidaturas</a>
+        <button class="support-cta hero-support-cta" type="button" data-support-open>Apoiar</button>
       </div>
       <div class="hero-bottom">
         <a class="quick-category" href="#oportunidades" data-category="Empregos"><span class="cat-icon"><img src="assets/logos/employment-3d.png" alt="" aria-hidden="true"></span><span><b>Empregos</b></span></a>
@@ -198,5 +200,6 @@
   <script type="module" src="account-type-choice.js?v=20261129-02"></script>
   <script src="./pwa.js?v=20261121-06" defer></script>
   <script src="anuncio-candidaturas.js?v=20261227-01" defer></script>
+  <script src="apoio.js?v=20261229-01" defer></script>
 </body>
 </html>
