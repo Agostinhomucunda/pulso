@@ -1,3 +1,5 @@
 __pycache__/
 *.py[cod]
 .env
+
+services/nif-browser-proxy/node_modules/
