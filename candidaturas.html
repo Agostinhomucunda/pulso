@@ -271,20 +271,23 @@ function resetAppForm(){
 $('biBtn').onclick=async()=>{
   const btn=$('biBtn');btn.disabled=true;btn.setAttribute('aria-busy','true');
   btn.innerHTML='<span class="bi-spinner" aria-hidden="true"></span>A validar…';
-  await new Promise(resolve=>setTimeout(resolve,5000));
   const v=$('fBi').value.trim().toUpperCase();
   if(!v){biOK=false;biFeedback(false,'Insere o número do BI para validar.');}
   else if(biValido(v)){
-    const biConsultado=biNormalizado(v);
-    biOK=true;biFeedback(true,'✓ Número de BI válido. Podes enviar a candidatura.');
+    const biConsultado=biNormalizado(v);let consulta={status:'unavailable'};
     try{
       const r=await fetch(nifProxyUrl,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({bi:biConsultado}),cache:'no-store'});
-      const data=await r.json();
-      if(biNormalizado($('fBi').value)===biConsultado&&data.status==='found'&&typeof data.name==='string'&&data.name.trim()){
-        $('fNome').value=data.name.trim();
-        $('biMsg').textContent='✓ BI válido. Nome preenchido automaticamente; confirma os restantes dados.';
+      consulta=await r.json();
+    }catch(e){/* A validação local continua disponível se o portal estiver indisponível. */}
+    if(biNormalizado($('fBi').value)===biConsultado){
+      const nome=typeof consulta.name==='string'?consulta.name.trim():'';
+      if(consulta.status==='found'&&nome){
+        $('fNome').value=nome;
+        biOK=true;biFeedback(true,'✓ BI válido. Nome preenchido automaticamente; confirma os restantes dados.');
+      }else{
+        biOK=true;biFeedback(true,'✓ BI válido. Confirma ou preenche o nome manualmente.');
       }
-    }catch(e){/* O portal é opcional: a validação local permanece válida. */}
+    }
   }
   else{biOK=false;biFeedback(false,'Número de BI inválido. Confere o formato: 9 dígitos + 2 letras da província + 3 dígitos (14 caracteres).');}
   btn.disabled=false;btn.removeAttribute('aria-busy');btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>Validar';
