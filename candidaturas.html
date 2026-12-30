@@ -97,6 +97,16 @@ dialog.app-dialog input:focus,dialog.app-dialog select:focus{border-color:#0739a
 .success-screen .codes{max-width:440px;margin:0 auto 16px}
 .success-screen .note{font-size:12.5px;color:#6b5200;background:#fff8df;border:1px solid #f0dc9a;border-radius:10px;padding:9px 11px;margin:14px auto 0;max-width:440px;text-align:left}
 .btn-submit:disabled{cursor:wait}
+.consult-recovery{margin-top:14px;text-align:center}
+.consult-recovery-toggle{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--b);font:700 13px 'DM Sans';cursor:pointer;padding:6px}
+.consult-recovery-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.consult-recovery-options{display:grid;gap:9px;margin-top:9px;padding:13px;border:1px solid #dbe6f4;border-radius:13px;background:#f7faff;text-align:left}
+.consult-recovery-options[hidden]{display:none}
+.consult-recovery-options p{margin:0;color:#48608c;font-size:12.5px;text-align:center}
+.consult-pdf-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 12px;border:1px solid #cbdcff;border-radius:10px;background:#fff;color:#0b3f9e;font:700 13px 'DM Sans';cursor:pointer}
+.consult-pdf-btn input{display:none}
+.consult-help-link{display:block;padding:4px;color:#168b57;font-size:12px;font-weight:700;text-align:center;text-decoration:none}
+.consult-pdf-msg{margin:0!important;font-size:12px!important}
 .dlg-actions{display:flex;gap:12px;margin-top:4px}
 .btn-cancel{flex:1;padding:14px;border:1.5px solid #cfdbee;border-radius:13px;background:#fff;font:700 15px 'DM Sans';color:#1c2b45;cursor:pointer}
 .btn-submit{flex:2;padding:14px;border:0;border-radius:13px;background:linear-gradient(145deg,#ffe071,#f5bc20);box-shadow:0 3px 0 #b77d08;font:800 15px 'DM Sans';color:#172956;cursor:pointer}
@@ -132,7 +142,7 @@ dialog.app-dialog input:focus,dialog.app-dialog select:focus{border-color:#0739a
 <div class="f-sec"><div class="f-grid">
 <label>Número / código da candidatura<input id="consultCode" autocomplete="off" placeholder="Ex.: PULSO-2026-0001" style="text-transform:uppercase"></label>
 <label>E-mail ou telefone<input id="consultContact" autocomplete="email" placeholder="Ex.: nome@email.com ou 923 000 000"></label>
-</div><button class="btn-submit" id="consultSubmit" type="submit" style="width:100%;margin-top:14px">Consultar estado</button><a class="consult-forgot-code" href="https://wa.me/244929315327?text=Esqueci%20meu%20c%C3%B3digo" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8"></circle><path d="m15 15 5 5"></path></svg>Esqueci o código da candidatura</a><div class="consult-help-divider" aria-hidden="true"></div><p class="consult-instructions" id="consultHint">Insere os mesmos dados que utilizaste ao submeter a candidatura.</p></div>
+</div><button class="btn-submit" id="consultSubmit" type="submit" style="width:100%;margin-top:14px">Consultar estado</button><div class="consult-recovery-options"><p>Também podes consultar usando o comprovativo PDF.</p><label class="consult-pdf-btn" for="consultPdf">Consultar com comprovativo PDF<input id="consultPdf" type="file" accept=".pdf,application/pdf" aria-label="Consultar com comprovativo PDF"></label><a class="consult-forgot-code" href="https://wa.me/244929315327?text=Esqueci%20meu%20c%C3%B3digo" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8"></circle><path d="m15 15 5 5"></path></svg>Esqueci o código da candidatura</a><p class="feedback consult-pdf-msg" id="consultPdfMsg" role="status" aria-live="polite"></p></div><div class="consult-help-divider" aria-hidden="true"></div><p class="consult-instructions" id="consultHint">Insere os mesmos dados que utilizaste ao submeter a candidatura.</p></div>
 <div id="consultResult" hidden></div>
 </form></div></dialog><dialog id="d" class="app-dialog" aria-labelledby="dt">
 <div class="dlg-head"><button class="x" type="button" aria-label="Fechar">×</button><span class="dlg-kicker">Pulso · Candidatura de emprego</span><h2 id="dt"></h2><p class="dlg-sub" id="dSub"></p></div>
@@ -145,7 +155,7 @@ dialog.app-dialog input:focus,dialog.app-dialog select:focus{border-color:#0739a
 <p class="feedback" id="biMsg" role="status" aria-live="polite"></p></div>
 <div class="f-sec"><h3>2. Dados Pessoais</h3><div class="f-grid">
 <label>Nome completo<input id="fNome" autocomplete="name" required placeholder="Ex.: Maria dos Santos"></label>
-<label>Data nascimento<small>Escreve no formato dia/mês/ano</small><input id="fNasc" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="DD/MM/AAAA" required></label>
+<label>Data nascimento<input id="fNasc" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="DD/MM/AAAA" required></label>
 <label>Telefone / WhatsApp<input id="fTel" type="tel" autocomplete="tel" required placeholder="Ex.: 923 000 000"></label>
 <label>E-mail<input id="fEmail" type="email" autocomplete="email" required placeholder="nome@exemplo.ao"></label>
 </div></div>
@@ -562,6 +572,31 @@ function consultHTML(r){
 }
 $('consultTop').onclick=()=>{$('consultDialog').showModal();setTimeout(()=>$('consultCode').focus(),50);};
 $('consultClose').onclick=()=>$('consultDialog').close();
+async function lerDadosDoComprovativo(file){
+  const msg=$('consultPdfMsg');msg.className='feedback info consult-pdf-msg';msg.textContent='A ler o comprovativo…';
+  try{
+    const pdfjs=await import('https://esm.sh/pdfjs-dist@4.10.38/legacy/build/pdf.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
+    const pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),disableWorker:true}).promise;
+    let texto='';
+    for(let i=1;i<=pdf.numPages;i++){
+      const page=await pdf.getPage(i);const content=await page.getTextContent();
+      texto+=' '+content.items.map(item=>item.str||'').join(' ');
+    }
+    const limpo=texto.replace(/\s+/g,' ').trim();
+    const numero=limpo.match(/PULSO-\d{4}-[A-Z0-9-]+/i)?.[0]?.toUpperCase();
+    const codigo=limpo.match(/PLS-\d{4}-[A-Z0-9]+/i)?.[0]?.toUpperCase();
+    const email=limpo.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0]?.toLowerCase();
+    if(!numero&&!codigo)throw new Error('Não encontrei o número ou o código neste comprovativo.');
+    $('consultCode').value=codigo||numero;$('consultContact').value=email||'';
+    msg.className='feedback ok consult-pdf-msg';msg.textContent='Comprovativo lido. A consultar a candidatura…';
+    $('consultForm').requestSubmit();
+  }catch(error){
+    console.warn('Leitura do comprovativo falhou',error);
+    msg.className='feedback err consult-pdf-msg';msg.textContent=error?.message||'Não foi possível ler este PDF. Usa o contacto WhatsApp para pedir ajuda.';
+  }
+}
+$('consultPdf').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)void lerDadosDoComprovativo(file);e.target.value='';});
 $('consultForm').addEventListener('submit',e=>{
   e.preventDefault();
   const code=$('consultCode').value.trim().toUpperCase(),contact=$('consultContact').value.trim().toLowerCase(),box=$('consultResult'),hint=$('consultHint');
