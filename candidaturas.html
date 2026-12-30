@@ -249,6 +249,7 @@ $('g').onclick=e=>{
    não confirma que o BI foi emitido nem o dígito de controlo (algoritmo não publicado). */
 const biNormalizado=c=>String(c||'').trim().toUpperCase().replace(/[\s.\-/]/g,'');
 const biValido=c=>/^\d{9}[A-Z]{2}\d{3}$/.test(biNormalizado(c));
+const nifProxyUrl=`${SUPABASE_URL}/functions/v1/consultar-nif`;
 function dataNascimentoISO(value){
   const raw=String(value||'').trim();
   const m=raw.match(/^(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})$/);
@@ -273,7 +274,18 @@ $('biBtn').onclick=async()=>{
   await new Promise(resolve=>setTimeout(resolve,5000));
   const v=$('fBi').value.trim().toUpperCase();
   if(!v){biOK=false;biFeedback(false,'Insere o número do BI para validar.');}
-  else if(biValido(v)){biOK=true;biFeedback(true,'✓ Número de BI válido. Podes enviar a candidatura.');}
+  else if(biValido(v)){
+    const biConsultado=biNormalizado(v);
+    biOK=true;biFeedback(true,'✓ Número de BI válido. Podes enviar a candidatura.');
+    try{
+      const r=await fetch(nifProxyUrl,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({bi:biConsultado}),cache:'no-store'});
+      const data=await r.json();
+      if(biNormalizado($('fBi').value)===biConsultado&&data.status==='found'&&typeof data.name==='string'&&data.name.trim()){
+        $('fNome').value=data.name.trim();
+        $('biMsg').textContent='✓ BI válido. Nome preenchido automaticamente; confirma os restantes dados.';
+      }
+    }catch(e){/* O portal é opcional: a validação local permanece válida. */}
+  }
   else{biOK=false;biFeedback(false,'Número de BI inválido. Confere o formato: 9 dígitos + 2 letras da província + 3 dígitos (14 caracteres).');}
   btn.disabled=false;btn.removeAttribute('aria-busy');btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>Validar';
 };
