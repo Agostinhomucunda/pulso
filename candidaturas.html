@@ -63,7 +63,8 @@ dialog.app-dialog input:focus,dialog.app-dialog select:focus{border-color:#0739a
 .bi-row{display:flex;gap:10px;align-items:flex-end}
 .bi-row .grow{flex:1}
 .btn-validar{flex:none;padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(145deg,#ffe071,#f5bc20);box-shadow:0 3px 0 #b77d08;font:800 14px 'DM Sans';color:#172956;cursor:pointer}
-.btn-validar:disabled{background:#e3e8f1;box-shadow:none;color:#5b6880;cursor:not-allowed}
+.btn-validar:disabled{background:#e3e8f1;box-shadow:none;color:#5b6880;cursor:wait}
+.bi-spinner{display:inline-block;width:14px;height:14px;margin-right:7px;border:2px solid #71809a;border-top-color:#172956;border-radius:50%;vertical-align:-2px;animation:spin .7s linear infinite}
 .feedback{margin-top:10px;padding:11px 14px;border-radius:12px;font-size:13.5px;font-weight:700;display:none}
 .feedback.ok{display:block;background:#e7f8f0;color:#0a6b46;border:1px solid #9fe3c2}
 .feedback.err{display:block;background:#fdecec;color:#a11414;border:1px solid #f3b8b8}
@@ -144,7 +145,7 @@ dialog.app-dialog input:focus,dialog.app-dialog select:focus{border-color:#0739a
 <p class="feedback" id="biMsg" role="status" aria-live="polite"></p></div>
 <div class="f-sec"><h3>2. Dados Pessoais</h3><div class="f-grid">
 <label>Nome completo<input id="fNome" autocomplete="name" required placeholder="Ex.: Maria dos Santos"></label>
-<label>Data nascimento<input id="fNasc" type="date" required></label>
+<label>Data nascimento<small>Escreve no formato dia/mês/ano</small><input id="fNasc" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="DD/MM/AAAA" required></label>
 <label>Telefone / WhatsApp<input id="fTel" type="tel" autocomplete="tel" required placeholder="Ex.: 923 000 000"></label>
 <label>E-mail<input id="fEmail" type="email" autocomplete="email" required placeholder="nome@exemplo.ao"></label>
 </div></div>
@@ -238,6 +239,13 @@ $('g').onclick=e=>{
    não confirma que o BI foi emitido nem o dígito de controlo (algoritmo não publicado). */
 const biNormalizado=c=>String(c||'').trim().toUpperCase().replace(/[\s.\-/]/g,'');
 const biValido=c=>/^\d{9}[A-Z]{2}\d{3}$/.test(biNormalizado(c));
+function dataNascimentoISO(value){
+  const raw=String(value||'').trim();
+  const m=raw.match(/^(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})$/);
+  if(!m)return /^\d{4}-\d{2}-\d{2}$/.test(raw)?raw:null;
+  const [,dia,mes,ano]=m;const d=new Date(`${ano}-${mes}-${dia}T00:00:00`);
+  return d.getFullYear()===Number(ano)&&d.getMonth()+1===Number(mes)&&d.getDate()===Number(dia)?`${ano}-${mes}-${dia}`:null;
+}
 let biOK=false,currentApp=null,currentAppReg=null;
 const appKey='pulso_candidaturas_demo_v1';
 const loadApps=()=>{try{return JSON.parse(localStorage.getItem(appKey)||'[]')}catch(e){return[]}};
@@ -249,13 +257,21 @@ function resetAppForm(){
   $('cvName').hidden=false;$('cvName').textContent='Nenhum ficheiro selecionado';$('cvName').style.color='';$('appSubmit').disabled=true;$('appSubmit').textContent='Enviar candidatura →';
   $('processingView').hidden=true;$('successView').hidden=true;$('formView').hidden=false;
 }
-$('biBtn').onclick=()=>{
+$('biBtn').onclick=async()=>{
+  const btn=$('biBtn');btn.disabled=true;btn.setAttribute('aria-busy','true');
+  btn.innerHTML='<span class="bi-spinner" aria-hidden="true"></span>A validar…';
+  await new Promise(resolve=>setTimeout(resolve,5000));
   const v=$('fBi').value.trim().toUpperCase();
-  if(!v){biOK=false;biFeedback(false,'Insere o número do BI para validar.');return;}
-  if(biValido(v)){biOK=true;biFeedback(true,'✓ Número de BI válido. Podes enviar a candidatura.');}
+  if(!v){biOK=false;biFeedback(false,'Insere o número do BI para validar.');}
+  else if(biValido(v)){biOK=true;biFeedback(true,'✓ Número de BI válido. Podes enviar a candidatura.');}
   else{biOK=false;biFeedback(false,'Número de BI inválido. Confere o formato: 9 dígitos + 2 letras da província + 3 dígitos (14 caracteres).');}
+  btn.disabled=false;btn.removeAttribute('aria-busy');btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>Validar';
 };
 $('fBi').addEventListener('input',()=>{if(biOK){biOK=false;$('biMsg').className='feedback';$('appSubmit').disabled=true;}});
+$('fNasc').addEventListener('input',e=>{
+  const digits=e.target.value.replace(/\D/g,'').slice(0,8);
+  e.target.value=digits.length>4?digits.slice(0,2)+'/'+digits.slice(2,4)+'/'+digits.slice(4):digits.length>2?digits.slice(0,2)+'/'+digits.slice(2):digits;
+});
 $('fCv').addEventListener('change',e=>{
   const f=e.target.files&&e.target.files[0];const el=$('cvName');
   if(!f){el.hidden=false;el.textContent='Nenhum ficheiro selecionado';el.style.color='';return;}
@@ -296,7 +312,7 @@ function pdfStr(s){ // string literal PDF a partir de bytes cp1252
   }
   return '('+o+')';
 }
-function fmtNasc(v){if(!v)return '—';const p=String(v).split('-');return p.length===3?(p[2]+'/'+p[1]+'/'+p[0]):String(v);}
+function fmtNasc(v){if(!v)return '—';const raw=String(v).trim();const iso=dataNascimentoISO(raw);if(iso){const p=iso.split('-');return p[2]+'/'+p[1]+'/'+p[0];}return raw;}
 function fmtDataHora(iso){try{const d=new Date(iso);const p=n=>String(n).padStart(2,'0');return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+'  '+p(d.getHours())+':'+p(d.getMinutes());}catch(e){return String(iso||'—');}}
 function wrapText(txt,maxChars){
   const words=String(txt).split(/\s+/).filter(Boolean);const lines=[];let cur='';
@@ -305,6 +321,8 @@ function wrapText(txt,maxChars){
 }
 async function gerarComprovativoPDF(r){
   const [brasao,marca]=await Promise.all([loadImg(PDF_ASSETS.brasao).catch(()=>null),loadImg(PDF_ASSETS.marca).catch(()=>null)]);
+  const dataNasc=r.nasc||r.dataNascimento||r.birth_date;
+  const telefone=r.tel||r.telefone||r.phone;
   const W=595.28,H=841.89,MM=2.83465;
   const objs=[];let nextId=1;
   const addObj=(body)=>{const id=nextId++;objs[id]=body;return id;};
@@ -350,8 +368,8 @@ async function gerarComprovativoPDF(r){
   txtC(y,'COMPROVATIVO DE CANDIDATURA','F2',18,NAVY);y-=18;
   txtC(y,'Documento gerado automaticamente com os dados submetidos no formulário.','F1',11,GREY);y-=30;
   const rows=[['Número da candidatura',r.numero],['Código de consulta',r.codigo],['Estado',r.status||'Recebida'],
-  ['Nome completo',r.nome],['Data de nascimento',fmtNasc(r.nasc)],['Número do BI',r.bi||r.bai||'—'],
-  ['Telefone / WhatsApp',r.tel],['E-mail',r.email],['Função pretendida',r.funcao],['Instituição',r.instituicao],
+  ['Nome completo',r.nome||r.full_name],['Data de nascimento',fmtNasc(dataNasc)],['Número do BI',r.bi||r.bai||r.bi_number||'—'],
+  ['Telefone / WhatsApp',telefone],['E-mail',r.email],['Função pretendida',r.funcao||r.role_name],['Instituição',r.instituicao||r.institution_name],
   ['Setor',r.setor],['Província',r.provincia],['Município',r.municipio||'—'],['Vagas da instituição',String(r.vagas??'—')],
   ['Currículo enviado',r.cv],['Data e hora de envio',fmtDataHora(r.data)]];
   const x0=51,x1=W-51,colW=(x1-x0)/2-6;
@@ -379,11 +397,13 @@ async function gerarComprovativoPDF(r){
   }
   y-=6;
   // caixa NOTA
-  C.push('q 1 0.973 0.875 rg 0.941 0.863 0.604 RG '+x0+' '+(y-64)+' '+(x1-x0)+' 64 re B Q');
+  C.push('q 1 0.973 0.875 rg 0.941 0.863 0.604 RG '+x0+' '+(y-78)+' '+(x1-x0)+' 78 re B Q');
   txt(x0+14,y-18,'NOTA — GUARDE ESTE ARQUIVO','F2',11,'0.420 0.322 0.0');
   const nota='Guarde este ficheiro num lugar seguro. Ele é a prova de que submeteu a candidatura: contém o seu número de candidatura e o código de consulta. Se perder os dados de acesso, apresente este documento para recuperar e acompanhar o estado da candidatura.';
-  wrapText(nota,88).slice(0,3).forEach((ln,j)=>txt(x0+14,y-34-j*13,ln,'F1',10,'0.420 0.322 0.0'));
-  y-=86;
+  wrapText(nota,88).slice(0,2).forEach((ln,j)=>txt(x0+14,y-34-j*12,ln,'F1',9.5,'0.420 0.322 0.0'));
+  const contacto='CONTACTO PULSO · WhatsApp +244 929 315 327 · pulsobussines@gmail.com';
+  wrapText(contacto,78).slice(0,2).forEach((ln,j)=>txt(x0+14,y-61-j*10,ln,'F2',8.5,'0.259 0.333 0.478'));
+  y-=100;
   txtC(y,'PULSO · Plataforma de candidaturas de emprego — República de Angola','F1',9,GREY);y-=13;
   txtC(y,'Documento automático gerado em '+fmtDataHora(r.data)+'  ·  Nº '+(r.numero||'')+'  ·  Código '+(r.codigo||''),'F1',8,GREY);
   const content=new TextEncoder().encode(C.join('\n'));
@@ -443,10 +463,10 @@ function resetAppDialog(){
 $('appForm').addEventListener('submit',e=>{
   e.preventDefault();
   const msg=$('appMsg');
-  const nome=$('fNome').value.trim(),nasc=$('fNasc').value,tel=$('fTel').value.trim(),email=$('fEmail').value.trim(),funcao=$('funcao').value,cv=$('fCv').files&&$('fCv').files[0];
+  const nome=$('fNome').value.trim(),nascInput=$('fNasc').value.trim(),nasc=dataNascimentoISO(nascInput),tel=$('fTel').value.trim(),email=$('fEmail').value.trim(),funcao=$('funcao').value,cv=$('fCv').files&&$('fCv').files[0];
   const show=(t)=>{msg.className='feedback err';msg.textContent=t;msg.scrollIntoView({behavior:'smooth',block:'center'});};
   if(nome.split(/\s+/).filter(Boolean).length<2)return show('Insere o nome completo (nome e apelido).');
-  if(!nasc)return show('Insere a data de nascimento.');
+  if(!nasc)return show('Insere uma data de nascimento válida no formato DD/MM/AAAA.');
   const idade=(Date.now()-new Date(nasc+'T00:00:00'))/31557600000;
   if(!(idade>=14&&idade<=90))return show('Data de nascimento inválida.');
   if(tel.replace(/\D/g,'').length<9)return show('Insere um telefone/WhatsApp válido com pelo menos 9 dígitos.');
