@@ -473,8 +473,10 @@ $('appForm').addEventListener('submit',e=>{
     if(sb){
       try{
         const pasta=sbUser?sbUser.id:'anon';
-        const path=pasta+'/'+numero+'/curriculo.pdf';
-        const up=await sb.storage.from('pulso-candidatura-cvs').upload(path,cv,{contentType:'application/pdf',upsert:true});
+        // Cada envio usa um caminho novo: a policy pública autoriza INSERT,
+        // mas não UPDATE/SELECT necessários para um upload com upsert=true.
+        const path=pasta+'/'+numero+'-'+crypto.randomUUID()+'/curriculo.pdf';
+        const up=await sb.storage.from('pulso-candidatura-cvs').upload(path,cv,{contentType:'application/pdf',upsert:false});
         if(up.error) throw up.error;
         const payload={
           numero,codigo,
@@ -500,15 +502,15 @@ $('appForm').addEventListener('submit',e=>{
         if(ins.error&&(ins.error.code==='23505')){ // número já existe noutro dispositivo: gera um novo e tenta uma vez mais
           numero='PULSO-'+ano+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
           payload.numero=numero; reg.numero=numero;
-          const path2=pasta+'/'+numero+'/curriculo.pdf';
-          const up2=await sb.storage.from('pulso-candidatura-cvs').upload(path2,cv,{contentType:'application/pdf',upsert:true});
+          const path2=pasta+'/'+numero+'-'+crypto.randomUUID()+'/curriculo.pdf';
+          const up2=await sb.storage.from('pulso-candidatura-cvs').upload(path2,cv,{contentType:'application/pdf',upsert:false});
           if(up2.error) throw up2.error;
           payload.cv_storage_path=path2;
           ins=await sb.from('job_applications').insert(payload);
         }
         if(ins.error) throw ins.error;
         reg.cv_storage_path=payload.cv_storage_path; gravadoRemoto=true;
-      }catch(err){ console.warn('Gravação remota falhou; a guardar localmente.',err); }
+      }catch(err){ console.warn('Gravação remota falhou; a guardar localmente.',{phase:'application_submission',message:err?.message||String(err),code:err?.code||null,status:err?.status||null}); }
     }
     apps.push(reg);saveApps(apps);currentAppReg=reg;
     const espera=Math.max(0,1200-(Date.now()-t0));
