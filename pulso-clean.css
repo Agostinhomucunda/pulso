@@ -61,11 +61,11 @@ body{font-size:16px;color:var(--ink)}
 .app-download-button:hover{background:transparent;box-shadow:none;color:var(--yellow)}
 .app-download-button svg{width:16px;height:16px}
 .hero-bottom{max-width:1100px;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.quick-category{position:relative;min-height:78px;padding:10px 9px;gap:6px;flex-direction:column;justify-content:center;text-align:center;border:0;border-radius:10px;background:#fff;color:var(--ink)}
+.quick-category{position:relative;display:flex!important;min-height:78px;padding:10px 9px;gap:6px;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center;border:0;border-radius:10px;background:#fff;color:var(--ink)}
 .quick-category:hover{background:#eef4ff}
 .cat-icon{width:30px;height:30px;border-radius:0;background:transparent}
 .quick-category b{font-size:14px;font-weight:600}
-.quick-category>span:nth-child(2){min-width:0;flex:0 0 auto;overflow:visible}.quick-category b,.quick-category small{display:block;overflow-wrap:anywhere}.priority-home-cta{display:flex;align-items:center;justify-content:center;width:min(100%,250px);margin:10px 0 0;padding:9px 13px;border:1px solid #ffffff52;border-radius:9px;background:#ffffff18;color:#fff;font-size:10px;font-weight:800;box-shadow:0 5px 12px #031a4b22}.priority-home-cta strong{margin-right:5px;color:#ffdb54}.priority-home-cta:hover{background:#ffffff2d;color:#fff}
+.quick-category>span:nth-child(2){display:grid;min-width:0;flex:0 0 auto;gap:3px;overflow:visible}.quick-category b,.quick-category small{display:block;overflow-wrap:anywhere}.quick-category b{font-size:11px;line-height:1.15}.quick-category small{font-size:8px;line-height:1.1}.priority-home-cta{display:flex;align-items:center;justify-content:flex-start;width:min(100%,340px);margin:10px 0 0;padding:9px 13px;border:1px solid #ffffff52;border-radius:9px;background:#ffffff18;color:#ffdb54;font-size:12px;font-weight:800;box-shadow:0 5px 12px #031a4b22}.priority-home-cta strong{margin-right:5px;color:#ffdb54}.priority-home-cta:hover{background:#ffffff2d;color:#ffdb54}
 @media(max-width:800px){.hero-bottom{grid-template-columns:repeat(6,minmax(118px,1fr));overflow-x:auto;scrollbar-width:none;margin-right:-24px;padding-right:24px}.hero-bottom::-webkit-scrollbar{display:none}.priority-home-cta{width:min(100%,250px)}}
 
 /* ---------- Lista de oportunidades ---------- */
