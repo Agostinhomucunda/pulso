@@ -617,10 +617,10 @@ async function loadWorkspaceSwitcher() {
     if (partner.error) throw partner.error;
     const links = [];
     if (business.data?.[0]?.status === 'verified') {
-      links.push('<a href="./empresa-dashboard.html">Painel empresarial <span>→</span></a>');
+      links.push('<a href="/empresa-dashboard/">Painel empresarial <span>→</span></a>');
     }
     if (partner.data?.[0]?.status === 'approved') {
-      links.push('<a href="./parceiro-dashboard.html">Painel parceiro <span>→</span></a>');
+      links.push('<a href="/parceiro-dashboard/">Painel parceiro <span>→</span></a>');
     }
     target.innerHTML = links.length
       ? `<small>Trocar de espaço</small>${links.join('')}`
@@ -919,7 +919,7 @@ function renderMyApplications() {
   }
   target.innerHTML = myApplications.map(item => {
     const place = jobApplicationPlace(item);
-    return `<article class="partnership-request-card"><div class="partnership-request-copy"><div class="partnership-request-title"><span class="job-application-status ${jobApplicationStatusClass(item.status)}">${escapeHtml(item.status)}</span><h3>${escapeHtml(item.role_name || 'Função')} — ${escapeHtml(item.institution_name || 'Instituição')}</h3></div><p><b>Número:</b> ${escapeHtml(item.numero || '—')} · <b>Código:</b> ${escapeHtml(item.codigo || '—')}</p><div class="partnership-request-details"><span><b>Setor:</b> ${escapeHtml(item.institution_sector || '—')}</span>${place ? `<span><b>Localização:</b> ${escapeHtml(place)}</span>` : ''}<span><b>Enviada em:</b> ${escapeHtml(formatDateTime(item.created_at))}</span>${item.status_note ? `<span><b>Nota:</b> ${escapeHtml(item.status_note)}</span>` : ''}${item.reviewed_at ? `<span><b>Actualizado em:</b> ${escapeHtml(formatDateTime(item.reviewed_at))}</span>` : ''}</div></div><div class="partnership-request-actions">${item.cv_storage_path ? `<button class="btn btn-primary-soft" type="button" data-my-application-cv="${escapeHtml(item.id)}">Baixar currículo</button>` : ''}<a class="btn btn-primary" href="./candidaturas.html">Candidatar-me</a></div></article>`;
+    return `<article class="partnership-request-card"><div class="partnership-request-copy"><div class="partnership-request-title"><span class="job-application-status ${jobApplicationStatusClass(item.status)}">${escapeHtml(item.status)}</span><h3>${escapeHtml(item.role_name || 'Função')} — ${escapeHtml(item.institution_name || 'Instituição')}</h3></div><p><b>Número:</b> ${escapeHtml(item.numero || '—')} · <b>Código:</b> ${escapeHtml(item.codigo || '—')}</p><div class="partnership-request-details"><span><b>Setor:</b> ${escapeHtml(item.institution_sector || '—')}</span>${place ? `<span><b>Localização:</b> ${escapeHtml(place)}</span>` : ''}<span><b>Enviada em:</b> ${escapeHtml(formatDateTime(item.created_at))}</span>${item.status_note ? `<span><b>Nota:</b> ${escapeHtml(item.status_note)}</span>` : ''}${item.reviewed_at ? `<span><b>Actualizado em:</b> ${escapeHtml(formatDateTime(item.reviewed_at))}</span>` : ''}</div></div><div class="partnership-request-actions">${item.cv_storage_path ? `<button class="btn btn-primary-soft" type="button" data-my-application-cv="${escapeHtml(item.id)}">Baixar currículo</button>` : ''}<a class="btn btn-primary" href="/candidaturas/">Candidatar-me</a></div></article>`;
   }).join('');
 }
 
@@ -1909,7 +1909,7 @@ function openSystemNotificationTarget(value, fallbackView = 'notifications') {
   const allowedViews = new Set(['opportunities', 'notifications']);
   let view = fallbackView;
   try {
-    const dashboardUrl = new URL('./dashboard.html', document.baseURI);
+    const dashboardUrl = new URL('/dashboard/', document.baseURI);
     const target = new URL(value || `dashboard.html#${fallbackView}`, document.baseURI);
     if (target.origin === dashboardUrl.origin && target.pathname === dashboardUrl.pathname) {
       const requestedView = target.hash.slice(1);
@@ -2264,11 +2264,11 @@ async function signOut() {
     notify('Não foi possível terminar a sessão. Tenta novamente.');
     return;
   }
-  window.location.replace('./index.html');
+  window.location.replace('/'');
 }
 
 function showConnectionError(message) {
-  $('#dashboardLoading').innerHTML = `<span class="loading-orbit"></span><b>${escapeHtml(message)}</b><small>Não foi possível confirmar a tua sessão com o Supabase.</small><a class="back-home-link" href="./index.html">Voltar à página inicial</a>`;
+  $('#dashboardLoading').innerHTML = `<span class="loading-orbit"></span><b>${escapeHtml(message)}</b><small>Não foi possível confirmar a tua sessão com o Supabase.</small><a class="back-home-link" href="/">Voltar à página inicial</a>`;
 }
 
 function withTimeout(promise, milliseconds, message) {
@@ -2561,13 +2561,13 @@ async function initializeDashboard() {
     );
     if (error) throw error;
     if (!data.session?.user) {
-      window.location.replace('./index.html?from=dashboard');
+      window.location.replace('/'?from=dashboard');
       return;
     }
     currentUser = data.session.user;
     window.__pulsoDashboardState = { client: supabaseClient, user: currentUser };
     supabaseClient.auth.onAuthStateChange((_event, session) => {
-      if (!session?.user) window.location.replace('./index.html');
+      if (!session?.user) window.location.replace('/'');
       else {
         currentUser = session.user;
         if (profile.full_name) updateIdentity();

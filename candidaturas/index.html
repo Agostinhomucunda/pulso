@@ -1,0 +1,655 @@
+<!doctype html><html lang="pt-AO"><head><meta charset="utf-8"><base href="../">
+  <meta name="viewport" content="width=device-width,initial-scale=1"><title>Candidaturas de emprego — PULSO</title>
+<link rel="stylesheet" href="apoio.css?v=20261230-01">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#061a38;--b:#0739a8;--l:#dce6f5;--g:#0a9d6c}*{box-sizing:border-box}body{margin:0;background:#f4f7fd;color:var(--n);font:15px/1.45 'DM Sans',sans-serif}
+header{background:linear-gradient(135deg,#061a38,#0739a8);color:#fff;padding:18px 16px 26px}.w{max-width:1100px;margin:auto}header a{color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center;font-weight:700}header img{width:36px}h1,h2,h3{font-family:Manrope,sans-serif;margin:0}h1{font-size:27px;margin-top:18px}.consult-top{margin-top:14px;border:0;border-radius:12px;padding:12px 16px;font:700 15px/1.2 'DM Sans';color:var(--n);background:linear-gradient(145deg,#ffe071,#f5bc20);box-shadow:0 3px 0 #b77d08;cursor:pointer}
+main{padding:0 14px 40px}.f{background:#fff;border:1px solid var(--l);border-radius:18px;padding:14px;margin:-14px 0 16px;box-shadow:0 8px 24px #061a3814}.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}.chips button{white-space:nowrap;border:1px solid var(--l);background:#fff;border-radius:99px;padding:9px 14px;font:inherit;color:var(--n)}.chips button[aria-pressed=true]{background:var(--b);color:#fff}
+.s{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}input,select{width:100%;padding:11px;border:1px solid var(--l);border-radius:10px;font:inherit;background:#fff;color:var(--n)}.bar{display:flex;justify-content:space-between;margin:0 2px 12px}.link{border:0;background:none;color:var(--b);font:600 14px 'DM Sans'}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px}
+article.card{background:#fff;border:1px solid #dbe6f4;border-radius:22px;overflow:hidden;box-shadow:0 10px 26px #061a3814;display:flex;flex-direction:column}
+.card-media{position:relative;height:172px;background:linear-gradient(135deg,#dbe9fb,#eef4fc);display:grid;place-items:center;color:#0b2b63;font:800 36px Manrope}
+.card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card-media img.logo{object-fit:contain;background:#fff;padding:18px}
+.card-media small{position:absolute;left:12px;bottom:12px;z-index:2;background:#061a38b8;color:#fff;font:600 10.5px 'DM Sans';padding:3px 8px;border-radius:6px}
+.pill-open{position:absolute;top:12px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:7px;background:var(--g);color:#fff;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;box-shadow:0 4px 10px #047a5238}
+.pill-open i{width:8px;height:8px;border-radius:50%;background:#c9f5e3}
+.pill-vagas{position:absolute;right:12px;bottom:12px;z-index:3;background:#fff;color:#0b3f9e;font:800 13px 'DM Sans';padding:6px 12px;border-radius:10px;box-shadow:0 4px 12px #061a3826}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card-head h3{font-size:17px;line-height:1.25}
+.card-sector{flex:none;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:#d9f6e8;color:#0a7a52}
+.card-sector.setor-educacao{background:#e3eafe;color:#2456c8}
+.card-sector.setor-empresas{background:#fff1d6;color:#9a6a00}
+.card-loc{color:#64748f;font-size:14px;margin-top:-4px}
+.areas-toggle{display:flex;align-items:center;gap:8px;width:100%;margin-top:6px;padding:11px 14px;border:1px solid #d7e3f2;border-radius:12px;background:#f7faff;font:700 14px 'DM Sans';color:#0b3f9e;cursor:pointer;text-align:left}
+.areas-toggle .count{margin-left:auto;color:#64748f;font-weight:600;font-size:12.5px}
+.areas-toggle .chev{transition:transform .18s ease;font-size:17px;line-height:1}
+.areas-toggle[aria-expanded=true] .chev{transform:rotate(180deg)}
+.areas-panel{border:1px solid #e1eaf5;border-radius:14px;padding:12px;background:#fbfdff}
+.areas-head{display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.08em;color:#8a97ad;font-weight:700;text-transform:uppercase;margin-bottom:10px}
+.areas-head .focus{color:var(--g)}
+.area-chips{display:flex;flex-wrap:wrap;gap:8px}
+.area-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #d7e3f2;background:#fff;color:#33415c;border-radius:999px;padding:7px 12px;font:600 13px 'DM Sans';cursor:pointer}
+.area-chip b{color:#0b3f9e;font-weight:800}
+.area-chip .dot{width:7px;height:7px;border-radius:50%;background:#c3d2e6;flex:none}
+.area-chip.sel{border-color:var(--g);background:#eafaf3;color:#075e40}
+.area-chip.sel .dot{background:var(--g)}
+.card-actions{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+.btn-details{flex:1;padding:13px;border:1.5px solid #cfdbee;border-radius:13px;background:#fff;font:700 15px 'DM Sans';color:#1c2b45;cursor:pointer}
+.btn-apply{flex:1;padding:13px;border:0;border-radius:13px;background:linear-gradient(145deg,#ffe071,#f5bc20);box-shadow:0 3px 0 #b77d08;font:800 15px 'DM Sans';color:#172956;cursor:pointer}
+.areas-toggle:focus-visible,.area-chip:focus-visible,.btn-details:focus-visible,.btn-apply:focus-visible,.consult-top:focus-visible{outline:3px solid #ffe071;outline-offset:2px}
+#more{max-width:320px;display:block;margin:22px auto 0;background:#fff;border:2px solid var(--b);box-shadow:none;color:var(--b);width:100%;border-radius:12px;padding:14px;font:700 16px 'DM Sans';cursor:pointer}#more[hidden]{display:none}
+dialog{border:0;border-radius:20px;width:min(94vw,440px);padding:22px}dialog::backdrop{background:#061a38b0}label{display:block;margin-top:10px;font-weight:600}.x{float:right;border:0;background:none;font-size:26px;cursor:pointer}
+.go{width:100%;border:0;border-radius:12px;padding:14px;margin-top:14px;font:700 16px 'DM Sans';color:var(--n);background:linear-gradient(145deg,#ffe071,#f5bc20);box-shadow:0 3px 0 #b77d08;cursor:pointer}.go:disabled{background:#e3e8f1;box-shadow:none;color:#5b6880}
+
+/* ===== Janela de candidatura profissional ===== */
+dialog.app-dialog{width:min(96vw,680px);max-height:92vh;overflow:auto;padding:0;border-radius:22px;border:1px solid #dbe6f4;box-shadow:0 30px 90px #061a3855}
+dialog.app-dialog::backdrop{background:#061a38b3;backdrop-filter:blur(4px)}
+.dlg-head{position:sticky;top:0;z-index:3;background:linear-gradient(135deg,#061a38,#0739a8);color:#fff;padding:20px 22px 18px;border-radius:22px 22px 0 0}
+.dlg-head .x{color:#fff}
+.dlg-kicker{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9ec1ff}
+.dlg-head h2{font-size:21px;line-height:1.25;margin:6px 44px 4px 0}
+.dlg-sub{color:#cfe0f7;font-size:13.5px;margin:0}
+.dlg-body{padding:20px 22px 22px}
+.f-sec{border:1px solid #e1eaf5;border-radius:16px;padding:16px;margin-bottom:14px;background:#fbfdff}
+.f-sec h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#0b3f9e;margin-bottom:12px}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f-grid .full{grid-column:1/-1}
+dialog.app-dialog label{display:block;font-size:13px;font-weight:700;color:#22345a;margin-top:0}
+dialog.app-dialog label small{display:block;font-weight:500;color:#8494ad;font-size:11.5px;margin-top:2px}
+dialog.app-dialog input,dialog.app-dialog select{width:100%;margin-top:6px;padding:12px;border:1.5px solid #d3e0f0;border-radius:12px;font:inherit;background:#fff;color:var(--n)}
+dialog.app-dialog input:focus,dialog.app-dialog select:focus{border-color:#0739a8;outline:3px solid #0739a81f}
+.bi-row{display:flex;gap:10px;align-items:flex-end}
+.bi-row .grow{flex:1}
+.btn-validar{flex:none;padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(145deg,#ffe071,#f5bc20);box-shadow:0 3px 0 #b77d08;font:800 14px 'DM Sans';color:#172956;cursor:pointer}
+.btn-validar.is-validated{background:#0a9d6c;box-shadow:0 3px 0 #06744e;color:#fff}
+.btn-validar:disabled{background:#e3e8f1;box-shadow:none;color:#5b6880;cursor:wait}
+.bi-spinner{display:inline-block;width:14px;height:14px;margin-right:7px;border:2px solid #71809a;border-top-color:#172956;border-radius:50%;vertical-align:-2px;animation:spin .7s linear infinite}
+.feedback{margin-top:10px;padding:11px 14px;border-radius:12px;font-size:13.5px;font-weight:700;display:none}
+.feedback.ok{display:block;background:#e7f8f0;color:#0a6b46;border:1px solid #9fe3c2}
+.feedback.err{display:block;background:#fdecec;color:#a11414;border:1px solid #f3b8b8}
+.feedback.info{display:block;background:#fff8df;color:#6b5200;border:1px solid #f0dc9a}
+.cv-drop{border:2px dashed #b9cdec;border-radius:14px;padding:16px;text-align:center;background:#f4f8ff;color:#42557a;font-size:13.5px}
+.cv-drop b{color:#0b3f9e}
+.cv-drop input{border:0;background:none;padding:6px}
+.cv-name{margin-top:8px;font-size:13px;color:#0a6b46;font-weight:700}
+.success-box{border:1.5px solid #9fe3c2;background:#e7f8f0;border-radius:16px;padding:16px;margin-top:4px}
+.success-box h3{color:#0a6b46;font-size:16px;margin-bottom:6px}
+.success-box p{margin:4px 0;font-size:13.5px;color:#24513f}
+.success-box .codes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.success-box .codes div{background:#fff;border:1px solid #bfe8d3;border-radius:12px;padding:10px 12px}
+.success-box .codes dt{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#8494ad;font-weight:800}
+.success-box .codes dd{margin:4px 0 0;font-weight:800;color:#061a38;font-size:15px;word-break:break-word}
+.btn-download{width:100%;padding:14px;border:0;border-radius:13px;background:linear-gradient(145deg,#ffe071,#f5bc20);box-shadow:0 3px 0 #b77d08;font:800 15px 'DM Sans';color:#172956;cursor:pointer}
+.btn-download:disabled{background:#e3e8f1;box-shadow:none;color:#5b6880;cursor:wait}
+.btn-download-sec{width:100%;padding:13px;border:1.5px solid #cfdbee;border-radius:13px;background:#fff;font:700 14px 'DM Sans';color:#1c2b45;cursor:pointer;margin-top:10px}
+@media(max-width:560px){.success-box .codes{grid-template-columns:1fr}}
+/* ===== Ecrãs de processamento e sucesso (fluxo profissional) ===== */
+.spinner{width:52px;height:52px;border-radius:50%;border:6px solid #dbe6f4;border-top-color:#0739a8;animation:spin 0.8s linear infinite;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.processing-box{text-align:center;padding:34px 18px 26px}
+.processing-box h3{color:#061a38;font-size:18px;margin:18px 0 6px}
+.processing-box p{color:#48608c;font-size:14px;margin:0}
+.success-screen{text-align:center;padding:10px 2px 4px}
+.success-check{width:64px;height:64px;border-radius:50%;background:#0a9d6c;color:#fff;font-size:32px;font-weight:800;display:grid;place-items:center;margin:6px auto 14px;box-shadow:0 0 0 8px #0a9d6c1f}
+.success-screen h3{color:#0a6b46;font-size:19px;margin:0 0 6px}
+.success-screen>p{color:#24513f;font-size:13.5px;margin:0 auto 16px;max-width:420px}
+.success-screen .codes{max-width:440px;margin:0 auto 16px}
+.success-screen .note{font-size:12.5px;color:#6b5200;background:#fff8df;border:1px solid #f0dc9a;border-radius:10px;padding:9px 11px;margin:14px auto 0;max-width:440px;text-align:left}
+.btn-submit:disabled{cursor:wait}
+.consult-recovery{margin-top:14px;text-align:center}
+.consult-recovery-toggle{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--b);font:700 13px 'DM Sans';cursor:pointer;padding:6px}
+.consult-recovery-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.consult-recovery-options{display:grid;gap:9px;margin-top:9px;padding:13px;border:1px solid #dbe6f4;border-radius:13px;background:#f7faff;text-align:left}
+.consult-recovery-options[hidden]{display:none}
+.consult-recovery-options p{margin:0;color:#48608c;font-size:12.5px;text-align:center}
+.consult-pdf-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 12px;border:1px solid #cbdcff;border-radius:10px;background:#fff;color:#0b3f9e;font:700 13px 'DM Sans';cursor:pointer}
+.consult-pdf-btn input{display:none}
+.consult-help-link{display:block;padding:4px;color:#168b57;font-size:12px;font-weight:700;text-align:center;text-decoration:none}
+.consult-pdf-msg{margin:0!important;font-size:12px!important}
+.dlg-actions{display:flex;gap:12px;margin-top:4px}
+.btn-cancel{flex:1;padding:14px;border:1.5px solid #cfdbee;border-radius:13px;background:#fff;font:700 15px 'DM Sans';color:#1c2b45;cursor:pointer}
+.btn-submit{flex:2;padding:14px;border:0;border-radius:13px;background:linear-gradient(145deg,#ffe071,#f5bc20);box-shadow:0 3px 0 #b77d08;font:800 15px 'DM Sans';color:#172956;cursor:pointer}
+.btn-submit:disabled{background:#e3e8f1;box-shadow:none;color:#5b6880;cursor:not-allowed}
+/* ===== Tela de consulta ===== */
+.consult-form{display:grid;gap:0}
+.status-hero{display:flex;gap:14px;align-items:center;border-radius:16px;padding:16px;margin-bottom:14px;background:#eaf2ff;border:1px solid #c6dbfb;color:#123a7d}
+.status-hero .dot{width:14px;height:14px;border-radius:50%;background:#f5bc20;flex:none;box-shadow:0 0 0 5px #f5bc2033}
+.status-hero strong{display:block;font-size:17px}
+.status-hero span{font-size:13px;color:#48608c}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.kv div{background:#f7faff;border:1px solid #e1eaf5;border-radius:12px;padding:10px 12px}
+.kv dt{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#8494ad;font-weight:800}
+.kv dd{margin:4px 0 0;font-weight:700;color:#16283f;font-size:14.5px;word-break:break-word}
+.timeline{margin:16px 0 4px;padding:0;list-style:none}
+.timeline li{display:flex;gap:12px;position:relative;padding-bottom:16px;color:#8494ad;font-size:13.5px}
+.timeline li::before{content:'';position:absolute;left:9px;top:22px;bottom:0;width:2px;background:#dbe6f4}
+.timeline li:last-child::before{display:none}
+.timeline .tdot{width:20px;height:20px;border-radius:50%;border:2px solid #c3d2e6;background:#fff;flex:none;display:grid;place-items:center;font-size:11px;z-index:1}
+.timeline li.done{color:#16283f;font-weight:700}
+.timeline li.done .tdot{background:#0a9d6c;border-color:#0a9d6c;color:#fff}
+.timeline li.current{color:#16283f;font-weight:700}
+.timeline li.current .tdot{border-color:#f5bc20;background:#fff8df}
+@media(max-width:560px){.f-grid,.kv{grid-template-columns:1fr}.bi-row{flex-direction:column;align-items:stretch}.dlg-actions{flex-direction:column}}
+</style><link rel="stylesheet" href="pedido-documento.css?v=20261230-02"><link rel="stylesheet" href="candidatura-form.css?v=20261230-01"></head><body>
+<header><div class="w"><a href="/"><img src="assets/pulso-logo-test.png" alt="">PULSO · Voltar ao início</a><h1>Candidaturas de emprego</h1><p>Explora oportunidades nos sectores da saúde, educação e serviços. Consulta as áreas disponíveis e candidata-te à que melhor se adequa a ti.</p><div class="candidaturas-support-row"><button class="consult-top" id="consultTop" type="button">Consultar candidatura</button><button class="support-cta" type="button" data-support-open><svg class="support-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="18" rx="7" ry="2.4"></ellipse><path d="M5 18v-3.1c0-1.3 3.1-2.4 7-2.4s7 1.1 7 2.4V18"></path><ellipse cx="12" cy="12.5" rx="7" ry="2.4"></ellipse><path d="M5 12.5V9.4C5 8.1 8.1 7 12 7s7 1.1 7 2.4v3.1"></path><ellipse cx="12" cy="7" rx="7" ry="2.4"></ellipse></svg>Apoiar</button></div><a class="document-request-banner" href="/pedir-documento/" aria-label="Preciso de documento. Solicitar apoio"><span class="document-banner-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"></path><path d="M14 3.5v4h4M9 12h6M9 15h6"></path></svg></span><span class="document-banner-copy"><strong>Preciso de documento. Solicitar apoio</strong><small>Pede ajuda para obter documentos para trabalho, estudos e candidaturas.</small></span><span class="document-banner-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"></path></svg></span></a></div></header>
+<main class="w"><div class="f"><div class="chips" id="chips"></div><div class="s"><input id="q" type="search" placeholder="Pesquisar instituição" aria-label="Pesquisar"><select id="pr" aria-label="Província"></select><select id="mu" aria-label="Município"></select></div></div>
+<div class="bar"><strong id="n" aria-live="polite"></strong><button class="link" id="clr">Limpar filtros</button></div><div class="g" id="g"></div><button class="go" id="more">Ver mais</button></main>
+<dialog id="consultDialog" class="app-dialog" aria-labelledby="consultTitle">
+<div class="dlg-head"><button class="x" id="consultClose" type="button" aria-label="Fechar">×</button><span class="dlg-kicker">Pulso · Consulta</span><h2 id="consultTitle">Consultar candidatura</h2><p class="dlg-sub">Acompanha o estado da tua candidatura com o código único recebido no envio.</p></div>
+<div class="dlg-body">
+<form class="consult-form" id="consultForm" novalidate>
+<div class="f-sec"><div class="f-grid">
+<label>Número / código da candidatura<input id="consultCode" autocomplete="off" placeholder="Ex.: PULSO-2026-0001" style="text-transform:uppercase"></label>
+<label>E-mail ou telefone<input id="consultContact" autocomplete="email" placeholder="Ex.: nome@email.com ou 923 000 000"></label>
+</div><button class="btn-submit" id="consultSubmit" type="submit" style="width:100%;margin-top:14px">Consultar estado</button><div class="consult-recovery-options"><p>Também podes consultar usando o comprovativo PDF.</p><label class="consult-pdf-btn" for="consultPdf">Consultar com comprovativo PDF<input id="consultPdf" type="file" accept=".pdf,application/pdf" aria-label="Consultar com comprovativo PDF"></label><a class="consult-forgot-code" href="https://wa.me/244929315327?text=Esqueci%20meu%20c%C3%B3digo" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8"></circle><path d="m15 15 5 5"></path></svg>Esqueci o código da candidatura</a><p class="feedback consult-pdf-msg" id="consultPdfMsg" role="status" aria-live="polite"></p></div><div class="consult-help-divider" aria-hidden="true"></div><p class="consult-instructions" id="consultHint">Insere os mesmos dados que utilizaste ao submeter a candidatura.</p></div>
+<div id="consultResult" hidden></div>
+</form></div></dialog><dialog id="d" class="app-dialog" aria-labelledby="dt">
+<div class="dlg-head"><button class="x" type="button" aria-label="Fechar">×</button><span class="dlg-kicker">Pulso · Candidatura de emprego</span><h2 id="dt"></h2><p class="dlg-sub" id="dSub"></p></div>
+<div id="formView" class="form-view">
+<form id="appForm" class="app-form" novalidate>
+<div class="dlg-body form-scroll">
+<div class="f-sec bi-sec"><h3>1. Validação de BI</h3>
+<label class="full">Número do BI (14 caracteres)<span class="bi-row"><span class="grow"><input id="fBi" autocomplete="off" inputmode="text" maxlength="20" placeholder="Ex.: 123456789LA041" style="text-transform:uppercase"></span><button type="button" class="btn-validar" id="biBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>Validar</button></span></label>
+<p class="bi-note" id="biHint"><span class="bi-note-mark" aria-hidden="true">✓</span> BI Validado ou insira o BI para prosseguir</p>
+<p class="feedback" id="biMsg" role="status" aria-live="polite"></p></div>
+<div class="f-sec"><h3>2. Dados Pessoais</h3><div class="f-grid">
+<label>Nome completo<input id="fNome" autocomplete="name" required placeholder="Ex.: Maria dos Santos"></label>
+<label>Data nascimento<input id="fNasc" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="DD/MM/AAAA" required></label>
+<label>Telefone / WhatsApp<input id="fTel" type="tel" autocomplete="tel" required placeholder="Ex.: 923 000 000"></label>
+<label>E-mail<input id="fEmail" type="email" autocomplete="email" required placeholder="nome@exemplo.ao"></label>
+</div></div>
+<div class="f-sec"><h3>3. Função Pretendida</h3><div class="f-grid">
+<label class="full">Função pretendida<select id="funcao"></select></label>
+</div></div>
+<div class="f-sec"><h3>4. Currículo (PDF)</h3><div class="cv-drop"><label class="cv-file-picker" for="fCv"><span class="cv-file-select"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11.5-8.8 8.8a5 5 0 0 1-7.1-7.1l9.2-9.2a3.3 3.3 0 0 1 4.7 4.7l-9.2 9.2a1.7 1.7 0 0 1-2.4-2.4l8.8-8.8"></path></svg>Enviar Currículo (PDF)</span><span class="cv-name" id="cvName" aria-live="polite">Nenhum ficheiro selecionado</span><span class="cv-file-upload" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0 4 4m-4-4L8 8M5 14v5h14v-5"></path></svg></span><input class="cv-file-input" id="fCv" type="file" accept=".pdf,application/pdf" aria-label="Enviar currículo em PDF"></label></div></div>
+<p class="feedback" id="appMsg" role="status" aria-live="polite"></p>
+</div>
+<div class="dlg-footer"><div class="dlg-actions"><button type="button" class="btn-cancel" id="appCancel">Cancelar</button><button type="submit" class="btn-submit" id="appSubmit" disabled>Enviar candidatura <span class="submit-arrow" aria-hidden="true">→</span></button></div><p class="footer-note">A tua candidatura é guardada com segurança no PULSO. Receberás o comprovativo.</p></div>
+</form>
+</div>
+<div id="processingView" class="processing-box" hidden>
+<div class="spinner" aria-hidden="true"></div>
+<h3 id="processingTitle">A submeter a candidatura…</h3>
+<p id="processingText">Por favor aguarda enquanto registamos os teus dados.</p>
+</div>
+<div id="successView" class="success-box success-screen" hidden>
+<div class="success-check" aria-hidden="true">✓</div>
+<h3>Candidatura submetida com sucesso!</h3>
+<p>A tua candidatura foi registada. Baixa o comprovativo em PDF — ele traz todas as tuas informações já preenchidas e é a tua prova de submissão.</p>
+<dl class="codes"><div><dt>Número da candidatura</dt><dd id="okNumero">—</dd></div><div><dt>Código de consulta</dt><dd id="okCodigo">—</dd></div></dl>
+<button type="button" class="btn-download" id="downloadBtn">⬇ Baixar Comprovativo de Candidatura</button>
+<button type="button" class="btn-download-sec" id="backHomeBtn">Voltar às candidaturas</button>
+<p class="note"><strong>Nota:</strong> guarde este arquivo num lugar seguro. Se perder os dados da candidatura, este PDF serve para provar que submeteu a candidatura e para recuperar o acesso com o número e o código acima.</p>
+</div>
+</div></dialog>
+<script type="module">
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase-config.js';
+let sb=null, sbUser=null;
+try{ const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2'); sb=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}}); const {data}=await sb.auth.getSession(); sbUser=data.session?.user||null; sb.auth.onAuthStateChange((_e,s)=>{sbUser=s?.user||null;}); }catch(e){ console.warn('Supabase indisponivel na pagina de candidaturas',e); }
+const L=[{"nome": "Clínica Sagrada Esperança — São Filipe", "mun": ["Benguela"], "prov": ["Benguela"], "setor": "Saúde", "img": "assets/entidades/001.jpg", "logo": false, "il": false, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Luanda International School", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Educação", "img": "assets/entidades/101.jpg", "logo": false, "il": false, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Hospital Central Dr. Agostinho Neto", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Saúde", "img": "assets/entidades/066.jpg", "logo": false, "il": false, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Supermercados Kero / Maxi", "mun": ["Sumbe", "Porto Amboim"], "prov": ["Cuanza Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/026.jpg", "logo": false, "il": false, "total": 127, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 25], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Sagrada Esperança", "mun": ["Lobito"], "prov": ["Benguela"], "setor": "Saúde", "img": "assets/entidades/002.jpg", "logo": false, "il": false, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Escola Portuguesa de Luanda", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Educação", "img": "assets/entidades/102.jpg", "logo": false, "il": false, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Porto Amboim / Paenal / Heerema", "mun": ["Porto Amboim"], "prov": ["Cuanza Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/027.jpg", "logo": false, "il": true, "total": 127, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 25], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Hospital Sanatório do Huambo", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Saúde", "img": "assets/entidades/076.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Superior Politécnico do Bié", "mun": ["Cuito"], "prov": ["Bié"], "setor": "Educação", "img": "assets/entidades/146.jpg", "logo": false, "il": true, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Fazenda Quizenga / Agropecuária da Cela", "mun": ["Cela"], "prov": ["Cuanza Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/028.jpg", "logo": false, "il": true, "total": 127, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 25], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Santa Maria da Conceição", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Saúde", "img": "assets/entidades/077.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Politécnico Privado AGP", "mun": ["Cuito"], "prov": ["Bié"], "setor": "Educação", "img": "assets/entidades/147.jpg", "logo": false, "il": true, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Fábrica de Cimento Kwanza Sul — FCKS", "mun": ["Sumbe"], "prov": ["Cuanza Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/029.jpg", "logo": false, "il": false, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Sagrada Esperança", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Saúde", "img": "assets/entidades/078.jpg", "logo": false, "il": false, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Escola de Missão Católica Feminina", "mun": ["Cuito"], "prov": ["Bié"], "setor": "Educação", "img": "assets/entidades/148.jpg", "logo": false, "il": true, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Farmácias Mecofarma", "mun": ["Sumbe", "Porto Amboim"], "prov": ["Cuanza Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/030.jpg", "logo": false, "il": false, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Arquidiocese do Huambo", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Saúde", "img": "assets/entidades/079.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Complexo Escolar Geração de Samuel", "mun": ["Cuito"], "prov": ["Bié"], "setor": "Educação", "img": "assets/entidades/149.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Empresas de Pesca e Salga", "mun": ["Porto Amboim", "Sumbe"], "prov": ["Cuanza Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/031.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Centro Ortopédico Orto Carlos", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Saúde", "img": "assets/entidades/080.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Escola Santa Clara de Assis n.º 75", "mun": ["Cuito"], "prov": ["Bié"], "setor": "Educação", "img": "assets/entidades/150.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Armazéns Angoalissar", "mun": ["Sumbe"], "prov": ["Cuanza Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/032.jpg", "logo": false, "il": false, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "CEM – Consultório de Especialidades Médicas", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Saúde", "img": "assets/entidades/081.jpg", "logo": false, "il": false, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Escola Primária n.º 7 Mutu-ya-Kevela", "mun": ["Cuito"], "prov": ["Bié"], "setor": "Educação", "img": "assets/entidades/151.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Construtoras de Estradas e Obras Públicas", "mun": [], "prov": ["Cuanza Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/033.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Chissola", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Saúde", "img": "assets/entidades/082.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Escola Primária n.º 17 Comandante Mad Kalandula", "mun": ["Cuito"], "prov": ["Bié"], "setor": "Educação", "img": "assets/entidades/152.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Hotéis e Resorts da Marginal do Sumbe", "mun": ["Sumbe"], "prov": ["Cuanza Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/034.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Medisaf", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Saúde", "img": "assets/entidades/083.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Complexo Escolar n.º 322 Pecinda Albino Chicomo", "mun": ["Cuito"], "prov": ["Bié"], "setor": "Educação", "img": "assets/entidades/153.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Empresas de Segurança Privada", "mun": [], "prov": ["Cuanza Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/035.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Twapandula", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Saúde", "img": "assets/entidades/084.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Escola Primária n.º 321 Salvador António dos Santos", "mun": ["Cuito"], "prov": ["Bié"], "setor": "Educação", "img": "assets/entidades/154.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Caminho de Ferro de Benguela — CFB (oficinas e estações)", "mun": [], "prov": ["Huambo"], "setor": "Empresas e Serviços", "img": "assets/entidades/009.jpg", "logo": false, "il": false, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Rosa de Sarom", "mun": ["Cuito"], "prov": ["Bié"], "setor": "Saúde", "img": "assets/entidades/097.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Universidade Kimpa Vita", "mun": [], "prov": ["Uíge"], "setor": "Educação", "img": "assets/entidades/156.jpg", "logo": false, "il": true, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Farmácias Mecofarma", "mun": [], "prov": ["Huambo"], "setor": "Empresas e Serviços", "img": "assets/entidades/010.jpg", "logo": false, "il": false, "total": 127, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 25], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Instituto Técnico Privado de Saúde Lucamba", "mun": ["Cuito"], "prov": ["Bié"], "setor": "Saúde", "img": "assets/entidades/098.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Superior Privado Nzenzu Estrela", "mun": [], "prov": ["Uíge"], "setor": "Educação", "img": "assets/entidades/157.jpg", "logo": false, "il": true, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Fábrica de Cervejas Cuca / Castel", "mun": [], "prov": ["Huambo"], "setor": "Empresas e Serviços", "img": "assets/entidades/011.jpg", "logo": false, "il": true, "total": 127, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 25], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Centro Médico Free Farma", "mun": [], "prov": ["Uíge"], "setor": "Saúde", "img": "assets/entidades/099.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Colégios Pitruca", "mun": ["Benguela"], "prov": ["Benguela"], "setor": "Educação", "img": "assets/entidades/131.jpg", "logo": false, "il": false, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Armazéns Angoalissar", "mun": [], "prov": ["Huambo"], "setor": "Empresas e Serviços", "img": "assets/entidades/012.jpg", "logo": false, "il": false, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Servimed", "mun": [], "prov": ["Uíge"], "setor": "Saúde", "img": "assets/entidades/100.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Colégios Pitruca", "mun": ["Lobito"], "prov": ["Benguela"], "setor": "Educação", "img": "assets/entidades/132.jpg", "logo": false, "il": false, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Fazendas Agrícolas da Caála e Bailundo", "mun": ["Caála", "Bailundo"], "prov": ["Huambo"], "setor": "Empresas e Serviços", "img": "assets/entidades/013.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Girassol", "mun": ["Lobito"], "prov": ["Benguela"], "setor": "Saúde", "img": "assets/entidades/003.jpg", "logo": false, "il": false, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Cedars International School of Angola", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Educação", "img": "assets/entidades/103.jpg", "logo": false, "il": true, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Omatapalo / Construtoras locais", "mun": [], "prov": ["Huambo"], "setor": "Empresas e Serviços", "img": "assets/entidades/014.jpg", "logo": false, "il": false, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Casa de Saúde Medicrisal", "mun": ["Lobito"], "prov": ["Benguela"], "setor": "Saúde", "img": "assets/entidades/004.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Colégio Baptista da Paz", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Educação", "img": "assets/entidades/104.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Empresas de Segurança e Limpeza", "mun": [], "prov": ["Huambo"], "setor": "Empresas e Serviços", "img": "assets/entidades/015.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Centro Médico de Especialidades e Diagnóstico — CMED", "mun": ["Benguela"], "prov": ["Benguela"], "setor": "Saúde", "img": "assets/entidades/005.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Colégio São José de Cluny", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Educação", "img": "assets/entidades/105.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Chevron / Cabinda Gulf Oil Company — CABGOC e prestadoras de serviços", "mun": [], "prov": ["Cabinda"], "setor": "Empresas e Serviços", "img": "assets/entidades/016.jpg", "logo": false, "il": false, "total": 127, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 25], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Mediva", "mun": ["Benguela"], "prov": ["Benguela"], "setor": "Saúde", "img": "assets/entidades/006.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Colégio São Francisco de Assis", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Educação", "img": "assets/entidades/106.jpg", "logo": false, "il": false, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Hipermercado Kero", "mun": [], "prov": ["Cabinda"], "setor": "Empresas e Serviços", "img": "assets/entidades/017.jpg", "logo": false, "il": false, "total": 127, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 25], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Júlia Calombo", "mun": ["Lobito"], "prov": ["Benguela"], "setor": "Saúde", "img": "assets/entidades/007.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Colégio Português do Cruzeiro", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Educação", "img": "assets/entidades/107.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Shoprite", "mun": [], "prov": ["Cabinda"], "setor": "Empresas e Serviços", "img": "assets/entidades/018.jpg", "logo": false, "il": true, "total": 127, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 25], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Wohcardio — Centro Médico", "mun": ["Lobito"], "prov": ["Benguela"], "setor": "Saúde", "img": "assets/entidades/008.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Escola Aurora Internacional", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Educação", "img": "assets/entidades/108.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Supermercados Maxi", "mun": [], "prov": ["Cabinda"], "setor": "Empresas e Serviços", "img": "assets/entidades/019.jpg", "logo": false, "il": false, "total": 127, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 25], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Centro Médico Cris Jimbi", "mun": ["Lobito"], "prov": ["Benguela"], "setor": "Saúde", "img": "assets/entidades/086.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Complexo Escolar Privado Elisa", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Educação", "img": "assets/entidades/109.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Porto de Cabinda / Terminal Marítimo", "mun": [], "prov": ["Cabinda"], "setor": "Empresas e Serviços", "img": "assets/entidades/020.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Centro Médico Somaro D.K.", "mun": ["Benguela"], "prov": ["Benguela"], "setor": "Saúde", "img": "assets/entidades/087.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "American Schools of Angola", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Educação", "img": "assets/entidades/110.jpg", "logo": false, "il": false, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Farmácias Mecofarma", "mun": [], "prov": ["Cabinda"], "setor": "Empresas e Serviços", "img": "assets/entidades/021.jpg", "logo": false, "il": false, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Centro Médico Materno-Infantil da Bela Vista", "mun": ["Lobito"], "prov": ["Benguela"], "setor": "Saúde", "img": "assets/entidades/088.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Escola Portuguesa do Lubango", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Educação", "img": "assets/entidades/111.jpg", "logo": false, "il": false, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Indústria Madeireira / Serrações do Maiombe", "mun": ["Buco-Zau", "Belize"], "prov": ["Cabinda"], "setor": "Empresas e Serviços", "img": "assets/entidades/022.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "GMLab", "mun": ["Benguela"], "prov": ["Benguela"], "setor": "Saúde", "img": "assets/entidades/089.jpg", "logo": true, "il": false, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Colégio 1-2-3", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Educação", "img": "assets/entidades/112.jpg", "logo": false, "il": true, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Catering e Hotelaria Offshore (ex.: Sodexo, Newrest)", "mun": [], "prov": ["Cabinda"], "setor": "Empresas e Serviços", "img": "assets/entidades/023.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Menphis & Lwei", "mun": ["Lobito"], "prov": ["Benguela"], "setor": "Saúde", "img": "assets/entidades/090.jpg", "logo": false, "il": true, "total": 133, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 27], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Colégio Pomba D'Amizade", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Educação", "img": "assets/entidades/113.jpg", "logo": false, "il": true, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Armazéns de Comércio Geral", "mun": ["Cabinda"], "prov": ["Cabinda"], "setor": "Empresas e Serviços", "img": "assets/entidades/024.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Girassol", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Saúde", "img": "assets/entidades/056.jpg", "logo": false, "il": false, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Colégio Esperança", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Educação", "img": "assets/entidades/114.jpg", "logo": false, "il": false, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Construtoras de Obras Públicas e Portuárias", "mun": ["Cabinda"], "prov": ["Cabinda"], "setor": "Empresas e Serviços", "img": "assets/entidades/025.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Sagrada Esperança", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Saúde", "img": "assets/entidades/057.jpg", "logo": false, "il": false, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Universidade Mandume ya Ndemufayo", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Educação", "img": "assets/entidades/115.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Angola LNG e prestadoras de serviços", "mun": ["Soyo"], "prov": ["Zaire"], "setor": "Empresas e Serviços", "img": "assets/entidades/036.jpg", "logo": false, "il": false, "total": 127, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 25], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Vida de Luanda", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Saúde", "img": "assets/entidades/058.jpg", "logo": false, "il": false, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Superior Politécnico da Huíla", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Educação", "img": "assets/entidades/116.jpg", "logo": false, "il": false, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Base Logística do Kwanda", "mun": ["Soyo"], "prov": ["Zaire"], "setor": "Empresas e Serviços", "img": "assets/entidades/037.jpg", "logo": false, "il": true, "total": 127, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 25], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Luanda Medical Center", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Saúde", "img": "assets/entidades/059.jpg", "logo": false, "il": false, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Superior de Ciências da Educação da Huíla", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Educação", "img": "assets/entidades/117.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Supermercados Maxi", "mun": ["Soyo"], "prov": ["Zaire"], "setor": "Empresas e Serviços", "img": "assets/entidades/038.jpg", "logo": false, "il": false, "total": 127, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 25], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Multiperfil", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Saúde", "img": "assets/entidades/060.jpg", "logo": false, "il": false, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Superior Politécnico da Tundavala", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Educação", "img": "assets/entidades/118.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Farmácias Mecofarma", "mun": ["Soyo", "Mbanza Kongo"], "prov": ["Zaire"], "setor": "Empresas e Serviços", "img": "assets/entidades/039.jpg", "logo": false, "il": false, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Climed", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Saúde", "img": "assets/entidades/061.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Superior Politécnico Gregório Semedo", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Educação", "img": "assets/entidades/119.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Armazéns de Comércio Transfronteiriço", "mun": ["Mbanza Kongo"], "prov": ["Zaire"], "setor": "Empresas e Serviços", "img": "assets/entidades/040.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Máxima Saúde", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Saúde", "img": "assets/entidades/062.jpg", "logo": false, "il": false, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Escola Rei Mandume ya Ndemufayo", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Educação", "img": "assets/entidades/120.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Empresas de Catering e Manutenção Industrial", "mun": ["Soyo"], "prov": ["Zaire"], "setor": "Empresas e Serviços", "img": "assets/entidades/041.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Centro Médico La Paz", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Saúde", "img": "assets/entidades/063.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Superior de Ciências de Educação do Sumbe", "mun": ["Sumbe"], "prov": ["Cuanza Sul"], "setor": "Educação", "img": "assets/entidades/141.jpg", "logo": false, "il": true, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Porto do Soyo", "mun": ["Soyo"], "prov": ["Zaire"], "setor": "Empresas e Serviços", "img": "assets/entidades/042.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica General Katondo", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Saúde", "img": "assets/entidades/064.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Superior Politécnico do Cuanza Sul", "mun": [], "prov": ["Cuanza Sul"], "setor": "Educação", "img": "assets/entidades/142.jpg", "logo": false, "il": true, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Construtoras Civis", "mun": ["Mbanza Kongo", "Soyo"], "prov": ["Zaire"], "setor": "Empresas e Serviços", "img": "assets/entidades/043.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Centralab", "mun": ["Luanda"], "prov": ["Luanda"], "setor": "Saúde", "img": "assets/entidades/065.jpg", "logo": false, "il": true, "total": 133, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 27], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Superior Politécnico de Porto Amboim", "mun": ["Porto Amboim"], "prov": ["Cuanza Sul"], "setor": "Educação", "img": "assets/entidades/143.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Empresas de Transporte de Passageiros e Cargas", "mun": [], "prov": ["Zaire"], "setor": "Empresas e Serviços", "img": "assets/entidades/044.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Hospital Sanatório do Lubango", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Saúde", "img": "assets/entidades/067.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Superior Politécnico do Libolo", "mun": ["Libolo"], "prov": ["Cuanza Sul"], "setor": "Educação", "img": "assets/entidades/144.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Empresas de Segurança Privada", "mun": ["Soyo", "Mbanza Kongo"], "prov": ["Zaire"], "setor": "Empresas e Serviços", "img": "assets/entidades/045.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Hospital Psiquiátrico da Huíla", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Saúde", "img": "assets/entidades/068.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Superior Universitário do Wako Cungo", "mun": ["Waku-Kungo"], "prov": ["Cuanza Sul"], "setor": "Educação", "img": "assets/entidades/145.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Sociedade Mineira de Catoca", "mun": ["Saurimo"], "prov": ["Lunda Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/046.jpg", "logo": true, "il": false, "total": 127, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 25], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Santa Maria", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Saúde", "img": "assets/entidades/069.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Nova Escola Politécnica do Huambo", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Educação", "img": "assets/entidades/121.jpg", "logo": false, "il": true, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Armazéns Angoalissar", "mun": ["Saurimo"], "prov": ["Lunda Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/054.jpg", "logo": false, "il": false, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Sagrada Esperança", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Saúde", "img": "assets/entidades/070.jpg", "logo": false, "il": false, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Complexo Escolar Privado do Huambo", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Educação", "img": "assets/entidades/122.jpg", "logo": false, "il": true, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Sociedade Mineira do Cuango / Chitotolo / Somiluana", "mun": [], "prov": ["Lunda Norte"], "setor": "Empresas e Serviços", "img": "assets/entidades/047.jpg", "logo": false, "il": true, "total": 127, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 25], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica São João", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Saúde", "img": "assets/entidades/071.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Médio Privado Politécnico do Huambo", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Educação", "img": "assets/entidades/123.jpg", "logo": false, "il": true, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Supermercados e Armazéns de Retalho", "mun": ["Saurimo", "Dundo"], "prov": ["Lunda Norte", "Lunda Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/048.jpg", "logo": false, "il": true, "total": 127, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 25], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Centro Médico do Lubango", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Saúde", "img": "assets/entidades/072.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Superior Politécnico Ekuikui II", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Educação", "img": "assets/entidades/124.jpg", "logo": false, "il": false, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Farmácias Mecofarma", "mun": ["Saurimo", "Dundo"], "prov": ["Lunda Norte", "Lunda Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/049.jpg", "logo": false, "il": false, "total": 127, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 25], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Mediclinic", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Saúde", "img": "assets/entidades/073.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Politécnico Privado Epatuluko", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Educação", "img": "assets/entidades/125.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Empresas de Catering e Acampamentos Mineiros", "mun": [], "prov": ["Lunda Norte", "Lunda Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/050.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Clínica Nossa Senhora da Conceição", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Saúde", "img": "assets/entidades/074.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Colégio Politécnico Twapandula", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Educação", "img": "assets/entidades/126.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Empresas de Segurança Privada Especializada", "mun": [], "prov": ["Lunda Norte", "Lunda Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/051.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Centro Médico da Huíla", "mun": ["Lubango"], "prov": ["Huíla"], "setor": "Saúde", "img": "assets/entidades/075.jpg", "logo": false, "il": true, "total": 133, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 27], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Escola Superior Pedagógica do Huambo", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Educação", "img": "assets/entidades/127.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Transportadoras de Carga Pesada e Combustíveis", "mun": [], "prov": ["Lunda Norte", "Lunda Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/052.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Hospital Geral Raúl Díaz Argüelles", "mun": ["Sumbe"], "prov": ["Cuanza Sul"], "setor": "Saúde", "img": "assets/entidades/091.jpg", "logo": false, "il": false, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Universidade José Eduardo dos Santos", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Educação", "img": "assets/entidades/128.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Construtoras de Obras Públicas", "mun": [], "prov": ["Lunda Norte", "Lunda Sul"], "setor": "Empresas e Serviços", "img": "assets/entidades/053.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Hospital 17 de Setembro", "mun": ["Sumbe"], "prov": ["Cuanza Sul"], "setor": "Saúde", "img": "assets/entidades/092.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Escola de Formação de Professores do Huambo", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Educação", "img": "assets/entidades/129.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Comércio Geral e Mercados Grossistas", "mun": ["Dundo"], "prov": ["Lunda Norte"], "setor": "Empresas e Serviços", "img": "assets/entidades/055.jpg", "logo": false, "il": true, "total": 128, "areas": [["Operações e produção", 38], ["Vendas e atendimento", 26], ["Logística e armazém", 26], ["Administração e finanças", 19], ["Manutenção, segurança e limpeza", 19]]}, {"nome": "Maternidade Provincial", "mun": ["Sumbe"], "prov": ["Cuanza Sul"], "setor": "Saúde", "img": "assets/entidades/093.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Escola Gustave Eiffel", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Educação", "img": "assets/entidades/130.jpg", "logo": false, "il": false, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Hospital Pediátrico da Quibaúla", "mun": ["Sumbe"], "prov": ["Cuanza Sul"], "setor": "Saúde", "img": "assets/entidades/094.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Escola Primária n.º 325 Belo Monte", "mun": ["Cuito"], "prov": ["Bié"], "setor": "Educação", "img": "assets/entidades/155.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Clínica Santa Teresinha", "mun": ["Sumbe"], "prov": ["Cuanza Sul"], "setor": "Saúde", "img": "assets/entidades/095.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Politécnico do Uíge", "mun": [], "prov": ["Uíge"], "setor": "Educação", "img": "assets/entidades/158.jpg", "logo": false, "il": true, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Centro Médico Makavi", "mun": ["Sumbe"], "prov": ["Cuanza Sul"], "setor": "Saúde", "img": "assets/entidades/096.jpg", "logo": false, "il": true, "total": 132, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 26], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Liceu Teta Lando", "mun": [], "prov": ["Uíge"], "setor": "Educação", "img": "assets/entidades/159.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Clínica Universitária Sol Nascente", "mun": ["Huambo"], "prov": ["Huambo"], "setor": "Saúde", "img": "assets/entidades/085.jpg", "logo": false, "il": false, "total": 133, "areas": [["Assistência médica", 33], ["Enfermagem", 33], ["Diagnóstico, laboratório e farmácia", 27], ["Administração e atendimento", 20], ["Apoio, manutenção e higiene", 20]]}, {"nome": "Instituto Técnico de Saúde", "mun": [], "prov": ["Uíge"], "setor": "Educação", "img": "assets/entidades/160.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Colégio Pim Pam Pum", "mun": ["Lobito"], "prov": ["Benguela"], "setor": "Educação", "img": "assets/entidades/133.jpg", "logo": false, "il": true, "total": 107, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 10], ["Manutenção e serviços gerais", 11]]}, {"nome": "Liceu do Quiôngua", "mun": [], "prov": ["Uíge"], "setor": "Educação", "img": "assets/entidades/161.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Escola Gustave Eiffel", "mun": ["Lobito"], "prov": ["Benguela"], "setor": "Educação", "img": "assets/entidades/134.jpg", "logo": false, "il": false, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Escola de Magistério Cor Mariae", "mun": [], "prov": ["Uíge"], "setor": "Educação", "img": "assets/entidades/162.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Colégio Privado Nossa Senhora da Luz", "mun": ["Benguela"], "prov": ["Benguela"], "setor": "Educação", "img": "assets/entidades/135.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Escola de Magistério CDTE Pedro Benga Lima", "mun": [], "prov": ["Uíge"], "setor": "Educação", "img": "assets/entidades/163.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Colégio Renascença do Lobito", "mun": ["Lobito"], "prov": ["Benguela"], "setor": "Educação", "img": "assets/entidades/136.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Escola 11 de Novembro", "mun": [], "prov": ["Uíge"], "setor": "Educação", "img": "assets/entidades/164.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Colégio Gregório Semedo", "mun": ["Benguela"], "prov": ["Benguela"], "setor": "Educação", "img": "assets/entidades/137.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Colégio da IERA do Candombe-Velho", "mun": [], "prov": ["Uíge"], "setor": "Educação", "img": "assets/entidades/165.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Colégio Escadinha da Vida", "mun": ["Lobito"], "prov": ["Benguela"], "setor": "Educação", "img": "assets/entidades/138.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Escola Primária 4 de Fevereiro", "mun": ["Lobito"], "prov": ["Benguela"], "setor": "Educação", "img": "assets/entidades/139.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}, {"nome": "Escola Primária Nicolau Gomes Spencer", "mun": ["Lobito"], "prov": ["Benguela"], "setor": "Educação", "img": "assets/entidades/140.jpg", "logo": false, "il": true, "total": 108, "areas": [["Docência e formação", 59], ["Administração e secretaria", 16], ["Biblioteca, laboratório e informática", 11], ["Apoio, limpeza e segurança", 11], ["Manutenção e serviços gerais", 11]]}];
+
+const $=i=>document.getElementById(i);let setor='Todas',max=24;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FOCUS={'Saúde':'Foco clínico','Educação':'Foco educativo','Empresas e Serviços':'Foco profissional'};
+const SETORCLS={'Saúde':'setor-saude','Educação':'setor-educacao','Empresas e Serviços':'setor-empresas'};
+let aprovadasMap={};
+const aprovKey=(inst,role)=>inst+'||'+role;
+function vagasRestantes(x,role){ let disp=x.total; const porArea=x.areas||[]; if(role){ const a=porArea.find(([n])=>n===role); if(a) disp=a[1]; } const ap=aprovadasMap[aprovKey(x.nome,role||'')]||0; return Math.max(0,disp-ap); }
+async function carregarVagasAprovadas(){ if(!sb) return; try{ const {data,error}=await sb.rpc('vagas_aprovadas_por_instituicao'); if(error||!data) return; aprovadasMap={}; data.forEach(r=>{aprovadasMap[aprovKey(r.institution_name,r.role_name)]=Number(r.aprovadas||0);}); }catch(e){ console.warn('vagas aprovadas indisponiveis',e); } }
+const ini=s=>s.split(/\s+/).filter(w=>/^[A-ZÁÉÍÓÚ]/.test(w)&&!/^(Clínica|Centro|Escola|Colégio|Instituto|Hospital|Empresas)$/.test(w)).slice(0,2).map(w=>w[0]).join('')||s[0];
+const opts=(el,t,a)=>{el.innerHTML=`<option value="">${t}</option>`+[...new Set(a)].sort().map(x=>`<option>${x}</option>`).join('')};
+const munis=()=>opts($('mu'),'Todos os municípios',L.filter(x=>!$('pr').value||x.prov.includes($('pr').value)).flatMap(x=>x.mun));
+const press=()=>[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.s==setor));
+['Todas','Saúde','Educação','Empresas e Serviços'].forEach(s=>{const b=document.createElement('button');b.dataset.s=s;b.textContent=`${s} (${L.filter(x=>s=='Todas'||x.setor==s).length})`;b.onclick=()=>{setor=s;max=24;press();draw()};$('chips').append(b)});
+function cardHTML(x,idx){
+  const loc=(x.mun.length?x.mun.join(' e ')+', ':'')+x.prov.join(' e ');
+  const areas=x.areas||[];
+  return `<article class="card" data-idx="${idx}">
+    <div class="card-media"><span class="pill-open"><i></i>Candidaturas abertas</span>${ini(x.nome)}${x.img?`<img class="${x.logo?'logo':''}" src="${x.img}" alt="${esc(x.nome)}" loading="lazy" onerror="this.remove()">`:''}${x.il?'<small>Imagem ilustrativa</small>':''}<span class="pill-vagas">${vagasRestantes(x)} vagas</span></div>
+    <div class="card-body">
+      <div class="card-head"><h3>${esc(x.nome)}</h3><span class="card-sector ${SETORCLS[x.setor]||''}">${esc(x.setor)}</span></div>
+      <div class="card-loc">${esc(loc)}</div>
+      ${areas.length?`<button type="button" class="areas-toggle" aria-expanded="false" aria-controls="areas-${idx}"><span>Áreas disponíveis</span><span class="count">${areas.length} áreas · ${vagasRestantes(x)} vagas</span><span class="chev" aria-hidden="true">⌄</span></button>
+      <div class="areas-panel" id="areas-${idx}" hidden><div class="areas-head"><span>Áreas em análise</span><span class="focus">${FOCUS[x.setor]||''}</span></div><div class="area-chips">${areas.map(([name,n])=>`<button type="button" class="area-chip" aria-pressed="false" data-area="${esc(name)}"><span class="dot"></span>${esc(name)} <b>${vagasRestantes(x,name)}</b></button>`).join('')}</div></div>`:''}
+      <div class="card-actions"><button type="button" class="btn-details" aria-expanded="false">Detalhes</button><button type="button" class="btn-apply">Candidatar-se</button></div>
+    </div></article>`;
+}
+function draw(){const q=$('q').value.toLowerCase(),r=L.map((x,i)=>[x,i]).filter(([x])=>(setor=='Todas'||x.setor==setor)&&(!$('pr').value||x.prov.includes($('pr').value))&&(!$('mu').value||x.mun.includes($('mu').value))&&x.nome.toLowerCase().includes(q));
+$('n').textContent=r.length?r.length+(r.length==1?' resultado':' resultados'):'Sem resultados para estes filtros';$('more').hidden=r.length<=max;
+$('g').innerHTML=r.slice(0,max).map(([x,i])=>cardHTML(x,i)).join('')||'<p>Sem instituições para estes filtros.</p>';
+opts($('pr'),'Todas as províncias',L.flatMap(x=>x.prov));munis();press();}
+function setExpanded(card,open){
+  const panel=card.querySelector('.areas-panel'),toggle=card.querySelector('.areas-toggle'),details=card.querySelector('.btn-details');
+  if(panel)panel.hidden=!open;
+  toggle?.setAttribute('aria-expanded',String(open));
+  details?.setAttribute('aria-expanded',String(open));
+  if(details)details.textContent=open?'Fechar detalhes':'Detalhes';
+}
+$('q').oninput=$('mu').oninput=()=>{max=24;draw()};$('pr').oninput=()=>{max=24;munis();draw()};
+$('clr').onclick=()=>{setor='Todas';max=24;$('q').value=$('pr').value='';munis();press();draw()};$('more').onclick=()=>{max+=24;draw()};
+$('g').onclick=e=>{
+  const card=e.target.closest('.card');if(!card)return;
+  const toggle=e.target.closest('.areas-toggle'),details=e.target.closest('.btn-details'),chip=e.target.closest('.area-chip'),apply=e.target.closest('.btn-apply');
+  if(toggle||details){const panel=card.querySelector('.areas-panel');if(panel)setExpanded(card,panel.hidden);return;}
+  if(chip){const was=chip.classList.contains('sel');card.querySelectorAll('.area-chip').forEach(c=>{c.classList.remove('sel');c.setAttribute('aria-pressed','false')});
+    if(!was){chip.classList.add('sel');chip.setAttribute('aria-pressed','true');card.dataset.area=chip.dataset.area||'';}else{card.dataset.area='';}
+    return;}
+  if(apply){const x=L[+card.dataset.idx];if(!x)return;currentApp=x;resetAppForm();
+    $('dt').textContent=x.nome;
+    const loc=(x.mun.length?x.mun.join(' e ')+', ':'')+x.prov.join(' e ');
+    $('dSub').textContent=`${loc} · ${x.setor} · ${x.total} vagas`;
+    const fn=$('funcao');fn.innerHTML=(x.areas||[]).map(([name,n])=>`<option value="${esc(name)}">${esc(name)} — ${n} vagas</option>`).join('');
+    const chosen=card.dataset.area||'';if(chosen)[...fn.options].forEach(o=>{o.selected=o.value===chosen});
+    const d=$('d');if(!d.open)d.showModal();}
+};
+/* ===== Validação do número de BI de Angola (demonstração) =====
+   Formato correcto: 14 caracteres = 9 dígitos + 2 letras da província + 3 dígitos.
+   Ex.: 123456789LA041. Aceita espaços/pontos/traços como separadores e valida o formato;
+   não confirma que o BI foi emitido nem o dígito de controlo (algoritmo não publicado). */
+const biNormalizado=c=>String(c||'').trim().toUpperCase().replace(/[\s.\-/]/g,'');
+const biValido=c=>/^\d{9}[A-Z]{2}\d{3}$/.test(biNormalizado(c));
+const nifProxyUrl='https://pulsonif-krxfvtpm.manus.space/consultar-nif';
+function dataNascimentoISO(value){
+  const raw=String(value||'').trim();
+  const m=raw.match(/^(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})$/);
+  if(!m)return /^\d{4}-\d{2}-\d{2}$/.test(raw)?raw:null;
+  const [,dia,mes,ano]=m;const d=new Date(`${ano}-${mes}-${dia}T00:00:00`);
+  return d.getFullYear()===Number(ano)&&d.getMonth()+1===Number(mes)&&d.getDate()===Number(dia)?`${ano}-${mes}-${dia}`:null;
+}
+let biOK=false,currentApp=null,currentAppReg=null;
+const appKey='pulso_candidaturas_demo_v1';
+const loadApps=()=>{try{return JSON.parse(localStorage.getItem(appKey)||'[]')}catch(e){return[]}};
+const saveApps=a=>{try{localStorage.setItem(appKey,JSON.stringify(a))}catch(e){}};
+function biFeedback(ok,msg){$('biHint').hidden=true;const m=$('biMsg');m.className='feedback '+(ok?'ok':'err');m.textContent=msg;$('appSubmit').disabled=!ok;}
+function resetAppForm(){
+  biOK=false;$('appForm').reset();$('biHint').hidden=false;$('biMsg').className='feedback';$('biMsg').textContent='';
+  $('appMsg').className='feedback';$('appMsg').textContent='';
+  $('cvName').hidden=false;$('cvName').textContent='Nenhum ficheiro selecionado';$('cvName').style.color='';$('appSubmit').disabled=true;$('appSubmit').textContent='Enviar candidatura →';
+  $('biBtn').classList.remove('is-validated');$('biBtn').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>Validar';
+  $('processingView').hidden=true;$('successView').hidden=true;$('formView').hidden=false;
+}
+$('biBtn').onclick=async()=>{
+  const btn=$('biBtn');btn.disabled=true;btn.classList.remove('is-validated');btn.setAttribute('aria-busy','true');
+  btn.innerHTML='<span class="bi-spinner" aria-hidden="true"></span>A validar…';
+  const v=$('fBi').value.trim().toUpperCase();
+  if(!v){biOK=false;biFeedback(false,'Insere o número do BI para validar.');}
+  else if(biValido(v)){
+    const biConsultado=biNormalizado(v);let consulta={status:'unavailable'};
+    try{
+      const r=await fetch(nifProxyUrl,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({bi:biConsultado}),cache:'no-store'});
+      consulta=await r.json();
+    }catch(e){/* A validação local continua disponível se o portal estiver indisponível. */}
+    if(biNormalizado($('fBi').value)===biConsultado){
+      const nome=typeof consulta.name==='string'?consulta.name.trim():'';
+      if(consulta.status==='found'&&nome){
+        $('fNome').value=nome;
+        biOK=true;biFeedback(true,'✓ BI válido. Nome preenchido automaticamente; confirma os restantes dados.');
+      }else{
+        biOK=true;biFeedback(true,'✓ BI válido. Confirma ou preenche o nome manualmente.');
+      }
+    }
+  }
+  else{biOK=false;biFeedback(false,'Número de BI inválido. Confere o formato: 9 dígitos + 2 letras da província + 3 dígitos (14 caracteres).');}
+  btn.disabled=false;btn.removeAttribute('aria-busy');btn.classList.toggle('is-validated',biOK);btn.innerHTML=biOK?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg>Verificado':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>Validar';
+};
+ $('fBi').addEventListener('input',()=>{if(biOK){biOK=false;$('biMsg').className='feedback';$('appSubmit').disabled=true;}$('biBtn').classList.remove('is-validated');$('biBtn').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>Validar';});
+$('fNasc').addEventListener('input',e=>{
+  const digits=e.target.value.replace(/\D/g,'').slice(0,8);
+  e.target.value=digits.length>4?digits.slice(0,2)+'/'+digits.slice(2,4)+'/'+digits.slice(4):digits.length>2?digits.slice(0,2)+'/'+digits.slice(2):digits;
+});
+$('fCv').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];const el=$('cvName');
+  if(!f){el.hidden=false;el.textContent='Nenhum ficheiro selecionado';el.style.color='';return;}
+  const ok=/\.pdf$/i.test(f.name)||f.type==='application/pdf';
+  el.hidden=false;el.textContent=ok?('✓ '+f.name+' ('+Math.max(1,Math.round(f.size/1024))+' KB)'):(f.name+' — formato inválido: envia um PDF.');
+  el.style.color=ok?'#0a6b46':'#a11414';
+});
+$('appCancel').onclick=()=>$('d').close();
+/* ===== Comprovativo PDF automático (folha timbrada) =====
+   Gera no navegador um PDF A4 com brasão da República de Angola, marca de água "P",
+   dados da candidatura já preenchidos e nota para guardar o arquivo.
+   Quando a base de dados (Supabase) for ligada, o mesmo PDF é guardado no Storage. */
+const PDF_ASSETS={brasao:'assets/documentos/brasao-republica-angola.jpg',marca:'assets/documentos/marca-pulso.png'};
+const _imgCache={};
+function loadImg(src){if(_imgCache[src])return Promise.resolve(_imgCache[src]);return new Promise((res,rej)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{_imgCache[src]=im;res(im)};im.onerror=rej;im.src=src;});}
+function pdfEsc(s){return String(s??'—').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');}
+function pdfTextBytes(s){
+  // WinAnsi (cp1252) manual: o TextEncoder só suporta UTF-8 e ignorava o rótulo,
+  // o que duplicava os acentos (ex.: Ú -> Ãš). Aqui mapeamos codepoints para cp1252.
+  const special={'€':0x80,'‚':0x82,'ƒ':0x83,'„':0x84,'…':0x85,'†':0x86,'‡':0x87,'ˆ':0x88,'‰':0x89,'Š':0x8A,'‹':0x8B,'Œ':0x8C,'Ž':0x8E,'‘':0x91,'’':0x92,'“':0x93,'”':0x94,'•':0x95,'–':0x96,'—':0x97,'˜':0x98,'™':0x99,'š':0x9A,'›':0x9B,'œ':0x9C,'ž':0x9E,'Ÿ':0x9F};
+  const out=[];
+  for(const ch of String(s??'—')){
+    const cp=ch.codePointAt(0);
+    if(cp<128)out.push(cp);
+    else if(special[ch]!==undefined)out.push(special[ch]);
+    else if(cp>=0xA0&&cp<=0xFF)out.push(cp);
+    else out.push(63); // '?' para caracteres fora do cp1252
+  }
+  return new Uint8Array(out);
+}
+function pdfStr(s){ // string literal PDF a partir de bytes cp1252
+  const b=pdfTextBytes(s);let o='';
+  for(const byte of b){
+    const c=String.fromCharCode(byte);
+    if(c==='\\'||c==='('||c===')')o+='\\'+c;
+    else if(byte<32||byte>126)o+='\\'+byte.toString(8).padStart(3,'0');
+    else o+=c;
+  }
+  return '('+o+')';
+}
+function fmtNasc(v){if(!v)return '—';const raw=String(v).trim();const iso=dataNascimentoISO(raw);if(iso){const p=iso.split('-');return p[2]+'/'+p[1]+'/'+p[0];}return raw;}
+function fmtDataHora(iso){try{const d=new Date(iso);const p=n=>String(n).padStart(2,'0');return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+'  '+p(d.getHours())+':'+p(d.getMinutes());}catch(e){return String(iso||'—');}}
+function wrapText(txt,maxChars){
+  const words=String(txt).split(/\s+/).filter(Boolean);const lines=[];let cur='';
+  for(const w of words){if((cur+' '+w).trim().length>maxChars&&cur){lines.push(cur);cur=w;}else cur=(cur+' '+w).trim();}
+  if(cur)lines.push(cur);return lines.length?lines:['—'];
+}
+async function gerarComprovativoPDF(r){
+  const [brasao,marca]=await Promise.all([loadImg(PDF_ASSETS.brasao).catch(()=>null),loadImg(PDF_ASSETS.marca).catch(()=>null)]);
+  const dataNasc=r.nasc||r.dataNascimento||r.birth_date;
+  const telefone=r.tel||r.telefone||r.phone;
+  const W=595.28,H=841.89,MM=2.83465;
+  const objs=[];let nextId=1;
+  const addObj=(body)=>{const id=nextId++;objs[id]=body;return id;};
+  // fontes standard
+  const fReg=addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  const fBold=addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  // imagens (JPEG directo; PNG via canvas->jpeg)
+  function imgObjFromImage(im,maxW,alpha,transparent){
+    const cv=document.createElement('canvas');const scale=Math.min(1,maxW/im.naturalWidth);
+    cv.width=Math.max(1,Math.round(im.naturalWidth*scale));cv.height=Math.max(1,Math.round(im.naturalHeight*scale));
+    const cx=cv.getContext('2d');
+    if(transparent){
+      // marca de água: compõe sobre branco com alfa baixo; o fundo da imagem
+      // (branco opaco) mistura para branco, por isso não há rectângulo visível.
+      cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);
+      cx.globalAlpha=alpha||0.08;cx.drawImage(im,0,0,cv.width,cv.height);
+    }else{
+      cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);
+      cx.drawImage(im,0,0,cv.width,cv.height);
+    }
+    const dataUrl=cv.toDataURL('image/jpeg',0.88);const b64=dataUrl.split(',')[1];
+    const bin=atob(b64);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const id=addObj({__img:true,w:cv.width,h:cv.height,bytes});return id;
+  }
+  let brasaoId=null,marcaId=null;
+  if(brasao)brasaoId=imgObjFromImage(brasao,600);
+  if(marca)marcaId=imgObjFromImage(marca,620,0.08,true); // marca de água ténue, sem rectângulo
+  const C=[];
+  const txt=(x,y,s,font,size,color)=>{C.push('BT /'+font+' '+size+' Tf '+color+' rg 1 0 0 1 '+x.toFixed(2)+' '+y.toFixed(2)+' Tm '+pdfStr(s)+' Tj ET');};
+  const txtC=(y,s,font,size,color)=>{const w=size*0.52*String(s).length;txt(W/2-w/2,y,s,font,size,color);};
+  const rect=(x,y,w,h,fill,stroke,radius)=>{
+    // NOTA: o operador PDF 're' só aceita 4 operandos (x y largura altura); o raio é ignorado.
+    C.push('q '+(stroke||'')+' '+(fill||'')+' '+x.toFixed(2)+' '+y.toFixed(2)+' '+w.toFixed(2)+' '+h.toFixed(2)+' re '+(fill?'f':'')+(fill&&stroke?' B':stroke?' S':'')+' Q');};
+  const NAVY='0.024 0.102 0.220',GREY='0.259 0.333 0.478',GOLD='0.961 0.737 0.125',LIGHT='0.957 0.973 1.0',LINE='0.827 0.878 0.941';
+  // marca de água ao centro (atrás do conteúdo, tom muito claro via imagem já suave)
+  if(marcaId){const mw=250,mh=329;C.push('q '+mw+' 0 0 '+mh+' '+((W-mw)/2).toFixed(2)+' 250 cm /ImMarca Do Q');}
+  // brasão topo centro
+  if(brasaoId){const bw=108,bh=121;C.push('q '+bw+' 0 0 '+bh+' '+((W-bw)/2).toFixed(2)+' '+(H-150)+' cm /ImBrasao Do Q');}
+  let y=H-172;
+  txtC(y,'REPÚBLICA DE ANGOLA','F2',15,NAVY);y-=20;
+  txtC(y,'Plataforma PULSO  ·  Candidaturas de Emprego','F1',11,GREY);y-=16;
+  C.push('q '+GOLD+' rg 0 '+y.toFixed(2)+' '+W+' 3.4 re f Q');y-=26;
+  txtC(y,'COMPROVATIVO DE CANDIDATURA','F2',18,NAVY);y-=18;
+  txtC(y,'Documento gerado automaticamente com os dados submetidos no formulário.','F1',11,GREY);y-=30;
+  const rows=[['Número da candidatura',r.numero],['Código de consulta',r.codigo],['Estado',r.status||'Recebida'],
+  ['Nome completo',r.nome||r.full_name],['Data de nascimento',fmtNasc(dataNasc)],['Número do BI',r.bi||r.bai||r.bi_number||'—'],
+  ['Telefone / WhatsApp',telefone],['E-mail',r.email],['Função pretendida',r.funcao||r.role_name],['Instituição',r.instituicao||r.institution_name],
+  ['Setor',r.setor],['Província',r.provincia],['Município',r.municipio||'—'],['Vagas da instituição',String(r.vagas??'—')],
+  ['Currículo enviado',r.cv],['Data e hora de envio',fmtDataHora(r.data)]];
+  const x0=51,x1=W-51,colW=(x1-x0)/2-6;
+  for(let i=0;i<rows.length;i+=2){
+    const top=y;
+    let pairH=37;
+    const cells=[[rows[i],x0],[rows[i+1],x0+colW+12]].map(([row,cx])=>{
+      if(!row)return null;
+      const val=String(row[1]??'—');
+      // quebra valores longos em 2 linhas em vez de cortar (ex.: nome da instituição)
+      const maxCh=Math.max(18,Math.floor((colW-22)/(11*0.52)));
+      let lines=wrapText(val,maxCh);
+      if(lines.length>2){lines=lines.slice(0,2);lines[1]=lines[1].replace(/\s*\S*$/,'')+' …';}
+      if(lines.length>1)pairH=54;
+      return {row,cx,lines};
+    });
+    cells.forEach(cd=>{
+      if(!cd)return;
+      const {row,cx,lines}=cd;
+      C.push('q '+LIGHT+' rg 1 1 1 RG '+cx.toFixed(2)+' '+(top-pairH).toFixed(2)+' '+colW.toFixed(2)+' '+pairH+' re B Q');
+      txt(cx+11,top-14,String(row[0]).toUpperCase(),'F2',8,'0.518 0.580 0.678');
+      lines.forEach((ln,j)=>txt(cx+11,top-30-j*13,ln,'F2',lines.length>1?10.5:11,NAVY));
+    });
+    y=top-pairH-9;
+  }
+  y-=6;
+  // caixa NOTA
+  C.push('q 1 0.973 0.875 rg 0.941 0.863 0.604 RG '+x0+' '+(y-78)+' '+(x1-x0)+' 78 re B Q');
+  txt(x0+14,y-18,'NOTA — GUARDE ESTE ARQUIVO','F2',11,'0.420 0.322 0.0');
+  const nota='Guarde este ficheiro num lugar seguro. Ele é a prova de que submeteu a candidatura: contém o seu número de candidatura e o código de consulta. Se perder os dados de acesso, apresente este documento para recuperar e acompanhar o estado da candidatura.';
+  wrapText(nota,88).slice(0,2).forEach((ln,j)=>txt(x0+14,y-34-j*12,ln,'F1',9.5,'0.420 0.322 0.0'));
+  const contacto='CONTACTO PULSO · WhatsApp +244 929 315 327 · pulsobussines@gmail.com';
+  wrapText(contacto,78).slice(0,2).forEach((ln,j)=>txt(x0+14,y-61-j*10,ln,'F2',8.5,'0.259 0.333 0.478'));
+  y-=100;
+  txtC(y,'PULSO · Plataforma de candidaturas de emprego — República de Angola','F1',9,GREY);y-=13;
+  txtC(y,'Documento automático gerado em '+fmtDataHora(r.data)+'  ·  Nº '+(r.numero||'')+'  ·  Código '+(r.codigo||''),'F1',8,GREY);
+  const content=new TextEncoder().encode(C.join('\n'));
+  const contentId=addObj({__stream:true,dict:'<< /Length '+content.length+' >>',bytes:content});
+  const pageId=addObj('<< /Type /Page /Parent 0 0 R /MediaBox [0 0 '+W+' '+H+'] /Contents '+contentId+' 0 R /Resources << /Font << /F1 '+fReg+' 0 R /F2 '+fBold+' 0 R >> /XObject << '+(brasaoId?'/ImBrasao '+brasaoId+' 0 R ':'')+(marcaId?'/ImMarca '+marcaId+' 0 R':'')+' >> >> >>');
+  const pagesId=addObj('<< /Type /Pages /Kids ['+pageId+' 0 R] /Count 1 >>');
+  const catalogId=addObj('<< /Type /Catalog /Pages '+pagesId+' 0 R >>');
+  // corrigir Parent da página
+  objs[pageId]=('<< /Type /Page /Parent '+pagesId+' 0 R /MediaBox [0 0 '+W+' '+H+'] /Contents '+contentId+' 0 R /Resources << /Font << /F1 '+fReg+' 0 R /F2 '+fBold+' 0 R >> /XObject << '+(brasaoId?'/ImBrasao '+brasaoId+' 0 R ':'')+(marcaId?'/ImMarca '+marcaId+' 0 R':'')+' >> >> >>');
+  const enc=new TextEncoder();
+  const chunks=[];let total=0;
+  const push=b=>{const u=b instanceof Uint8Array?b:enc.encode(String(b));chunks.push(u);total+=u.length;};
+  push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const offsets=[0];
+  for(let id=1;id<=catalogId;id++){
+    offsets[id]=total;push(id+' 0 obj\n');
+    const body=objs[id];
+    if(body&&body.__img){
+      push('<< /Type /XObject /Subtype /Image /Width '+body.w+' /Height '+body.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+body.bytes.length+' >>\nstream\n');
+      push(body.bytes);push('\nendstream\n');
+    }else if(body&&body.__stream){
+      push(body.dict+'\nstream\n');push(body.bytes);push('\nendstream\n');
+    }else push(String(body)+'\n');
+    push('endobj\n');
+  }
+  const xrefPos=total;
+  let xref='xref\n0 '+(catalogId+1)+'\n0000000000 65535 f \n';
+  for(let id=1;id<=catalogId;id++)xref+=String(offsets[id]).padStart(10,'0')+' 00000 n \n';
+  push(xref+'trailer\n<< /Size '+(catalogId+1)+' /Root '+catalogId+' 0 R /Info '+(catalogId)+' 0 R >>\nstartxref\n'+xrefPos+'\n%%EOF\n');
+  const outBytes=new Uint8Array(total);let off=0;for(const c of chunks){outBytes.set(c,off);off+=c.length;}
+  return new Blob([outBytes],{type:'application/pdf'});
+}
+async function baixarComprovativo(r,btn){
+  if(btn){btn.disabled=true;btn.textContent='A gerar PDF…';}
+  try{
+    const blob=await gerarComprovativoPDF(r);
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='comprovativo-'+(r.numero||'pulso')+'.pdf';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+    if(btn){btn.disabled=false;btn.textContent='⬇ Baixar Comprovativo de Candidatura';}
+  }catch(err){
+    console.error(err);
+    if(btn){btn.disabled=false;btn.textContent='⬇ Baixar Comprovativo de Candidatura';}
+    alert('Não foi possível gerar o PDF agora. Tenta novamente ou usa “Consultar candidatura” para veres os teus dados.');
+  }
+}
+function showProcessing(title,text){
+  $('formView').hidden=true;$('successView').hidden=true;
+  $('processingTitle').textContent=title;$('processingText').textContent=text;
+  $('processingView').hidden=false;
+}
+function hideProcessing(){$('processingView').hidden=true;}
+function resetAppDialog(){
+  hideProcessing();$('successView').hidden=true;$('formView').hidden=false;
+  const s=$('appSubmit');s.disabled=!biOK;s.textContent='Enviar candidatura →';
+}
+$('appForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const msg=$('appMsg');
+  const nome=$('fNome').value.trim(),nascInput=$('fNasc').value.trim(),nasc=dataNascimentoISO(nascInput),tel=$('fTel').value.trim(),email=$('fEmail').value.trim(),funcao=$('funcao').value,cv=$('fCv').files&&$('fCv').files[0];
+  const show=(t)=>{msg.className='feedback err';msg.textContent=t;msg.scrollIntoView({behavior:'smooth',block:'center'});};
+  if(nome.split(/\s+/).filter(Boolean).length<2)return show('Insere o nome completo (nome e apelido).');
+  if(!nasc)return show('Insere uma data de nascimento válida no formato DD/MM/AAAA.');
+  const idade=(Date.now()-new Date(nasc+'T00:00:00'))/31557600000;
+  if(!(idade>=14&&idade<=90))return show('Data de nascimento inválida.');
+  if(tel.replace(/\D/g,'').length<9)return show('Insere um telefone/WhatsApp válido com pelo menos 9 dígitos.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return show('Insere um e-mail válido.');
+  if(!funcao)return show('Escolhe a função pretendida.');
+  if(!biOK)return show('Valida primeiro o número do BI.');
+  if(!cv)return show('Envia o currículo em PDF.');
+  if(!(/\.pdf$/i.test(cv.name)||cv.type==='application/pdf'))return show('O currículo tem de ser um ficheiro PDF.');
+  const x=currentApp;if(!x)return show('Escolhe primeiro uma instituição.');
+  // Estado a processar: o botão muda e a tela passa a "A submeter…"
+  const submitBtn=$('appSubmit');submitBtn.disabled=true;submitBtn.textContent='A submeter…';
+  showProcessing('A submeter a candidatura…','Por favor aguarda enquanto registamos os teus dados e geramos o número da candidatura.');
+  const apps=loadApps();
+  const ano=new Date().getFullYear();
+  const seq=String(apps.length+1).padStart(4,'0');
+  let numero='PULSO-'+ano+'-'+seq;
+  const codigo='PLS-'+ano+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
+  const reg={numero,codigo,nome,nasc,tel,email,funcao,instituicao:x.nome,setor:x.setor,provincia:x.prov.join(' e '),municipio:x.mun.join(' e '),vagas:x.total,bi:biNormalizado($('fBi').value),cv:cv.name,status:'Recebida',data:new Date().toISOString()};
+  // Gravação na base de dados (Supabase): sobe o CV e regista a candidatura.
+  // Se a base de dados estiver indisponível, guarda localmente para não perder a candidatura.
+  (async()=>{
+    const t0=Date.now();
+    let gravadoRemoto=false;
+    if(sb){
+      try{
+        const pasta=sbUser?sbUser.id:'anon';
+        // Cada envio usa um caminho novo: a policy pública autoriza INSERT,
+        // mas não UPDATE/SELECT necessários para um upload com upsert=true.
+        const path=pasta+'/'+numero+'-'+crypto.randomUUID()+'/curriculo.pdf';
+        const up=await sb.storage.from('pulso-candidatura-cvs').upload(path,cv,{contentType:'application/pdf',upsert:false});
+        if(up.error) throw up.error;
+        const payload={
+          numero,codigo,
+          user_id:sbUser?sbUser.id:null,
+          full_name:nome,
+          birth_date:nasc||null,
+          phone:tel,
+          email:email.toLowerCase(),
+          bi_number:biNormalizado($('fBi').value),
+          institution_name:x.nome,
+          institution_sector:x.setor,
+          province:x.prov.join(' e '),
+          municipality:x.mun.join(' e '),
+          role_name:funcao,
+          vacancies_total:x.total,
+          cv_filename:cv.name,
+          cv_storage_path:path,
+          cv_uploaded_at:new Date().toISOString(),
+          status:'Recebida'
+        };
+        // Sem .select(): o anon não pode ler a linha de retorno (RLS), mas pode inserir.
+        let ins=await sb.from('job_applications').insert(payload);
+        if(ins.error&&(ins.error.code==='23505')){ // número já existe noutro dispositivo: gera um novo e tenta uma vez mais
+          numero='PULSO-'+ano+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
+          payload.numero=numero; reg.numero=numero;
+          const path2=pasta+'/'+numero+'-'+crypto.randomUUID()+'/curriculo.pdf';
+          const up2=await sb.storage.from('pulso-candidatura-cvs').upload(path2,cv,{contentType:'application/pdf',upsert:false});
+          if(up2.error) throw up2.error;
+          payload.cv_storage_path=path2;
+          ins=await sb.from('job_applications').insert(payload);
+        }
+        if(ins.error) throw ins.error;
+        reg.cv_storage_path=payload.cv_storage_path; gravadoRemoto=true;
+      }catch(err){ console.warn('Gravação remota falhou; a guardar localmente.',{phase:'application_submission',message:err?.message||String(err),code:err?.code||null,status:err?.status||null}); }
+    }
+    apps.push(reg);saveApps(apps);currentAppReg=reg;
+    const espera=Math.max(0,1200-(Date.now()-t0));
+    setTimeout(()=>{
+      msg.className='feedback';msg.textContent='';
+      $('okNumero').textContent=numero;$('okCodigo').textContent=codigo;
+      $('downloadBtn').onclick=()=>baixarComprovativo(reg,$('downloadBtn'));
+      $('backHomeBtn').onclick=()=>{$('d').close();resetAppDialog();};
+      hideProcessing();$('formView').hidden=true;$('successView').hidden=false;
+      $('successView').scrollIntoView({behavior:'smooth',block:'start'});
+      if(!gravadoRemoto){ msg.className='feedback info'; msg.textContent='Candidatura guardada neste navegador. Quando a ligação à base de dados voltar, volta a submeter para ficar registada no servidor.'; }
+    },espera);
+  })();
+});
+document.querySelector('#d .x').onclick=()=>{$('d').close();resetAppDialog();};
+$('d').addEventListener('click',e=>{if(e.target===$('d')){$('d').close();resetAppDialog();}});
+
+/* ===== Tela de consulta ===== */
+const STATUS_FLOW=['Recebida','Em análise','Pré-selecionado','Aprovado'];
+function consultHTML(r){
+  const idx=STATUS_FLOW.indexOf(r.status);
+  const data=r.data?new Date(r.data).toLocaleDateString('pt-AO'):'—';
+  const rows=[['Número da candidatura',r.numero],['Código de consulta',r.codigo],['Candidato',r.nome],['Função pretendida',r.funcao],['Instituição',r.instituicao],['Setor',r.setor],['Província',r.provincia],['Município',r.municipio||'—'],['Vagas da instituição',r.vagas],['Data de envio',data],['Número de BI',r.bi||r.bai||'—'],['Currículo',r.cv]];
+  return '<div class="status-hero"><span class="dot" aria-hidden="true"></span><div><strong>Estado: '+esc(r.status)+'</strong><span>'+esc(r.instituicao)+' · '+esc(r.provincia)+'</span></div></div>'
+  +'<dl class="kv">'+rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v??'—')+'</dd></div>').join('')+'</dl>'
+  +'<ol class="timeline">'+STATUS_FLOW.map((s,i)=>'<li class="'+(i<idx?'done':i===idx?'current':'')+'"><span class="tdot">'+(i<idx?'✓':(i+1))+'</span><span>'+s+'</span></li>').join('')+'</ol>'
+  +'<button type="button" class="btn-download" id="consultDownload" style="margin-top:14px">⬇ Baixar Comprovativo de Candidatura</button>'
+  +'<p style="font-size:12.5px;color:#8494ad;margin:8px 0 0">Guarda o número e o código para voltares a consultar.</p>';
+}
+$('consultTop').onclick=()=>{$('consultDialog').showModal();setTimeout(()=>$('consultCode').focus(),50);};
+$('consultClose').onclick=()=>$('consultDialog').close();
+async function lerDadosDoComprovativo(file){
+  const msg=$('consultPdfMsg');msg.className='feedback info consult-pdf-msg';msg.textContent='A ler o comprovativo…';
+  try{
+    const pdfjs=await import('https://esm.sh/pdfjs-dist@4.10.38/legacy/build/pdf.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
+    const pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),disableWorker:true}).promise;
+    let texto='';
+    for(let i=1;i<=pdf.numPages;i++){
+      const page=await pdf.getPage(i);const content=await page.getTextContent();
+      texto+=' '+content.items.map(item=>item.str||'').join(' ');
+    }
+    const limpo=texto.replace(/\s+/g,' ').trim();
+    const numero=limpo.match(/PULSO-\d{4}-[A-Z0-9-]+/i)?.[0]?.toUpperCase();
+    const codigo=limpo.match(/PLS-\d{4}-[A-Z0-9]+/i)?.[0]?.toUpperCase();
+    const email=limpo.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0]?.toLowerCase();
+    if(!numero&&!codigo)throw new Error('Não encontrei o número ou o código neste comprovativo.');
+    $('consultCode').value=codigo||numero;$('consultContact').value=email||'';
+    msg.className='feedback ok consult-pdf-msg';msg.textContent='Comprovativo lido. A consultar a candidatura…';
+    $('consultForm').requestSubmit();
+  }catch(error){
+    console.warn('Leitura do comprovativo falhou',error);
+    msg.className='feedback err consult-pdf-msg';msg.textContent=error?.message||'Não foi possível ler este PDF. Usa o contacto WhatsApp para pedir ajuda.';
+  }
+}
+$('consultPdf').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)void lerDadosDoComprovativo(file);e.target.value='';});
+$('consultForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const code=$('consultCode').value.trim().toUpperCase(),contact=$('consultContact').value.trim().toLowerCase(),box=$('consultResult'),hint=$('consultHint');
+  const btn=$('consultSubmit');
+  if(!code&&!contact){box.hidden=false;box.innerHTML='<p class="feedback err" style="display:block">Insere o número/código da candidatura ou o contacto usado no envio.</p>';return;}
+  // Estado a processar enquanto se consulta
+  btn.disabled=true;btn.textContent='A consultar candidatura…';
+  box.hidden=false;
+  box.innerHTML='<div class="processing-box" style="padding:26px 10px 18px"><div class="spinner" aria-hidden="true"></div><h3>A consultar candidatura…</h3><p>A procurar os teus dados pelo código e contacto.</p></div>';
+  document.dispatchEvent(new Event('pulso:consult-start'));
+  (async()=>{
+    const t0=Date.now();
+    let r=null;
+    if(sb){
+      try{
+        const {data,error}=await sb.rpc('consultar_candidatura',{p_code:code||null,p_contact:contact||null});
+        if(!error&&data&&data.length){
+          const d=data[0];
+          r={numero:d.numero,codigo:d.codigo,nome:d.full_name,funcao:d.role_name,instituicao:d.institution_name,setor:d.institution_sector,provincia:d.province,municipio:d.municipality,vagas:d.vacancies_total,bi:d.bi_number,cv:d.cv_filename,status:d.status,data:d.created_at,email:contact,tel:''};
+        }
+      }catch(err){ console.warn('Consulta remota falhou; a procurar localmente.',err); }
+    }
+    if(!r){
+      const apps=loadApps();
+      r=apps.find(a=>((code&&(a.numero===code||a.codigo===code))||(!code))&&(contact?(a.email.toLowerCase()===contact||a.tel.replace(/\s+/g,'')===contact.replace(/\s+/g,'')):true)&&(code||contact));
+    }
+    const espera=Math.max(0,1100-(Date.now()-t0));
+    setTimeout(()=>{
+      document.dispatchEvent(new Event('pulso:consult-finish'));
+      btn.disabled=false;btn.textContent='Consultar estado';
+      if(!r){box.innerHTML='<p class="feedback err" style="display:block">Nenhuma candidatura encontrada para estes dados. Confere o código e o contacto e tenta novamente.</p>';hint.style.display='none';return;}
+      hint.style.display='none';box.innerHTML=consultHTML(r);const db=$('consultDownload');if(db)db.onclick=()=>baixarComprovativo(r,db);
+      box.scrollIntoView({behavior:'smooth',block:'start'});
+    },espera);
+  })();
+});
+$('consultDialog').addEventListener('click',e=>{if(e.target===$('consultDialog'))$('consultDialog').close()});carregarVagasAprovadas().then(()=>draw()).catch(()=>draw());
+</script><script src="apoio.js?v=20261230-01" defer></script></body></html>

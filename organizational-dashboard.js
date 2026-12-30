@@ -160,7 +160,7 @@ function renderWorkspace() {
   const avatarMarkup = entityAvatarMarkup(entityNameRaw, safeHttpsUrl(request.profile_photo_url) || logoUrl);
 
   workspace.innerHTML = `
-    <header class="org-topbar"><a class="org-brand" href="./index.html"><img src="assets/pulso-mark-3d-small.png" alt=""><span><strong>PULSO</strong><small>${isBusiness ? 'ESPAÇO EMPRESARIAL' : 'PARCEIRO PULSO'}</small></span></a><div class="org-top-entity"><span><small>${identity}</small><b>${entityName}</b></span></div><div class="org-top-actions"><a href="./dashboard.html">Dashboard normal</a><button type="button" class="org-signout" id="orgSignOut">Terminar sessão</button></div></header>
+    <header class="org-topbar"><a class="org-brand" href="/"><img src="assets/pulso-mark-3d-small.png" alt=""><span><strong>PULSO</strong><small>${isBusiness ? 'ESPAÇO EMPRESARIAL' : 'PARCEIRO PULSO'}</small></span></a><div class="org-top-entity"><span><small>${identity}</small><b>${entityName}</b></span></div><div class="org-top-actions"><a href="/dashboard/">Dashboard normal</a><button type="button" class="org-signout" id="orgSignOut">Terminar sessão</button></div></header>
     <div class="org-layout"><aside class="org-sidebar"><div class="org-identity"><span><small>${identity}</small><b>${entityName}</b></span></div><nav class="org-nav" aria-label="Navegação organizacional">${[['overview','⌂','Visão geral'],['profile','◉',isBusiness?'Perfil da empresa':'Perfil do parceiro'],['status','✓',isBusiness?'Verificação':'Estado da parceria'],['opportunities','▤','Oportunidades'],['submit','＋','Submeter oportunidade'],['history','◷','Histórico'],['notifications','♧','Notificações'],['settings','⚙','Definições']].map(([view,icon,label])=>`<button type="button" data-org-view="${view}" aria-current="${view==='overview'?'true':'false'}"><span>${icon}</span>${label}</button>`).join('')}</nav></aside>
       <main class="org-main">
         <section class="org-page" data-org-page="overview">
@@ -391,7 +391,7 @@ function bindWorkspaceEvents() {
     if (view) { setActiveView(view.dataset.orgView); return; }
     const draft = event.target.closest('[data-submit-draft]');
     if (draft) void submitDraft(draft.dataset.submitDraft);
-    if (event.target.closest('#orgSignOut') || event.target.closest('#orgSignOutSettings')) void supabase.auth.signOut().then(()=>location.replace('./index.html'));
+    if (event.target.closest('#orgSignOut') || event.target.closest('#orgSignOutSettings')) void supabase.auth.signOut().then(()=>location.replace('/''));
   });
   workspace.addEventListener('submit', event => {
     const photoForm = event.target.closest('.org-profile-photo-form');
@@ -453,9 +453,9 @@ async function initialize() {
     const { data, error } = await supabase.auth.getSession();
     if (error) throw error;
     user = data.session?.user;
-    if (!user) { location.replace('./empresas-parceiros.html?flow='+(isBusiness?'business':'partnership')+'&view=requests'); return; }
+    if (!user) { location.replace('/empresas-parceiros/?flow='+(isBusiness?'business':'partnership')+'&view=requests'); return; }
     const destination = await resolvePULSODestination(supabase, user, isBusiness ? 'business' : 'partner');
-    const expected = isBusiness ? './empresa-dashboard.html' : './parceiro-dashboard.html';
+    const expected = isBusiness ? '/empresa-dashboard/' : '/parceiro-dashboard/';
     if (new URL(destination,location.href).pathname !== new URL(expected,location.href).pathname) {
       location.replace(destination);
       return;
@@ -468,7 +468,7 @@ async function initialize() {
     if (!eligible) { location.replace(destination); return; }
     await loadWorkspaceData();
     supabase.auth.onAuthStateChange((_event,session)=>{
-      if(!session?.user){location.replace('./index.html');return;}
+      if(!session?.user){location.replace('/'');return;}
       if(session.user.id!==user.id){
         workspace.replaceChildren();
         workspace.hidden=true;
@@ -481,7 +481,7 @@ async function initialize() {
     if (hash && $(`[data-org-page="${hash}"]`)) setActiveView(hash);
   } catch (error) {
     console.error('PULSO organizational dashboard could not initialize',error);
-    loading.innerHTML = `<div class="org-empty"><b>Não foi possível confirmar o acesso.</b><br>${esc(error.message || 'Actualiza a página ou regressa ao portal empresarial.')}</div><p><a href="./empresas-parceiros.html">Voltar ao portal de empresas e parceiros</a></p>`;
+    loading.innerHTML = `<div class="org-empty"><b>Não foi possível confirmar o acesso.</b><br>${esc(error.message || 'Actualiza a página ou regressa ao portal empresarial.')}</div><p><a href="/empresas-parceiros/">Voltar ao portal de empresas e parceiros</a></p>`;
   }
 }
 

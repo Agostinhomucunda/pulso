@@ -336,7 +336,7 @@ function renderPartnershipCard(request, history) {
     ${request.status_note ? `<div class="request-note">${escapeHtml(request.status_note)}</div>` : ''}
     <div class="request-meta">${escapeHtml(request.collaboration_type)} · ${escapeHtml([request.municipality, request.province].filter(Boolean).join(', '))}</div>
     <p class="request-meta">${escapeHtml(request.activity_description)} · Motivo: ${escapeHtml(request.collaboration_reason)}</p>
-    ${request.status === 'approved' ? '<a class="button button-secondary" href="./parceiro-dashboard.html">Abrir espaço Parceiro PULSO →</a>' : ''}
+    ${request.status === 'approved' ? '<a class="button button-secondary" href="/parceiro-dashboard/">Abrir espaço Parceiro PULSO →</a>' : ''}
     ${renderStatusHistory(history.filter((item) => item.request_id === request.id))}
   </article>`;
 }
@@ -344,10 +344,10 @@ function renderPartnershipCard(request, history) {
 function renderFutureSpaces(businessRequests, partnershipRequests) {
   const spaces = [];
   if (businessRequests.some((request) => request.status === 'verified')) {
-    spaces.push('<article class="future-space" data-kind="verified"><b>Conta empresarial verificada</b><p>A aprovação resulta de revisão documental humana. As oportunidades continuam sujeitas a moderação.</p><a class="button button-secondary" href="./empresa-dashboard.html">Abrir dashboard empresarial →</a></article>');
+    spaces.push('<article class="future-space" data-kind="verified"><b>Conta empresarial verificada</b><p>A aprovação resulta de revisão documental humana. As oportunidades continuam sujeitas a moderação.</p><a class="button button-secondary" href="/empresa-dashboard/">Abrir dashboard empresarial →</a></article>');
   }
   if (partnershipRequests.some((request) => request.status === 'approved')) {
-    spaces.push('<article class="future-space" data-kind="partner"><b>Parceiro PULSO · Parceria aprovada</b><p>Este estatuto não representa verificação empresarial legal. As permissões de submissão são concedidas separadamente.</p><a class="button button-secondary" href="./parceiro-dashboard.html">Abrir dashboard de parceiro →</a></article>');
+    spaces.push('<article class="future-space" data-kind="partner"><b>Parceiro PULSO · Parceria aprovada</b><p>Este estatuto não representa verificação empresarial legal. As permissões de submissão são concedidas separadamente.</p><a class="button button-secondary" href="/parceiro-dashboard/">Abrir dashboard de parceiro →</a></article>');
   }
   if (businessRequests.some((request) => ['under_review', 'additional_documents_requested'].includes(request.status))) {
     spaces.push('<article class="future-space" data-kind="pending"><b>Pedido empresarial em análise</b><p>O estado e eventuais pedidos de documentos aparecem abaixo. O acesso empresarial permanece reservado até decisão autorizada.</p></article>');

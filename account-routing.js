@@ -24,18 +24,18 @@ async function latestRequest(supabase, table, userId, columns) {
 function requestedWorkspaceDestination(type, request) {
   const activeStatus = type === 'business' ? BUSINESS_ACTIVE : PARTNER_ACTIVE;
   if (request?.status === activeStatus) {
-    return type === 'business' ? './empresa-dashboard.html' : './parceiro-dashboard.html';
+    return type === 'business' ? '/empresa-dashboard/' : '/parceiro-dashboard/';
   }
-  if (!request) return './dashboard.html';
+  if (!request) return '/dashboard/';
   if (TERMINAL_STATES.has(request.status)) {
-    return `./organization-account-status.html?type=${type === 'business' ? 'business' : 'partnership'}`;
+    return `/organization-account-status/?type=${type === 'business' ? 'business' : 'partnership'}`;
   }
-  return `./empresas-parceiros.html?view=requests&flow=${type === 'business' ? 'business' : 'partnership'}`;
+  return `/empresas-parceiros/?view=requests&flow=${type === 'business' ? 'business' : 'partnership'}`;
 }
 
 export async function resolvePULSODestination(supabase, user, preferredWorkspace = null) {
   if (!user?.id) return './index.html';
-  if (preferredWorkspace === 'personal') return './dashboard.html';
+  if (preferredWorkspace === 'personal') return '/dashboard/';
 
   const [business, partnership] = await Promise.all([
     latestRequest(supabase, 'business_verification_requests', user.id, 'id,status,created_at'),
@@ -50,11 +50,11 @@ export async function resolvePULSODestination(supabase, user, preferredWorkspace
     .select('user_id')
     .eq('user_id', user.id)
     .maybeSingle();
-  if (!adminError && admin) return './dashboard.html';
-  if (business?.status === BUSINESS_ACTIVE) return './empresa-dashboard.html';
-  if (partnership?.status === PARTNER_ACTIVE) return './parceiro-dashboard.html';
-  if (business && TERMINAL_STATES.has(business.status)) return './organization-account-status.html?type=business';
-  if (partnership && TERMINAL_STATES.has(partnership.status)) return './organization-account-status.html?type=partnership';
-  if (business || partnership) return `./empresas-parceiros.html?view=requests&flow=${business ? 'business' : 'partnership'}`;
-  return './dashboard.html';
+  if (!adminError && admin) return '/dashboard/';
+  if (business?.status === BUSINESS_ACTIVE) return '/empresa-dashboard/';
+  if (partnership?.status === PARTNER_ACTIVE) return '/parceiro-dashboard/';
+  if (business && TERMINAL_STATES.has(business.status)) return '/organization-account-status/?type=business';
+  if (partnership && TERMINAL_STATES.has(partnership.status)) return '/organization-account-status/?type=partnership';
+  if (business || partnership) return `/empresas-parceiros/?view=requests&flow=${business ? 'business' : 'partnership'}`;
+  return '/dashboard/';
 }

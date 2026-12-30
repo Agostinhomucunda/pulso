@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0739a8">
+  <meta name="description" content="O teu painel PULSO para acompanhar oportunidades, guardados e alertas em Angola.">
+  <title>O teu painel — PULSO</title>
+  <link rel="icon" href="assets/pulso-mark-3d-small.png" type="image/png">
+  <link rel="stylesheet" href="styles.css?v=20261127-01">
+  <link rel="stylesheet" href="dashboard.css?v=20261127-05">
+  <link rel="stylesheet" href="apoio.css?v=20261230-01">
+  <link rel="stylesheet" href="community.css?v=20261124-09">
+  <link rel="stylesheet" href="pulso-dialogs.css?v=20261125-01">
+  <link rel="stylesheet" href="automation.css?v=20261120-20">
+  <link rel="stylesheet" href="whatsapp-alerts.css?v=20261129-03">
+  <link rel="stylesheet" href="candidaturas.css?v=20261227-01">
+  <script type="module" src="dashboard.js?v=20261227-01"></script>
+  <script type="module" src="whatsapp-alerts.js?v=20261126-01"></script>
+  <script src="apoio.js?v=20261230-01" defer></script>
+  <link rel="manifest" href="./manifest.webmanifest?v=20261121-07">
+  <link rel="apple-touch-icon" href="./assets/pwa-icon-192-v2.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PULSO">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="./pwa.css?v=20261121-07">
+  <link rel="stylesheet" href="social-links.css?v=20261123-01">
+  <script>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem('pulso-dashboard-theme');
+        if (savedTheme === 'night') document.documentElement.dataset.theme = 'night';
+      } catch {}
+    })();
+  </script>
+</head>
+<body class="dashboard-body">
+  <header class="dash-topbar">
+    <a class="dash-brand" href="/" aria-label="PULSO — página inicial">
+      <img class="pulso-top-logo" src="assets/pulso-logo-test.png" alt="" width="42" height="42">
+      <span><strong>PULSO</strong><small>Oportunidades em movimento.</small></span>
+    </a>
+    <div class="dash-top-actions">
+      <button class="support-cta dash-support-cta" type="button" data-support-open>Apoiar</button>
+      <button class="browser-alert-btn" id="browserAlertButton" type="button" aria-label="Activar notificações neste dispositivo"><svg class="browser-alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="browserAlertLabel">Activar avisos</span></button>
+      <button class="dash-bell" id="notificationBell" type="button" aria-label="Abrir notificações">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+        <span class="notification-count" id="notificationCount" hidden>0</span>
+        <span class="whatsapp-bell-alert" id="whatsappBellAlert" hidden></span>
+      </button>
+      <button class="dash-wa-shortcut" type="button" data-view="whatsapp-alerts"><span aria-hidden="true">◉</span><span class="dash-wa-label">Alertas WhatsApp</span></button>
+      <div class="profile-anchor">
+        <button class="profile-trigger" id="profileMenuButton" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="profile-avatar" id="profileAvatar" data-avatar-target="top"><img src="assets/profile/avatar-male.jpg" alt="Avatar masculino"></span>
+          <span class="profile-trigger-copy"><b id="profileNameTop">A carregar…</b><small id="profileEmailTop">Conta PULSO</small></span>
+          <span class="profile-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="profile-menu" id="profileMenu" hidden>
+          <div class="profile-menu-heading"><b id="profileMenuName">A tua conta</b><small id="profileMenuEmail"></small></div>
+          <div class="profile-menu-workspaces" id="workspaceSwitcher" hidden></div>
+          <button type="button" data-view="profile">Editar perfil</button>
+          <a class="profile-menu-link" href="/candidaturas/">As minhas candidaturas <span aria-hidden="true">→</span></a>
+          <button type="button" data-view="support">Ajuda e contactos</button>
+          <button type="button" class="profile-signout" id="signOutButton">Terminar sessão</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="dash-layout">
+    <aside class="dash-sidebar" aria-label="Navegação do dashboard">
+      <div class="sidebar-profile-mini"><span class="sidebar-avatar" id="sidebarAvatar" data-avatar-target="sidebar"><img src="assets/profile/avatar-male.jpg" alt="Avatar masculino"></span><span><b id="sidebarName">O teu painel</b><small>Angola · PULSO</small></span></div>
+      <nav class="dash-navigation">
+        <button class="dash-nav-link active" type="button" data-view="overview"><span>⌂</span> Painel inicial</button>
+        <button class="dash-nav-link" type="button" data-view="opportunities"><span>▤</span> Oportunidades</button>
+        <button class="dash-nav-link tutorial-nav-link" type="button" data-tutorial-open><span class="tutorial-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5z"></path></svg></span> Ver tutorial</button>
+        <button class="dash-nav-link" type="button" data-view="publications"><span>✦</span> Publicações</button>
+        <button class="dash-nav-link" type="button" data-view="saved"><span>♡</span> Guardadas <span class="nav-count" id="savedNavCount">0</span></button>
+        <button class="dash-nav-link" type="button" data-view="applications"><span>✎</span> As minhas candidaturas <span class="nav-count" id="applicationsNavCount" hidden>0</span></button>
+        <button class="dash-nav-link" type="button" data-view="alerts"><span>⌁</span> Os meus alertas</button>
+        <button class="dash-nav-link" type="button" data-view="whatsapp-alerts"><span>◉</span> Alertas WhatsApp</button>
+        <button class="dash-nav-link" type="button" data-view="notifications"><span>♧</span> Notificações <span class="nav-count nav-alert-count" id="notificationNavCount" hidden>0</span></button>
+        <button class="dash-nav-link" type="button" data-view="profile"><span>◉</span> Meu perfil</button>
+        <button class="dash-nav-link admin-nav-link" type="button" data-view="admin" id="adminNavLink" hidden><span>⚙</span> Administração <span class="nav-count nav-alert-count" id="adminMissingCount" hidden>0</span><span class="nav-count nav-alert-count" id="adminPartnershipCount" hidden>0</span></button>
+        <button class="dash-nav-link admin-nav-link" type="button" data-view="whatsapp-admin" id="whatsappAdminNavLink" hidden><span>◉</span> Fila WhatsApp <span class="nav-count nav-alert-count" id="whatsappAdminNavCount" hidden>0</span></button>
+      </nav>
+      <div class="sidebar-alert-card">
+        <span class="sidebar-alert-icon">✦</span>
+        <b>Oportunidades ao teu ritmo.</b>
+        <p>Define o que procuras e acompanha novas publicações verificadas.</p>
+        <button type="button" data-view="alerts">Configurar alertas <span>→</span></button>
+      </div>
+      <div class="sidebar-contact-mini">
+        <span class="section-kicker">PULSO · SUPORTE</span>
+        <a href="https://wa.me/244929315327" target="_blank" rel="noopener noreferrer">WhatsApp <span>↗︎</span></a>
+        <a href="mailto:pulsobussines@gmail.com">Enviar e-mail <span>↗︎</span></a>
+        <p class="pulso-social-caption">SEGUE O PULSO</p>
+        <div class="pulso-social-links pulso-social-links--compact pulso-social-links--dashboard" aria-label="Redes sociais do PULSO"><a class="pulso-social-link social-youtube" href="https://www.youtube.com/@PULSOAO" target="_blank" rel="noopener noreferrer" aria-label="PULSO no YouTube, abre num novo separador"><img src="assets/social/youtube.svg" alt=""><span>YouTube</span></a><a class="pulso-social-link social-instagram" href="https://www.instagram.com/pulso.ao_?jplx=MWhxdjhzZG0xbnR0cw==" target="_blank" rel="noopener noreferrer" aria-label="PULSO no Instagram, abre num novo separador"><img src="assets/social/instagram.svg" alt=""><span>Instagram</span></a></div>
+      </div>
+      <a class="back-home-link" href="/">← Voltar à página inicial</a>
+    </aside>
+
+    <main class="dash-main" id="dashboardMain">
+      <div class="dashboard-loading" id="dashboardLoading" role="status"><span class="loading-orbit"></span><b>A preparar o teu painel…</b><small>A ligar à tua conta e às oportunidades verificadas.</small></div>
+
+      <section class="dash-view" data-panel="overview" hidden>
+        <div class="dashboard-hero">
+          <div class="dashboard-hero-glow"></div><div class="dashboard-hero-orbit orbit-a"></div><div class="dashboard-hero-orbit orbit-b"></div><video class="pulso-device-video dashboard-device-video" src="assets/video/pulso-laptop.webm?v=20261120-17" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <div class="dash-hero-copy"><span class="hero-overline"><span class="dash-live-dot"></span> O TEU PAINEL PULSO</span><h1 id="welcomeHeading">Olá. O teu próximo passo começa aqui.</h1><p>Acompanha oportunidades confirmadas, organiza a tua procura e recebe alertas que fazem sentido para ti.</p><button class="hero-action" type="button" data-view="opportunities">Explorar oportunidades <span>→</span></button></div>
+          <div class="hero-depth-card hero-depth-front"><span>O teu caminho</span><b>Mais foco.<br><em>Mais possibilidades.</em></b><small>Informação com fonte e contexto.</small></div>
+          <div class="hero-depth-card hero-depth-back" aria-hidden="true"><span>P·</span></div>
+          <div class="hero-hero-mark" aria-hidden="true">P<span>·</span></div>
+        </div>
+
+        <button class="tutorial-card" type="button" data-tutorial-open>
+          <span class="tutorial-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5z"></path></svg></span>
+          <span class="tutorial-card-copy"><strong>Aprende a usar o PULSO</strong><small>Vê o tutorial sobre como encontrar e acompanhar oportunidades.</small></span>
+          <span class="tutorial-card-action">Ver tutorial <span aria-hidden="true">↗</span></span>
+        </button>
+
+        <div class="section-title-row overview-section-heading"><div class="overview-section-copy"><span class="section-kicker">ACTIVIDADE REAL</span><p>Os indicadores reflectem apenas publicações verificadas disponíveis agora.</p></div><h2 class="overview-title-right">O teu espaço de procura.</h2></div>
+        <div class="dashboard-stats">
+          <article class="stat-card stat-main" data-view="opportunities" data-filter-category="" role="button" tabindex="0"><span class="stat-icon"><img src="assets/logos/opportunities-3d.png" alt="" aria-hidden="true"></span><span class="stat-label">Oportunidades disponíveis</span><b id="statTotal">—</b><small>Publicadas e verificadas</small><span class="stat-bottom-line"></span></article>
+          <article class="stat-card" data-view="opportunities" data-filter-category="employment" role="button" tabindex="0"><span class="stat-icon stat-blue"><img src="assets/logos/employment-3d.png" alt="" aria-hidden="true"></span><span class="stat-label">Empregos</span><b id="statJobs">—</b><small>Vagas confirmadas</small></article>
+          <article class="stat-card" data-view="opportunities" data-filter-category="scholarship" role="button" tabindex="0"><span class="stat-icon stat-gold"><img src="assets/logos/scholarship-3d.png" alt="" aria-hidden="true"></span><span class="stat-label">Bolsas</span><b id="statScholarships">—</b><small>Oportunidades de estudo</small></article>
+          <article class="stat-card" data-view="saved" role="button" tabindex="0"><span class="stat-icon stat-saved"><img src="assets/logos/checklist-3d.png" alt="" aria-hidden="true"></span><span class="stat-label">Guardadas</span><b id="statSaved">—</b><small>Na tua conta</small></article>
+        </div>
+
+        <section class="dash-panel featured-panel">
+          <div class="panel-heading"><div><span class="section-kicker">SELECÇÃO ACTUAL</span><h2>Oportunidades recentes.</h2></div><button class="panel-link" type="button" data-view="opportunities">Ver todas <span>→</span></button></div>
+          <div class="dashboard-opportunity-list compact-list" id="featuredOpportunityList"><div class="empty-state"><b>A carregar oportunidades…</b></div></div>
+        </section>
+
+        <div class="overview-bottom-grid">
+          <section class="dash-panel overview-alert-panel"><div class="panel-heading"><div><span class="section-kicker">PERSONALIZA A PROCURA</span><h2>Um alerta mais teu.</h2></div><span class="panel-icon">⌁</span></div><p>Escolhe categoria, província ou palavras-chave e o PULSO prepara um alerta para ti.</p><button class="btn btn-primary-soft" type="button" data-view="alerts">Configurar um alerta <span>→</span></button></section>
+          <section class="contact-3d-card"><div class="contact-3d-top"><span>✦</span><small>SUPORTE PULSO</small></div><h3>Estamos por perto.</h3><p>Fala connosco pelo WhatsApp ou e-mail.</p><a href="https://wa.me/244929315327" target="_blank" rel="noopener noreferrer" class="whatsapp-button"><span class="whatsapp-glyph">◉</span> Abrir WhatsApp <span>↗︎</span></a></section>
+        </div>
+      </section>
+
+      <section class="dash-view" data-panel="opportunities" hidden>
+        <div class="page-intro"><span class="section-kicker">CATÁLOGO VERIFICADO</span><h1>Oportunidades em movimento.</h1><p>Pesquisa e filtra oportunidades publicadas pelas entidades de origem.</p></div>
+        <div class="dash-panel opportunity-tools"><label class="dash-search"><span>⌕</span><input id="opportunitySearch" type="search" placeholder="Pesquisar cargo, entidade ou área…" autocomplete="off"></label><label><span>Categoria</span><select id="opportunityCategory"><option value="">Todas</option><option value="employment">Empregos</option><option value="scholarship">Bolsas</option><option value="public_competition">Concursos</option><option value="internship">Estágios</option><option value="training">Formação</option><option value="recruitment_program">Programas</option></select></label><label><span>Província</span><input id="opportunityProvince" list="provinceOptions" placeholder="Todas as províncias"><datalist id="provinceOptions"></datalist></label><button class="filter-reset" type="button" id="clearOpportunityFilters">Limpar filtros</button></div>
+        <div class="results-heading"><span id="opportunityResultsNote">A carregar…</span><span class="verified-key"><i></i> Apenas verificadas</span></div>
+        <div class="dashboard-opportunity-list" id="dashboardOpportunityList"><div class="empty-state"><b>A carregar oportunidades…</b></div></div>
+        <button class="load-more dash-load-more" id="loadMoreOpportunities" type="button" hidden>Carregar mais <span>↓</span></button>
+      </section>
+
+      <section class="dash-view" data-panel="saved" hidden>
+        <div class="page-intro"><span class="section-kicker">A TUA LISTA PESSOAL</span><h1>Oportunidades guardadas.</h1><p>Os teus favoritos ficam associados à conta e disponíveis quando voltares.</p></div>
+        <div class="dashboard-opportunity-list" id="savedOpportunityList"><div class="empty-state"><b>A carregar guardadas…</b></div></div>
+      </section>
+
+      <section class="dash-view" data-panel="applications" hidden>
+        <div class="page-intro"><span class="section-kicker">O TEU PROCESSO</span><h1>As minhas candidaturas.</h1><p>Acompanha o estado de cada candidatura submetida com a tua conta PULSO, da recepção à aprovação.</p></div>
+        <section class="dash-panel job-applications-panel">
+          <div class="panel-heading"><div><span class="section-kicker">CANDIDATURAS DE EMPREGO</span><h2>Estado das tuas candidaturas.</h2><p>Quando um administrador actualiza o estado, recebes também uma notificação na tua conta.</p></div><div class="admin-panel-actions"><a class="btn btn-primary" href="/candidaturas/">Candidatar-me a uma vaga <span>→</span></a><button class="filter-reset" type="button" id="refreshMyApplications">Actualizar</button></div></div>
+          <div id="myApplicationList"><div class="empty-state"><b>A carregar as tuas candidaturas…</b></div></div>
+        </section>
+      </section>
+
+      <section class="dash-view" data-panel="publications" hidden>
+        <div class="page-intro community-page-intro"><div><span class="section-kicker">PUBLICAÇÕES PULSO</span><h1>Oportunidades da comunidade.</h1><p>Partilha trabalhos, serviços e oportunidades locais. Esta área é independente do catálogo oficial verificado.</p></div><button class="btn btn-primary" type="button" id="openCommunityComposer">+ Publicar</button></div>
+        <section class="community-composer dash-panel" id="communityComposer" hidden>
+          <div class="panel-heading"><div><span class="section-kicker">NOVA PUBLICAÇÃO</span><h2>O que tens para partilhar?</h2><p>Escreve o texto. Quem precisar de detalhes pode perguntar nos comentários.</p></div><button class="filter-reset" type="button" id="closeCommunityComposer">Fechar</button></div>
+          <form id="communityPostForm"><div class="community-form-grid"><label class="community-wide">Publicação<textarea name="description" rows="7" maxlength="3000" placeholder="Escreve aqui o que queres partilhar com a comunidade…" required></textarea></div><button class="btn btn-primary" type="submit">Publicar na comunidade <span>→</span></button></form>
+        </section>
+        <section class="community-import-panel dash-panel" id="communityImportPanel" hidden>
+          <div class="panel-heading"><div><span class="section-kicker">PUBLICAÇÕES ADMINISTRATIVAS</span><h2>Importar publicações diárias.</h2><p>Prepara várias publicações num TXT, CSV, JSON ou ZIP. Cada cartão pode ter texto, imagem, organização, fonte e link.</p></div><span class="smart-import-badge">ADMIN</span></div>
+          <div class="smart-import-dropzone" id="communityImportDropzone"><input id="communityImportFile" type="file" accept=".txt,.md,.csv,.json,.zip,text/plain,text/csv,application/json,application/zip"><div class="smart-import-drop-icon">↑</div><b>Escolher ficheiro ou arrastar para aqui</b><small>Usa os mesmos formatos do carregamento inteligente. No TXT, separa cartões por linhas vazias e usa <code>campo: valor</code>.</small></div>
+          <div class="smart-import-format-help"><b>Campos reconhecidos:</b> título, descrição, imagem, organização, fonte, link da fonte e categoria opcional. A imagem e os links devem usar HTTPS.</div>
+          <div class="smart-import-toolbar" id="communityImportToolbar" hidden><span id="communityImportFileName"></span><span id="communityImportSummary"></span><button class="filter-reset" type="button" id="clearCommunityImport">Limpar</button></div>
+          <div class="smart-import-preview" id="communityImportPreview" hidden></div>
+          <div class="dashboard-feedback" id="communityImportFeedback" role="status" aria-live="polite" hidden></div>
+          <div class="smart-import-actions" id="communityImportActions" hidden><button class="btn btn-primary" type="button" id="communityImportPublishButton">Publicar cartões <span>→</span></button></div>
+        </section>
+        <section class="community-feed-section"><div class="panel-heading"><div><span class="section-kicker">FEED LOCAL</span><h2>Publicações recentes.</h2></div><button class="filter-reset" type="button" id="refreshCommunityPosts">Actualizar ↻</button></div><div class="community-post-list" id="communityPostList"><div class="empty-state"><b>A carregar publicações da comunidade…</b></div></div></section>
+        <section class="publication-guides"><div class="publication-intro-card"><span class="publication-intro-icon">✦</span><div><b>Guias PULSO</b><p>Informação educativa para interpretar oportunidades e preparar candidaturas. Não substitui a fonte oficial.</p></div></div>
+        <div class="publication-grid">
+          <article class="publication-card"><img class="publication-image" src="assets/publications/escola-angola.webp" alt="Alunos numa sala de aula em Angola"><div class="publication-card-body"><span class="publication-type publication-alert">ESCOLA · ACTUALIZAÇÃO</span><h2>O que acompanhar no início do ano escolar</h2><p>Fica atento aos avisos da escola, aos prazos de matrícula, aos documentos pedidos e aos canais oficiais de informação.</p><span class="publication-read">Ver informação <span>→</span></span></div></article>
+          <article class="publication-card"><img class="publication-image" src="assets/publications/estudantes-estudo.jpg" alt="Estudantes a estudar juntos"><div class="publication-card-body"><span class="publication-type">BOLSAS · PREPARAÇÃO</span><h2>Como preparar uma candidatura a uma bolsa</h2><p>Lê os requisitos com antecedência, reúne os documentos e confirma sempre o prazo e a página oficial da candidatura.</p><span class="publication-read">Ler guia <span>→</span></span></div></article>
+          <article class="publication-card"><img class="publication-image" src="assets/publications/sala-aula-angola.jpg" alt="Estudantes numa sala de aula"><div class="publication-card-body"><span class="publication-type">ESTUDOS · ANGOLA</span><h2>Documentos que convém ter preparados</h2><p>Certificados, identificação, currículo e comprovativos organizados podem tornar mais simples a próxima candidatura.</p><span class="publication-read">Ver lista <span>→</span></span></div></article>
+          <article class="publication-card"><img class="publication-image" src="assets/publications/angola-cidade.jpg" alt="Paisagem urbana de Angola"><div class="publication-card-body"><span class="publication-type publication-alert">ANGOLA · ALERTA PULSO</span><h2>Como reconhecer uma fonte oficial</h2><p>Confirma a entidade anunciante, o endereço da página, a data e o contacto antes de partilhares os teus dados.</p><span class="publication-read">Ver alerta <span>→</span></span></div></article>
+          <article class="publication-card"><img class="publication-image" src="assets/publications/estudantes-estudo.jpg" alt="Jovens estudantes a preparar trabalhos"><div class="publication-card-body"><span class="publication-type">PREPARAÇÃO · CARREIRA</span><h2>Emprego, estágio ou formação?</h2><p>Percebe as diferenças entre cada oportunidade e escolhe a opção mais adequada ao teu momento de estudo e carreira.</p><span class="publication-read">Ler explicação <span>→</span></span></div></article>
+          <article class="publication-card"><img class="publication-image" src="assets/publications/escola-angola.webp" alt="Turma numa escola"><div class="publication-card-body"><span class="publication-type">DICAS · CANDIDATURA</span><h2>Antes de enviares uma candidatura</h2><p>Confirma o prazo, guarda uma cópia do que enviaste e usa apenas os links indicados pela organização responsável.</p><span class="publication-read">Ver checklist <span>→</span></span></div></article>
+        </div>
+        </section>
+      </section>
+
+      <section class="dash-view" data-panel="alerts" hidden>
+        <div class="page-intro"><span class="section-kicker">À TUA MEDIDA</span><h1>Os teus alertas.</h1><p>Guarda critérios para acompanhar novas oportunidades verificadas. As correspondências automáticas aparecem aqui quando o serviço de alertas do PULSO está activo.</p></div>
+        <div class="alert-layout">
+          <form class="dash-panel alert-form" id="alertForm">
+            <div class="panel-heading"><div><span class="section-kicker">NOVO ALERTA</span><h2>O que queres acompanhar?</h2></div><span class="panel-icon">⌁</span></div>
+            <label>Nome do alerta<input name="name" maxlength="80" placeholder="Ex.: Empregos em Luanda" required></label>
+            <fieldset class="category-choice"><legend>Categorias</legend><div class="category-checkbox-grid"><label><input type="checkbox" name="category" value="employment"><img class="category-3d-img" src="assets/logos/employment-3d.png" alt="" aria-hidden="true"> Empregos</label><label><input type="checkbox" name="category" value="scholarship"><img class="category-3d-img" src="assets/logos/scholarship-3d.png" alt="" aria-hidden="true"> Bolsas</label><label><input type="checkbox" name="category" value="public_competition"><img class="category-3d-img" src="assets/logos/checklist-3d.png" alt="" aria-hidden="true"> Concursos</label><label><input type="checkbox" name="category" value="internship"><img class="category-3d-img" src="assets/logos/checklist-3d.png" alt="" aria-hidden="true"> Estágios</label><label><input type="checkbox" name="category" value="training"><img class="category-3d-img" src="assets/logos/training-3d.png" alt="" aria-hidden="true"> Formação</label><label><input type="checkbox" name="category" value="recruitment_program"><img class="category-3d-img" src="assets/logos/opportunities-3d.png" alt="" aria-hidden="true"> Programas</label></div></fieldset>
+            <label>Província<input name="province" list="provinceOptions" placeholder="Ex.: Luanda"></label>
+            <label>Palavras-chave<input name="keywords" placeholder="Ex.: contabilidade, estágio"></label>
+            <small class="form-hint">Podes combinar os filtros. Dentro de cada campo, basta corresponder a uma opção.</small>
+            <div class="dashboard-feedback" id="alertFeedback" role="status" aria-live="polite" hidden></div>
+            <button class="btn btn-primary" type="submit">Guardar alerta <span>→</span></button>
+          </form>
+          <section class="dash-panel alert-list-panel"><div class="panel-heading"><div><span class="section-kicker">AS TUAS PREFERÊNCIAS</span><h2>Alertas configurados.</h2></div><span class="alert-total" id="alertTotal">0</span></div><div id="alertList"><div class="empty-state"><b>A carregar alertas…</b></div></div><div class="browser-notice-card"><span class="notice-bell">♧</span><div><b>Notificações neste dispositivo</b><small>Activa os avisos. No iPhone, adiciona o PULSO ao ecrã principal para receber Push.</small></div><button id="browserAlertInline" type="button">Activar</button></div></section>
+        </div>
+      </section>
+
+      <section class="dash-view" data-panel="whatsapp-alerts" hidden>
+        <div class="page-intro"><span class="section-kicker">ALERTAS PERSONALIZADOS</span><h1>Oportunidades no teu WhatsApp.</h1><p>Define o que procuras. O PULSO identifica correspondências e prepara a informação; uma pessoa da equipa envia a mensagem manualmente.</p></div>
+        <div class="wa-user-layout">
+          <form class="dash-panel wa-preferences-form" id="whatsappAlertForm">
+            <div class="panel-heading"><div><span class="section-kicker">AS TUAS PREFERÊNCIAS</span><h2>O que procuras?</h2></div><span class="panel-icon">◉</span></div>
+            <fieldset class="category-choice"><legend>Categoria</legend><div class="category-checkbox-grid wa-category-grid">
+              <label><input type="checkbox" name="wa_category" value="employment"> Empregos</label><label><input type="checkbox" name="wa_category" value="scholarship"> Bolsas</label><label><input type="checkbox" name="wa_category" value="public_competition"> Concursos</label><label><input type="checkbox" name="wa_category" value="internship"> Estágios</label><label><input type="checkbox" name="wa_category" value="training"> Formação</label><label><input type="checkbox" name="wa_category" value="recruitment_program"> Programas</label>
+            </div></fieldset>
+            <label>Sector(s)<input name="sectors" maxlength="500" placeholder="Ex.: saúde, administração, construção"></label>
+            <label>Província(s)<input name="provinces" maxlength="500" placeholder="Ex.: Luanda, Huíla"></label>
+            <label>Palavras-chave<input name="keywords" maxlength="500" placeholder="Ex.: técnico, estágio, licenciatura"></label>
+            <label>Número de WhatsApp<input name="whatsapp_number" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+244 9XX XXX XXX" required></label>
+            <p class="wa-form-hint">Separa vários sectores, províncias ou termos por vírgulas. Dentro de cada campo basta corresponder a uma opção; os campos preenchidos combinam-se entre si. Um número angolano com 9 dígitos é guardado com o indicativo +244.</p>
+            <label class="wa-active-toggle"><input name="active" type="checkbox" checked> Activar estes alertas</label>
+            <label class="wa-consent"><input name="consent" type="checkbox" required><span>Autorizo o PULSO a guardar o meu número e a utilizá-lo para me enviar manualmente informações sobre oportunidades correspondentes. Sei que o número só fica visível para mim e para administradores autorizados e posso retirar esta autorização apagando o pedido.</span></label>
+            <div class="dashboard-feedback" id="whatsappAlertFeedback" role="status" aria-live="polite" hidden></div>
+            <div class="wa-form-actions"><button class="btn btn-primary" type="submit">Guardar preferências <span>→</span></button><button class="wa-delete-button" id="whatsappAlertDelete" type="button" hidden>Apagar o meu número e pedido</button></div>
+            <small class="wa-privacy-note" id="whatsappAlertState">Ainda não configuraste alertas WhatsApp.</small>
+          </form>
+          <aside class="wa-process-card wa-process-image-card"><img src="assets/whatsapp-alert-card.png" alt="Como funcionam os alertas WhatsApp do PULSO"></aside>
+        </div>
+      </section>
+
+      <section class="dash-view" data-panel="notifications" hidden>
+        <div class="page-intro notification-intro"><div><span class="section-kicker">ACTUALIZAÇÕES DA TUA CONTA</span><h1>Notificações.</h1><p>Alertas de oportunidades e actividade recente da tua conta.</p></div><button class="filter-reset" type="button" id="refreshNotifications">Actualizar <span>↻</span></button></div>
+        <div class="dash-panel notifications-panel"><div class="notification-tabs"><span class="active">Todas</span><span>Não lidas <b id="unreadInlineCount">0</b></span></div><div class="notification-actions-bar"><span>As tuas actualizações do PULSO</span><button id="deleteAllNotifications" type="button">Eliminar notificações</button></div><div id="notificationList"><div class="empty-state"><b>A carregar notificações…</b></div></div></div>
+      </section>
+
+      <section class="dash-view" data-panel="profile" hidden>
+        <div class="page-intro"><span class="section-kicker">A TUA IDENTIDADE PULSO</span><h1>O teu perfil.</h1><p>Mantém os teus dados actualizados para personalizar a procura.</p></div>
+        <div class="profile-layout">
+          <section class="profile-showcase"><span class="profile-showcase-avatar" id="profileAvatarLarge" data-avatar-target="showcase"><img src="assets/profile/avatar-male.jpg" alt="Avatar masculino"></span><button class="theme-toggle-3d profile-showcase-theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Activar modo noite"><span class="theme-toggle-orb"></span><span class="theme-toggle-track"><i></i></span></button><span class="section-kicker">PERFIL DE UTILIZADOR</span><h2 id="profileShowcaseName">A carregar…</h2><p id="profileShowcaseEmail"></p><span class="member-chip"><i></i> Conta activa</span></section>
+          <form class="dash-panel profile-form" id="profileForm"><div class="panel-heading"><div><span class="section-kicker">INFORMAÇÃO PESSOAL</span><h2>Editar perfil.</h2></div></div><label>Nome completo<input name="full_name" maxlength="120" required></label><div class="profile-fields-two"><label>Província<input name="province" list="provinceOptions" placeholder="Ex.: Luanda"></label><label>Município<input name="municipality" placeholder="Ex.: Maianga"></label></div><div class="profile-fields-two"><label>Área profissional<input name="professional_area" maxlength="120" placeholder="Ex.: Administração"></label><label>Nível de escolaridade<input name="education_level" maxlength="120" placeholder="Ex.: Licenciatura"></label></div><fieldset class="avatar-choice"><legend>Imagem de perfil</legend><div class="avatar-choice-visible"><label><input type="radio" name="avatar" value="male" data-avatar-choice> <img src="assets/profile/avatar-male.jpg" alt="Avatar masculino"> <span>Masculino</span></label><label><input type="radio" name="avatar" value="female" data-avatar-choice> <img src="assets/profile/avatar-female.jpg" alt="Avatar feminino"> <span>Feminino</span></label></div><button class="avatar-more-button" id="toggleMoreAvatars" type="button" aria-expanded="false" aria-controls="extraAvatarChoices">Ver mais avatares <span>⌄</span></button><div class="avatar-choice-extra" id="extraAvatarChoices" hidden><label><input type="radio" name="avatar" value="extra1" data-avatar-choice> <img src="assets/profile/extra/avatar-extra-1.jpg" alt="Avatar 1"> <span>Avatar 1</span></label><label><input type="radio" name="avatar" value="extra2" data-avatar-choice> <img src="assets/profile/extra/avatar-extra-2.jpg" alt="Avatar 2"> <span>Avatar 2</span></label><label><input type="radio" name="avatar" value="extra3" data-avatar-choice> <img src="assets/profile/extra/avatar-extra-3.jpg" alt="Avatar 3"> <span>Avatar 3</span></label><label><input type="radio" name="avatar" value="extra4" data-avatar-choice> <img src="assets/profile/extra/avatar-extra-4.jpg" alt="Avatar 4"> <span>Avatar 4</span></label><label><input type="radio" name="avatar" value="extra5" data-avatar-choice> <img src="assets/profile/extra/avatar-extra-5.jpg" alt="Avatar 5"> <span>Avatar 5</span></label><label><input type="radio" name="avatar" value="extra6" data-avatar-choice> <img src="assets/profile/extra/avatar-extra-6.jpg" alt="Avatar 6"> <span>Avatar 6</span></label></div></fieldset><label class="readonly-field">E-mail da conta<input id="profileEmailField" type="email" readonly></label><div class="dashboard-feedback" id="profileFeedback" role="status" aria-live="polite" hidden></div><button class="btn btn-primary" type="submit">Guardar alterações <span>→</span></button></form>
+        </div>
+      </section>
+
+      <section class="dash-view" data-panel="support" hidden>
+        <div class="page-intro"><span class="section-kicker">SUPORTE PULSO</span><h1>Estamos por perto.</h1><p>Escolhe o canal mais conveniente para falar connosco.</p></div>
+        <div class="support-contact-grid">
+          <a class="support-contact-card" href="tel:+244929315327"><span class="support-icon phone-icon">☎</span><span><small>TELEFONE</small><b>+244 929 315 327</b><em>Ligar para o PULSO</em></span><span class="support-arrow">↗︎</span></a>
+          <a class="support-contact-card" href="mailto:pulsobussines@gmail.com"><span class="support-icon gmail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285f4" d="M3 6.8V18h4V9.8L3 6.8Z"/><path fill="#34a853" d="M17 9.8V18h4V6.8l-4 3Z"/><path fill="#ea4335" d="m3 6.8 9 6.5 9-6.5-3.1-2.3L12 9 6.1 4.5 3 6.8Z"/><path fill="#fbbc04" d="M3 6.8v4.7l4 2.9V9.8l-4-3Z"/></svg></span><span><small>E-MAIL</small><b>pulsobussines@gmail.com</b><em>Enviar mensagem</em></span><span class="support-arrow">↗︎</span></a>
+          <a class="support-contact-card support-whatsapp-card" href="https://wa.me/244929315327" target="_blank" rel="noopener noreferrer"><span class="support-icon whatsapp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2a8.4 8.4 0 0 0-7.2 12.7L4 20l4.2-1.1A8.4 8.4 0 1 0 12 3.2Zm0 1.8a6.6 6.6 0 1 1-3.4 12.3l-.5-.3-1.8.5.5-1.8-.3-.5A6.6 6.6 0 0 1 12 5Z"/><path d="M9.1 8.2c-.2-.4-.4-.4-.6-.4h-.4c-.2 0-.5.1-.7.4-.2.2-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.3 3.8 2.1.8 2.5.6 3 .5.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.2l-.8 1c-.2.2-.3.2-.6.1a6.8 6.8 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9Z"/></svg></span><span><small>WHATSAPP</small><b>Fala connosco</b><em>Abre uma conversa segura</em></span><span class="support-arrow">↗︎</span></a>
+        </div>
+        <p class="support-footnote">O WhatsApp abre uma conversa com o número +244 929 315 327. A candidatura a oportunidades decorre sempre na página oficial da entidade anunciante.</p>
+      </section>
+
+      <section class="dash-view" data-panel="admin" hidden>
+        <div class="page-intro admin-page-intro"><div><span class="section-kicker">PAINEL RESTRITO</span><h1>Administração PULSO.</h1><p>Completa imagens em falta e regista oportunidades que o colector não encontrou.</p></div><button class="admin-wa-shortcut" type="button" data-view="whatsapp-admin">Fila de alertas WhatsApp <b aria-hidden="true">→</b></button></div>
+        <nav class="admin-section-nav" aria-label="Secções da administração">
+          <button type="button" class="admin-section-tab is-active" aria-pressed="true" data-admin-group-button="requests">Pedidos</button>
+          <button type="button" class="admin-section-tab" aria-pressed="false" data-admin-group-button="applications">Candidaturas <span class="nav-count nav-alert-count" id="adminApplicationsCount" hidden>0</span></button>
+          <button type="button" class="admin-section-tab" aria-pressed="false" data-admin-group-button="opportunities">Oportunidades</button>
+          <button type="button" class="admin-section-tab" aria-pressed="false" data-admin-group-button="collection">Recolha automática</button>
+          <button type="button" class="admin-section-tab" aria-pressed="false" data-admin-group-button="announcements">Avisos gerais</button>
+        </nav>
+        <section class="dash-panel partnership-requests-panel" id="partnershipRequestsPanel" data-admin-group="requests">
+          <div class="panel-heading"><div><span class="section-kicker">PEDIDOS RECEBIDOS</span><h2>Pedidos de parceria.</h2></div><div class="admin-panel-actions"><span class="admin-request-count" id="partnershipRequestCount">—</span><button class="filter-reset" type="button" id="refreshPartnershipRequests">Actualizar</button></div></div>
+          <div id="partnershipRequestList"><div class="empty-state"><b>A carregar pedidos de parceria…</b></div></div>
+        </section>
+        <section class="dash-panel business-submissions-panel" id="businessSubmissionsPanel" data-admin-group="requests">
+          <div class="panel-heading business-submissions-heading"><div><span class="section-kicker">REVISÃO EMPRESARIAL</span><h2>Publicações empresariais.</h2><p>Vê a empresa e a conta que submeteu cada oportunidade. Ao aceitar, a publicação fica verificada e entra no dashboard normal.</p></div><div class="business-submissions-controls"><span class="automation-count" id="businessSubmissionCount">A carregar…</span><button class="filter-reset" type="button" id="refreshBusinessSubmissions">Actualizar</button></div></div>
+          <div id="businessSubmissionList"><div class="empty-state"><b>A carregar submissões empresariais…</b></div></div>
+        </section>
+        <section class="dash-panel job-applications-admin-panel" id="jobApplicationsPanel" data-admin-group="applications">
+          <div class="panel-heading"><div><span class="section-kicker">REVISÃO DE CANDIDATURAS</span><h2>Candidaturas submetidas.</h2><p>Vê o currículo de cada candidato, contacta por e-mail ou WhatsApp e actualiza o estado. Ao aprovar, a vaga é descontada no cartão da instituição.</p></div><div class="admin-panel-actions"><span class="admin-request-count" id="jobApplicationCount">—</span><button class="filter-reset" type="button" id="refreshJobApplications">Actualizar</button></div></div>
+          <div id="jobApplicationList"><div class="empty-state"><b>A carregar candidaturas submetidas…</b></div></div>
+        </section>
+        <section class="dash-panel admin-alert-panel" id="adminAssetAlert" data-admin-group="opportunities" hidden><b>Há cartões que precisam de imagens.</b><span id="adminAssetAlertText">A carregar…</span></section>
+        <section class="dash-panel admin-assets-panel" data-admin-group="opportunities"><div class="panel-heading"><div><span class="section-kicker">ACÇÕES PENDENTES</span><h2>Completar cartões.</h2></div><button class="filter-reset" type="button" id="refreshAdminAssets">Actualizar</button></div><div id="adminAssetList"><div class="empty-state"><b>A carregar oportunidades…</b></div></div></section>
+        <form class="dash-panel admin-form" id="manualOpportunityForm" data-admin-group="opportunities">
+          <div class="panel-heading"><div><span class="section-kicker">REGISTO MANUAL</span><h2>Adicionar oportunidade.</h2></div></div>
+          <div class="admin-form-grid">
+            <label>Título<input name="title" maxlength="180" required></label><label>Categoria<select name="category" required><option value="employment">Empregos</option><option value="scholarship">Bolsas</option><option value="public_competition">Concursos</option><option value="internship">Estágios</option><option value="training">Formação</option><option value="recruitment_program">Programas</option></select></label>
+            <label>Organização<input name="organization" maxlength="160" required></label><label>Site oficial da organização (opcional)<input name="official_website" type="url" placeholder="https://…"></label>
+            <label>URL da publicação oficial (opcional)<input name="source_url" type="url" placeholder="https://…"></label><label>URL da candidatura (opcional)<input name="application_url" type="url" placeholder="https://…"></label>
+            <label>Província<input name="province" maxlength="100" placeholder="Ex.: Luanda"></label><label>Município<input name="municipality" maxlength="100"></label><label>Prazo de candidatura<input name="application_deadline" type="date"></label>
+            <label class="admin-wide">Descrição / detalhes<textarea name="description" rows="4" maxlength="5000" required></textarea></label><label class="admin-wide">Instruções para candidatura / onde se dirigir<textarea name="application_instructions" rows="3" maxlength="5000" placeholder="Opcional quando não existir link directo."></textarea></label><label>Telefone de contacto<input name="contact_phone" type="tel" maxlength="80" placeholder="+244 …"></label><label>E-mail de contacto<input name="contact_email" type="email" maxlength="180" placeholder="contacto@exemplo.ao"></label>
+            <label class="admin-wide">Link da imagem do cartão (opcional)<input name="image_url" type="url" placeholder="https://…"></label><label class="admin-wide">Link do logótipo oficial (opcional)<input name="logo_url" type="url" placeholder="https://…"></label>
+          </div>
+          <div class="dashboard-feedback" id="adminFormFeedback" role="status" aria-live="polite" hidden></div><button class="btn btn-primary" type="submit">Guardar oportunidade verificada <span>→</span></button>
+        </form>
+        <section class="dash-panel smart-import-panel" id="smartImportPanel" data-admin-group="opportunities">
+          <div class="panel-heading"><div><span class="section-kicker">CARREGAMENTO INTELIGENTE</span><h2>Importar vários cartões.</h2><p>Carrega um TXT, CSV, JSON ou ZIP. O PULSO extrai os campos, mostra uma pré-visualização e só publica depois da tua confirmação.</p></div><span class="smart-import-badge">BETA</span></div>
+          <div class="smart-import-dropzone" id="smartImportDropzone"><input id="smartImportFile" type="file" accept=".txt,.md,.csv,.json,.zip,text/plain,text/csv,application/json,application/zip"><div class="smart-import-drop-icon">↑</div><b>Escolher ficheiro ou arrastar para aqui</b><small>Formatos: TXT, CSV, JSON e ZIP até 10 MB. No ZIP, usa um ficheiro de dados no interior. Até 1000 oportunidades publicadas por lote para gerar um único resumo.</small></div>
+          <div class="smart-import-format-help"><b>Campos reconhecidos:</b> título, categoria, organização, site oficial, link da fonte, candidatura, província, município, prazo, descrição, instruções, telefone, e-mail, imagem e logótipo. Se não houver URL oficial, preenche a descrição ou os contactos para aparecer “Ver informações”. No TXT, separa cartões por linhas vazias e usa <code>campo: valor</code>.</div>
+          <div class="smart-import-toolbar" id="smartImportToolbar" hidden><span id="smartImportFileName"></span><span id="smartImportSummary"></span><button class="filter-reset" type="button" id="clearSmartImport">Limpar</button></div>
+          <div class="smart-import-preview" id="smartImportPreview" hidden></div>
+          <div class="dashboard-feedback" id="smartImportFeedback" role="status" aria-live="polite" hidden></div>
+          <div class="smart-import-actions" id="smartImportActions" hidden><button class="btn btn-primary-soft" type="button" id="smartImportReviewButton">Importar para revisão</button><button class="btn btn-primary" type="button" id="smartImportPublishButton">Importar e publicar tudo <span>→</span></button></div>
+        </section>
+        <section class="dash-panel admin-system-notification-panel" id="adminSystemNotifications" data-admin-group="announcements">
+          <div class="panel-heading"><div><span class="section-kicker">AVISO GERAL · TODOS OS UTILIZADORES</span><h2>Enviar uma actualização.</h2><p>A mensagem fica também na caixa de notificações. O aviso de sistema é enviado por Push apenas aos dispositivos que activaram as notificações.</p></div></div>
+          <form class="admin-system-notification-form" id="adminBroadcastForm">
+            <label>Título<input name="title" maxlength="90" placeholder="Ex.: Actualização importante do PULSO" required></label>
+            <label>Mensagem<textarea name="message" maxlength="500" rows="4" placeholder="Escreve a informação que todos os utilizadores devem receber…" required></textarea></label>
+            <small class="admin-system-notification-help">O envio exige confirmação. Não incluas dados pessoais ou informação que não deva aparecer no ecrã bloqueado do dispositivo.</small>
+            <div class="dashboard-feedback" id="adminBroadcastFeedback" role="status" aria-live="polite" hidden></div>
+            <button class="btn btn-primary" type="submit">Enviar a todos os utilizadores <span>→</span></button>
+          </form>
+        </section>
+        <section class="dash-panel pulso-automation-panel" id="adminAutomationPanel" data-admin-group="collection">
+          <div class="panel-heading automation-heading"><div><span class="section-kicker">RECOLHA AUTOMÁTICA</span><h2>Recolha automática de oportunidades.</h2><p>Executa a recolha e revê as publicações encontradas. A lista de fontes está temporariamente oculta.</p></div><div class="automation-header-actions"><button class="btn btn-primary" type="button" id="runPulsoCollection">Recolher agora</button><button class="filter-reset" type="button" id="refreshAutomationAdmin">Actualizar</button></div></div>
+          <div class="dashboard-feedback automation-run-status" id="automationRunStatus" role="status" aria-live="polite" hidden></div>
+          <div id="automationSourcesTemporary" hidden>
+          <div class="automation-section-heading"><div><span class="section-kicker">FONTES FORNECIDAS</span><h3>Activar fontes uma a uma.</h3></div><span class="automation-count" id="automationSourceCount">—</span></div>
+          <div id="automationSourceList"><div class="empty-state"><b>A carregar fontes…</b></div></div>
+          </div>
+          <div class="automation-section-heading automation-review-heading"><div><span class="section-kicker">PUBLICAÇÕES AUTOMÁTICAS</span><h3>Rever publicações da IA.</h3></div><span class="automation-count" id="automationReviewCount">—</span></div>
+          <div id="automationReviewList"><div class="empty-state"><b>A carregar publicações automáticas…</b></div></div>
+        </section>
+      </section>
+      <section class="dash-view" data-panel="whatsapp-admin" hidden>
+        <div class="page-intro"><span class="section-kicker">ÁREA RESTRITA · ADMINISTRAÇÃO</span><h1>Alertas WhatsApp.</h1><p>Pedidos activos e oportunidades que correspondem aos critérios. As mensagens continuam a ser enviadas manualmente.</p></div>
+        <section class="dash-panel wa-admin-section" id="whatsappAdminSection" hidden>
+          <div class="panel-heading"><div><span class="section-kicker">FILA PRIVADA</span><h2>Pedidos e correspondências.</h2><p id="whatsappAdminSummary">A carregar…</p></div><button class="filter-reset" id="whatsappAdminRefresh" type="button">Actualizar fila ↻</button></div>
+          <div class="wa-admin-privacy-note">Esta área e os números de contacto são acessíveis apenas a administradores autorizados. O botão abre uma conversa; é necessário enviar a mensagem manualmente no WhatsApp e depois marcar o estado.</div>
+          <div class="wa-admin-queue" id="whatsappAdminQueue"><div class="empty-state"><b>A aguardar autorização administrativa…</b></div></div>
+        </section>
+      </section>
+      <footer class="dash-footer"><a href="/">PULSO · Oportunidades em movimento.</a><span>Fontes claras. Próximos passos com contexto.</span><button type="button" data-view="support">Ajuda e contactos</button></footer>
+    </main>
+  </div>
+
+  <dialog class="opportunity-dialog" id="opportunityDialog" aria-labelledby="detailTitle"><button class="detail-close" id="detailClose" type="button" aria-label="Fechar detalhe">×</button><div id="opportunityDetail"></div></dialog>
+  <dialog class="tutorial-dialog" id="tutorialDialog" aria-labelledby="tutorialDialogTitle"><button class="tutorial-close" id="tutorialClose" type="button" aria-label="Fechar tutorial">×</button><div class="tutorial-dialog-inner"><span class="section-kicker">GUIA PULSO</span><h2 id="tutorialDialogTitle">Como usar o PULSO</h2><p>Assiste ao tutorial directamente no dashboard.</p><div class="tutorial-embed"><iframe id="tutorialPlayer" src="about:blank" title="PULSO AO | plataforma de oportunidades para Angolanos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div></dialog>
+  <div class="dash-toast" id="dashboardToast" role="status" aria-live="polite"></div>
+  <script src="./pwa.js?v=20261125-01" defer></script>
+</body>
+</html>

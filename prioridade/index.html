@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061a38">
+  <title>PULSO Prioridade — Serviço exclusivo</title>
+  <meta name="description" content="Configura o teu perfil PULSO Prioridade e recebe oportunidades seleccionadas no WhatsApp.">
+  <link rel="icon" href="assets/pulso-mark-3d-small.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap">
+  <link rel="stylesheet" href="prioridade.css?v=20261230-01">
+</head>
+<body>
+  <header class="priority-header">
+    <a class="priority-brand" href="/" aria-label="PULSO — página inicial"><img src="assets/pulso-logo-test.png" alt=""> <strong>PULSO</strong><span>ANGOLA</span></a>
+    <a class="priority-back" href="/"><span aria-hidden="true">←</span> Voltar</a>
+  </header>
+
+  <main class="priority-main">
+    <section class="priority-intro">
+      <p class="priority-kicker">Serviço exclusivo</p>
+      <h1>PULSO Prioridade</h1>
+      <p>Recebe oportunidades filtradas para o teu perfil no WhatsApp antes da publicação geral.</p>
+    </section>
+
+    <form class="priority-card" id="priorityForm">
+      <section class="priority-section" aria-labelledby="profileHeading">
+        <h2 id="profileHeading">Configurar o teu perfil</h2>
+        <fieldset>
+          <legend>Sector de interesse</legend>
+          <div class="priority-options" data-group="sector">
+            <button type="button" class="priority-option is-selected" data-value="Saúde" aria-pressed="true">Saúde</button>
+            <button type="button" class="priority-option" data-value="Educação" aria-pressed="false">Educação</button>
+            <button type="button" class="priority-option" data-value="Tecnologia" aria-pressed="false">Tecnologia</button>
+            <button type="button" class="priority-option" data-value="Administração" aria-pressed="false">Administração</button>
+            <button type="button" class="priority-option" data-value="Estágios" aria-pressed="false">Estágios</button>
+            <button type="button" class="priority-option" data-value="Finanças" aria-pressed="false">Finanças</button>
+          </div>
+        </fieldset>
+        <label class="priority-label" for="province">Província</label>
+        <select id="province" name="province">
+          <option>Todas as províncias</option><option>Luanda</option><option>Benguela</option><option>Huíla</option><option>Huambo</option><option>Cabinda</option><option>Malanje</option><option>Namibe</option><option>Uíge</option><option>Zaire</option><option>Bié</option><option>Cuando Cubango</option><option>Cuanza Norte</option><option>Cuanza Sul</option><option>Cunene</option><option>Lunda Norte</option><option>Lunda Sul</option><option>Moxico</option>
+        </select>
+        <fieldset>
+          <legend>Tipo de oportunidade</legend>
+          <div class="priority-options" data-group="type">
+            <button type="button" class="priority-option is-selected" data-value="Emprego" aria-pressed="true">Emprego</button>
+            <button type="button" class="priority-option" data-value="Bolsa" aria-pressed="false">Bolsa</button>
+            <button type="button" class="priority-option" data-value="Concurso" aria-pressed="false">Concurso</button>
+            <button type="button" class="priority-option" data-value="Estágio" aria-pressed="false">Estágio</button>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="priority-summary" aria-labelledby="summaryHeading">
+        <h2 id="summaryHeading">Resumo do acordo</h2>
+        <p class="priority-plan">Plano Mensal <strong>· 1.500 Kz / mês</strong></p>
+        <ul>
+          <li>Triagem e envio prioritário via WhatsApp</li>
+          <li>Acesso antecipado com fonte oficial verificada</li>
+          <li>Sem fidelização — cancela quando quiseres</li>
+        </ul>
+        <p class="priority-disclaimer">O serviço cobra a monitorização e o envio prioritário da informação; a selecção final depende sempre da entidade empregadora.</p>
+      </section>
+
+      <button class="priority-whatsapp" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4a8.2 8.2 0 1 1 15.2-4.3Z"></path><path d="M9 8.4c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.4.7 1 1.2 1.7 1.6.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.1.1.4.2.4.4 0 .4-.2 1.1-.6 1.4-.4.4-1 .6-1.6.6s-1.7-.3-2.9-1.1c-1.5-1-2.4-2.4-2.7-3.1-.3-.7-.3-1.3 0-1.8Z"></path></svg> Enviar acordo pro WhatsApp</button>
+      <p class="priority-note">Abre o WhatsApp com os filtros escolhidos. Depois podes completar a mensagem directamente com os teus dados.</p>
+    </form>
+    <p class="priority-footer">PULSO · Oportunidades em movimento.</p>
+  </main>
+  <script src="prioridade.js?v=20261230-01"></script>
+</body>
+</html>
