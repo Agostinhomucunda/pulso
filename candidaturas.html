@@ -63,6 +63,7 @@ dialog.app-dialog input:focus,dialog.app-dialog select:focus{border-color:#0739a
 .bi-row{display:flex;gap:10px;align-items:flex-end}
 .bi-row .grow{flex:1}
 .btn-validar{flex:none;padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(145deg,#ffe071,#f5bc20);box-shadow:0 3px 0 #b77d08;font:800 14px 'DM Sans';color:#172956;cursor:pointer}
+.btn-validar.is-validated{background:#0a9d6c;box-shadow:0 3px 0 #06744e;color:#fff}
 .btn-validar:disabled{background:#e3e8f1;box-shadow:none;color:#5b6880;cursor:wait}
 .bi-spinner{display:inline-block;width:14px;height:14px;margin-right:7px;border:2px solid #71809a;border-top-color:#172956;border-radius:50%;vertical-align:-2px;animation:spin .7s linear infinite}
 .feedback{margin-top:10px;padding:11px 14px;border-radius:12px;font-size:13.5px;font-weight:700;display:none}
@@ -266,10 +267,11 @@ function resetAppForm(){
   biOK=false;$('appForm').reset();$('biHint').hidden=false;$('biMsg').className='feedback';$('biMsg').textContent='';
   $('appMsg').className='feedback';$('appMsg').textContent='';
   $('cvName').hidden=false;$('cvName').textContent='Nenhum ficheiro selecionado';$('cvName').style.color='';$('appSubmit').disabled=true;$('appSubmit').textContent='Enviar candidatura →';
+  $('biBtn').classList.remove('is-validated');$('biBtn').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>Validar';
   $('processingView').hidden=true;$('successView').hidden=true;$('formView').hidden=false;
 }
 $('biBtn').onclick=async()=>{
-  const btn=$('biBtn');btn.disabled=true;btn.setAttribute('aria-busy','true');
+  const btn=$('biBtn');btn.disabled=true;btn.classList.remove('is-validated');btn.setAttribute('aria-busy','true');
   btn.innerHTML='<span class="bi-spinner" aria-hidden="true"></span>A validar…';
   const v=$('fBi').value.trim().toUpperCase();
   if(!v){biOK=false;biFeedback(false,'Insere o número do BI para validar.');}
@@ -290,9 +292,9 @@ $('biBtn').onclick=async()=>{
     }
   }
   else{biOK=false;biFeedback(false,'Número de BI inválido. Confere o formato: 9 dígitos + 2 letras da província + 3 dígitos (14 caracteres).');}
-  btn.disabled=false;btn.removeAttribute('aria-busy');btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>Validar';
+  btn.disabled=false;btn.removeAttribute('aria-busy');btn.classList.toggle('is-validated',biOK);btn.innerHTML=biOK?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg>Verificado':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>Validar';
 };
-$('fBi').addEventListener('input',()=>{if(biOK){biOK=false;$('biMsg').className='feedback';$('appSubmit').disabled=true;}});
+ $('fBi').addEventListener('input',()=>{if(biOK){biOK=false;$('biMsg').className='feedback';$('appSubmit').disabled=true;}$('biBtn').classList.remove('is-validated');$('biBtn').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>Validar';});
 $('fNasc').addEventListener('input',e=>{
   const digits=e.target.value.replace(/\D/g,'').slice(0,8);
   e.target.value=digits.length>4?digits.slice(0,2)+'/'+digits.slice(2,4)+'/'+digits.slice(4):digits.length>2?digits.slice(0,2)+'/'+digits.slice(2):digits;
