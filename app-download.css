@@ -1,0 +1,38 @@
+.app-download-dialog{width:min(94vw,520px);max-height:min(94vh,900px);padding:0;border:0;border-radius:26px;background:#fff;color:#061a38;overflow:auto;box-shadow:0 28px 90px #061a3866}
+.app-download-dialog::backdrop{background:#061a38b8;backdrop-filter:blur(5px)}
+.app-download-shell{position:relative;padding:24px 22px 18px;text-align:center}
+.app-download-close{position:absolute;top:12px;right:14px;width:38px;height:38px;border:0;border-radius:50%;background:#f3f6fb;color:#243653;font-size:28px;line-height:1;cursor:pointer}
+.app-download-brand{display:flex;align-items:center;gap:9px;text-align:left;padding-right:38px;margin-bottom:12px}
+.app-download-brand img{width:42px;height:42px;object-fit:contain;border-radius:12px}
+.app-download-brand strong{display:block;font:800 20px/1 'Manrope','Public Sans',sans-serif;letter-spacing:-.03em}
+.app-download-brand small{display:block;margin-top:4px;color:#6a7890;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.app-download-visual{position:relative;width:230px;height:184px;margin:4px auto 5px;display:grid;place-items:center}
+.app-download-phone{position:relative;width:92px;height:168px;border:6px solid #14213b;border-radius:22px;background:#0a1730;box-shadow:8px 12px 0 #dbe5f3,0 15px 25px #0b21434a;transform:rotate(9deg);z-index:2;overflow:hidden}
+.app-download-phone::before{content:"";position:absolute;top:5px;left:50%;width:35px;height:8px;transform:translateX(-50%);border-radius:8px;background:#060b18;z-index:2}
+.app-download-phone-screen{position:absolute;inset:12px 4px 4px;border-radius:13px;background:linear-gradient(160deg,#1254be,#071b48);display:grid;place-items:center;overflow:hidden}
+.app-download-phone-screen img{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 5px 8px #0006)}
+.app-download-phone-screen span{position:absolute;bottom:12px;color:#fff;font-size:7px;font-weight:800;letter-spacing:.12em}
+.app-download-float{position:absolute;display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:#fff;box-shadow:0 7px 17px #14213b20;font-size:20px;z-index:3}
+.app-download-float--apple{top:28px;left:25px;background:#59c9ed}
+.app-download-float--book{top:8px;right:36px;background:#ffc849}
+.app-download-float--calendar{bottom:22px;left:23px;background:#ff9a75}
+.app-download-float--gear{bottom:5px;right:27px;background:#dce5f1}
+.app-download-title{margin:2px 0 4px;font:800 clamp(25px,6vw,32px)/1.08 'Manrope','Public Sans',sans-serif;letter-spacing:-.045em}
+.app-download-subtitle{margin:0;color:#637089;font-size:15px}
+.app-store-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 10px}
+.app-store-button{min-height:58px;border:0;border-radius:11px;background:#050505;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px;font:700 12px/1.05 'Public Sans',sans-serif;cursor:default}
+.app-store-button svg{width:27px;height:27px;fill:currentColor;flex:none}
+.app-store-button strong{display:block;font-size:17px;letter-spacing:-.04em}
+.app-store-status{display:block;margin-top:8px;padding:4px 8px;border-radius:99px;background:#fff5d6;color:#886719;font-size:11px;font-weight:700}
+.app-store-status--ios{background:#e8f0ff;color:#41628e}
+.app-download-notice{margin-top:18px;padding:16px 15px;text-align:left;border:1px solid #c9dff4;border-radius:13px;background:#eef8ff}
+.app-download-notice h3{margin:0 0 8px;font-size:16px}
+.app-download-notice p{margin:0;color:#324867;font-size:13px;line-height:1.45}
+.app-download-web-note{margin-top:12px;padding:10px 11px;border-radius:10px;background:#e2f1ff;color:#1d456e;font-size:12px;line-height:1.4}
+.app-download-actions{display:grid;gap:10px;margin-top:18px}
+.app-download-notify,.app-download-continue{width:100%;min-height:48px;border-radius:10px;padding:12px 16px;font:800 15px 'Public Sans',sans-serif;cursor:pointer}
+.app-download-notify{border:0;background:#f8bb24;color:#172956;box-shadow:0 3px 0 #c58d0c}
+.app-download-notify.is-saved{background:#d9f5e8;color:#09623e;box-shadow:none}
+.app-download-continue{border:1px solid #ccd6e3;background:#fff;color:#17233a}
+.app-download-footnote{display:block;margin-top:20px;color:#6e7c91;font-size:11px}
+@media(max-width:430px){.app-download-shell{padding:20px 15px 15px}.app-store-row{gap:8px}.app-store-button{padding-inline:6px}.app-download-visual{transform:scale(.92);margin-top:-2px;margin-bottom:-5px}}

@@ -66,6 +66,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="pulso-clean.css?v=20261205-01">
   <link rel="stylesheet" href="pedido-documento.css?v=20261230-02">
+  <link rel="stylesheet" href="app-download.css?v=20261230-01">
 </head>
 <body>
   <div class="pwa-launch-screen" id="pwaLaunchScreen" role="status" aria-live="polite" aria-label="A preparar o PULSO" aria-hidden="true">
@@ -104,7 +105,7 @@
         <h1>Encontra emprego, bolsas e concursos em Angola.</h1>
         <p>Cada anúncio mostra a fonte oficial, para confirmares antes de te candidatares.</p>
         <form class="search-box" id="heroSearch"><label class="sr-only" for="heroQuery">Pesquisar oportunidades</label><span class="search-icon"><svg class="ui-icon ui-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.5 15.5 4.3 4.3"/></svg></span><input id="heroQuery" type="search" placeholder="Pesquisar por cargo, empresa ou área..." autocomplete="off"><button type="submit">Pesquisar</button></form>
-        <a class="app-download-button" href="https://www.mediafire.com/file/pq93keli2fg9lxw/PULSO_AO.apk/file" target="_blank" rel="noopener noreferrer" aria-label="Baixar aplicação PULSO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v3h14v-3"/></svg><span>Baixar aplicação</span></a>
+        <button class="app-download-button" id="appDownloadButton" type="button" aria-haspopup="dialog" aria-controls="appDownloadDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v3h14v-3"/></svg><span>Baixar aplicação</span></button>
         <div class="home-hero-actions"><a class="candidaturas-hero-button" href="./candidaturas.html">Candidatar-se</a><button class="support-cta hero-support-cta" type="button" data-support-open><svg class="support-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="18" rx="7" ry="2.4"></ellipse><path d="M5 18v-3.1c0-1.3 3.1-2.4 7-2.4s7 1.1 7 2.4V18"></path><ellipse cx="12" cy="12.5" rx="7" ry="2.4"></ellipse><path d="M5 12.5V9.4C5 8.1 8.1 7 12 7s7 1.1 7 2.4v3.1"></path><ellipse cx="12" cy="7" rx="7" ry="2.4"></ellipse></svg>Apoiar</button></div>
       </div>
       <div class="hero-bottom" aria-label="Categorias de oportunidades. Desliza horizontalmente para ver as restantes.">
@@ -166,6 +167,26 @@
       <a class="pulso-social-link social-instagram" href="https://www.instagram.com/pulso.ao_?jplx=MWhxdjhzZG0xbnR0cw==" target="_blank" rel="noopener noreferrer" aria-label="PULSO no Instagram, abre num novo separador"><img src="assets/social/instagram.svg" alt=""><span>Instagram</span></a>
     </div><div><a href="./privacidade.html">Privacidade</a><a href="#termos" data-open="terms">Termos</a><a href="#contacto" data-open="contact">Contacto</a></div></footer>
 
+  <dialog class="app-download-dialog" id="appDownloadDialog" aria-labelledby="appDownloadTitle">
+    <div class="app-download-shell">
+      <button class="app-download-close" id="appDownloadClose" type="button" aria-label="Fechar">×</button>
+      <div class="app-download-brand"><img src="assets/pulso-logo-test.png" alt=""><span><strong>PULSO</strong><small>Angola</small></span></div>
+      <div class="app-download-visual" aria-hidden="true">
+        <span class="app-download-float app-download-float--apple">⌘</span><span class="app-download-float app-download-float--book">▤</span><span class="app-download-float app-download-float--calendar">▣</span><span class="app-download-float app-download-float--gear">⚙</span>
+        <div class="app-download-phone"><div class="app-download-phone-screen"><img src="assets/pwa-icon-192-v2.png" alt=""><span>PULSO</span></div></div>
+      </div>
+      <h2 class="app-download-title" id="appDownloadTitle">Baixar a Aplicação PULSO</h2>
+      <p class="app-download-subtitle">Mais rápido, mais seguro e sempre à mão.</p>
+      <div class="app-store-row" aria-label="Lojas de aplicações">
+        <button class="app-store-button" type="button" aria-label="Google Play, actualização em curso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 2.2c-.5.5-.8 1.3-.8 2.4v14.8c0 1.1.3 1.9.8 2.4l.1.1L15.7 12v-.1L2.9 2.2h-.1ZM19.9 9.4l-3.1-1.8L14.2 10l2.9 2.9 2.8-1.6c.9-.5.9-1.4 0-1.9ZM4 21.3l10.7-9.4L12 9.2 4 21.3ZM14.7 12l-2.6 2.6 2.8 1.6 3.1-1.8L14.7 12Z"/></svg><span>DISPONÍVEL NO<strong>Google Play</strong></span></button>
+        <button class="app-store-button" type="button" aria-label="App Store, brevemente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.9.9-3.6 2.3-1.6 2.8-.4 7 1.1 9.3.7 1.1 1.6 2.4 2.7 2.3 1.1 0 1.5-.7 2.9-.7s1.8.7 2.9.7c1.2 0 1.9-1.1 2.6-2.2.8-1.2 1.1-2.4 1.2-2.5 0 0-2.2-.8-2.2-4.1ZM14.5 6.1c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.6 1.3-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.2Z"/></svg><span>DESCARREGAR NA<strong>App Store</strong></span></button>
+      </div>
+      <div class="app-store-row" style="margin-top:0"><span class="app-store-status">◌ Actualização em curso</span><span class="app-store-status app-store-status--ios">● Brevemente para iOS</span></div>
+      <section class="app-download-notice"><h3>Estamos a migrar para as lojas oficiais!</h3><p>Deixámos de disponibilizar a app pelo MediaFire para garantir total segurança e novas funcionalidades directamente no teu telemóvel. O lançamento no Google Play e App Store está em andamento e estará disponível nos próximos dias.</p><div class="app-download-web-note">💡 <strong>Acesso via Web:</strong> Podes continuar a usar o site <b>pulsoao.online</b> sem restrições enquanto o app actualiza!</div></section>
+      <div class="app-download-actions"><button class="app-download-notify" id="appDownloadNotify" type="button" aria-pressed="false">♧ Notificar-me quando estiver disponível</button><button class="app-download-continue" id="appDownloadContinue" type="button">Continuar no site</button></div>
+      <small class="app-download-footnote">✓ Adeus MediaFire · Segurança certificada Google Play Protect &amp; Apple Store</small>
+    </div>
+  </dialog>
   <dialog class="modal" id="appModal" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Fechar">×</button><div id="modalBody"></div></dialog>
   <dialog class="account-type-modal" id="accountTypeDialog" aria-labelledby="accountTypeTitle" aria-describedby="accountTypeIntro">
     <button class="account-type-close" id="accountTypeClose" type="button" aria-label="Fechar escolha">×</button>
@@ -199,6 +220,7 @@
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="account-type-choice.js?v=20261129-02"></script>
+  <script src="./app-download.js?v=20261230-01" defer></script>
   <script src="./pwa.js?v=20261121-06" defer></script>
   <script src="anuncio-candidaturas.js?v=20261227-01" defer></script>
   <script src="apoio.js?v=20261230-01" defer></script>
