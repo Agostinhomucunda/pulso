@@ -249,7 +249,7 @@ $('g').onclick=e=>{
    não confirma que o BI foi emitido nem o dígito de controlo (algoritmo não publicado). */
 const biNormalizado=c=>String(c||'').trim().toUpperCase().replace(/[\s.\-/]/g,'');
 const biValido=c=>/^\d{9}[A-Z]{2}\d{3}$/.test(biNormalizado(c));
-const nifProxyUrl=`${SUPABASE_URL}/functions/v1/consultar-nif`;
+const nifProxyUrl='https://pulsonif-krxfvtpm.manus.space/consultar-nif';
 function dataNascimentoISO(value){
   const raw=String(value||'').trim();
   const m=raw.match(/^(\d{2})[\/.\-](\d{2})[\/.\-](\d{4})$/);
