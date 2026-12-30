@@ -2,6 +2,9 @@ const PORTAL_ORIGIN = 'https://portaldocontribuinte.minfin.gov.ao';
 const PORTAL_PAGE = `${PORTAL_ORIGIN}/consultar-nif-do-contribuinte`;
 const PORTAL_ACTION = `${PORTAL_ORIGIN}/consultar-headNifId-do-contribuinte`;
 const PULSO_ORIGIN = 'https://pulsoao.online';
+const portalHttpClient = Deno.createHttpClient({
+  unsafelyIgnoreCertificateErrors: ['portaldocontribuinte.minfin.gov.ao'],
+});
 
 function response(status: number, body: Record<string, unknown>) {
   return new Response(JSON.stringify(body), {
@@ -73,6 +76,7 @@ Deno.serve(async (request) => {
     const initial = await fetch(PORTAL_PAGE, {
       headers: { 'user-agent': 'PULSO-NIF-Consulta/1.0', accept: 'text/html,application/xhtml+xml' },
       signal: AbortSignal.timeout(15000),
+      client: portalHttpClient,
     });
     if (!initial.ok) return response(200, { status: 'unavailable' });
     const initialHtml = await initial.text();
@@ -96,6 +100,7 @@ Deno.serve(async (request) => {
       },
       body: form,
       signal: AbortSignal.timeout(15000),
+      client: portalHttpClient,
     });
     if (!result.ok) return response(200, { status: 'unavailable' });
     const name = extractName(await result.text());
