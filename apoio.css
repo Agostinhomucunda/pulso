@@ -30,3 +30,42 @@ html[data-theme="night"] .profile-menu-link:hover{background:#1a2a43;color:#9fc3
 .consult-forgot-code:hover{text-decoration:underline}
 .consult-help-divider{height:1px;margin:18px 0 16px;background:#e1e6ee}
 @media(max-width:360px){.candidaturas-support-row .consult-top{padding-left:4px;padding-right:4px;font-size:10px}}
+
+
+/* Modal de apoio alinhado com a apresentação PULSO/Angola. */
+.support-brand{display:flex;align-items:center;gap:10px;min-height:43px;margin:0 48px 19px 0;color:#121a2a}
+.support-brand-logo{display:block;flex:none;width:43px;height:43px;object-fit:contain;border-radius:10px}
+.support-brand-name{font:800 22px/1 Manrope,sans-serif;letter-spacing:-.65px;white-space:nowrap}
+.support-brand-divider{width:1px;height:28px;margin:0 2px;background:#e2e7ee}
+.support-brand-country{display:inline-flex;align-items:center;gap:4px;color:#253247;font:800 8px/1 "DM Sans",sans-serif;letter-spacing:.45px;white-space:nowrap}
+.support-country-flag{font-size:15px;line-height:1}
+.support-content h2{margin-top:0}
+.support-close:focus{outline:none}
+.support-close:focus-visible{outline:2px solid #d9e3ef;outline-offset:2px}
+.payment-actions{display:grid;gap:8px;align-content:center}
+@media(max-width:800px){
+  .payment-method{grid-template-columns:45px minmax(0,1fr) auto;gap:8px;padding:12px}
+  .payment-logo{width:42px;height:42px}
+  .payment-method>.copy-payment{grid-column:3;justify-self:end;padding:8px 10px}
+  .payment-actions{grid-column:3;grid-row:1;min-width:0}
+  .payment-actions .copy-payment{min-width:100px;padding:8px 4px;font-size:9px}
+}
+@media(max-width:380px){
+  .support-brand{gap:8px;margin-right:43px}
+  .support-brand-logo{width:39px;height:39px}
+  .support-brand-name{font-size:20px}
+  .payment-method{grid-template-columns:42px minmax(0,1fr);gap:8px}
+  .payment-method>.copy-payment{grid-column:2;grid-row:auto;justify-self:start}
+  .payment-actions{grid-column:2;grid-row:auto;display:flex;flex-wrap:wrap;gap:7px}
+  .payment-actions .copy-payment{min-width:0}
+}
+
+
+.payment-method-multicaixa .payment-details{gap:7px}
+.payment-method-multicaixa .payment-heading{gap:2px}
+.payment-method-multicaixa .payment-heading strong{font-size:11px}
+.payment-method-multicaixa .payment-heading span{font-size:9px;line-height:1.2}
+.support-copy-feedback:empty{display:none}
+.support-confirmation{display:flex;align-items:center;justify-content:center;gap:7px;margin:18px 0 0;color:#798397;font-size:11px;line-height:1.4;text-align:center}
+.support-confirmation-mark{color:#168a69;font-size:14px;font-weight:800}
+@media(max-width:380px){.support-confirmation{gap:5px;font-size:9px}}

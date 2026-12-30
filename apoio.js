@@ -3,20 +3,29 @@
     <dialog class="support-dialog" id="supportDialog" aria-labelledby="supportTitle">
       <button class="support-close" type="button" data-support-close aria-label="Fechar">×</button>
       <div class="support-content">
-        <span class="support-mark" aria-hidden="true">P·</span>
-        <h2 id="supportTitle">Obrigado pelo teu apoio.</h2>
-        <p class="support-thanks">A tua contribuição ajuda a manter este trabalho de aproximação a oportunidades de estudo e carreira.</p>
+        <div class="support-brand">
+          <img class="support-brand-logo" src="assets/pulso-logo-test.png" alt="">
+          <span class="support-brand-name">PULSO</span>
+          <span class="support-brand-divider" aria-hidden="true"></span>
+          <span class="support-brand-country"><span class="support-country-flag" aria-hidden="true">🇦🇴</span> ANGOLA</span>
+        </div>
+        <h2 id="supportTitle">Obrigado pelo teu apoio!</h2>
+        <p class="support-thanks">A tua contribuição ajuda a manter este trabalho de aproximação a oportunidades de estudo e carreira em Angola.</p>
         <section class="payment-method" aria-label="PayPay AO">
           <img src="assets/paypay-ao.png" alt="PayPay AO" class="payment-logo payment-logo-paypay">
           <div class="payment-info"><span>Referência PayPay AO</span><strong>929315327</strong></div>
-          <button type="button" class="copy-payment" data-copy-payment="929315327">Copiar</button>
+          <button type="button" class="copy-payment" data-copy-payment="929315327" data-copy-success="Referência PayPay copiada.">Copiar</button>
         </section>
-        <section class="payment-method" aria-label="Multicaixa Express">
+        <section class="payment-method payment-method-multicaixa" aria-label="Multicaixa Express">
           <img src="assets/multicaixa-express.jpg" alt="Multicaixa Express" class="payment-logo payment-logo-multicaixa">
-          <div class="payment-details"><div class="payment-info"><span>Entidade</span><strong>10116</strong></div><div class="payment-info"><span>Referência</span><strong>929315327</strong></div></div>
-          <button type="button" class="copy-payment" data-copy-payment="929315327">Copiar referência</button>
+          <div class="payment-details"><div class="payment-info payment-heading"><strong>Multicaixa / Referência</strong><span>Pagamentos ao Estado / Serviços</span></div><div class="payment-info"><span>Entidade</span><strong>10116</strong></div><div class="payment-info"><span>Referência</span><strong>929315327</strong></div></div>
+          <div class="payment-actions">
+            <button type="button" class="copy-payment" data-copy-payment="10116" data-copy-success="Entidade copiada.">Copiar Entidade</button>
+            <button type="button" class="copy-payment" data-copy-payment="929315327" data-copy-success="Referência copiada.">Copiar Referência</button>
+          </div>
         </section>
         <p class="support-copy-feedback" role="status" aria-live="polite"></p>
+        <p class="support-confirmation"><span class="support-confirmation-mark" aria-hidden="true">✓</span><span>Confirmação segura • Obrigado por apoiar o PULSO</span></p>
       </div>
     </dialog>
     <dialog class="support-ad-overlay" id="supportAdOverlay" aria-label="Anúncio de apoio" hidden>
@@ -54,7 +63,7 @@
         if (!document.execCommand('copy')) throw new Error('copy failed');
         field.remove();
       }
-      feedback.textContent = 'Referência copiada.';
+      feedback.textContent = copy.dataset.copySuccess || 'Referência copiada.';
     } catch { feedback.textContent = 'Não foi possível copiar. Podes selecionar a referência manualmente.'; }
   });
   dialog.addEventListener('close', () => { if (previousFocus?.isConnected) previousFocus.focus(); });
