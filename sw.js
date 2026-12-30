@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pulso-shell-v28';
+const CACHE_NAME = 'pulso-shell-v29';
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
   'index.html',

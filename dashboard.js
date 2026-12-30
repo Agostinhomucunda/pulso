@@ -2264,7 +2264,7 @@ async function signOut() {
     notify('Não foi possível terminar a sessão. Tenta novamente.');
     return;
   }
-  window.location.replace('/'');
+  window.location.replace('./');
 }
 
 function showConnectionError(message) {
@@ -2561,13 +2561,13 @@ async function initializeDashboard() {
     );
     if (error) throw error;
     if (!data.session?.user) {
-      window.location.replace('/'?from=dashboard');
+      window.location.replace('./?from=dashboard');
       return;
     }
     currentUser = data.session.user;
     window.__pulsoDashboardState = { client: supabaseClient, user: currentUser };
     supabaseClient.auth.onAuthStateChange((_event, session) => {
-      if (!session?.user) window.location.replace('/'');
+      if (!session?.user) window.location.replace('./');
       else {
         currentUser = session.user;
         if (profile.full_name) updateIdentity();

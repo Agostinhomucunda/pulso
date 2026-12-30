@@ -391,7 +391,7 @@ function bindWorkspaceEvents() {
     if (view) { setActiveView(view.dataset.orgView); return; }
     const draft = event.target.closest('[data-submit-draft]');
     if (draft) void submitDraft(draft.dataset.submitDraft);
-    if (event.target.closest('#orgSignOut') || event.target.closest('#orgSignOutSettings')) void supabase.auth.signOut().then(()=>location.replace('/''));
+    if (event.target.closest('#orgSignOut') || event.target.closest('#orgSignOutSettings')) void supabase.auth.signOut().then(()=>location.replace('./'));
   });
   workspace.addEventListener('submit', event => {
     const photoForm = event.target.closest('.org-profile-photo-form');
@@ -468,7 +468,7 @@ async function initialize() {
     if (!eligible) { location.replace(destination); return; }
     await loadWorkspaceData();
     supabase.auth.onAuthStateChange((_event,session)=>{
-      if(!session?.user){location.replace('/'');return;}
+      if(!session?.user){location.replace('./');return;}
       if(session.user.id!==user.id){
         workspace.replaceChildren();
         workspace.hidden=true;

@@ -16,7 +16,7 @@ async function init(){
     const user=data.session?.user;
     if(!user){location.replace(`/empresas-parceiros/?flow=${type==='business'?'business':'partnership'}&view=requests`);return;}
     supabase.auth.onAuthStateChange((_event,session)=>{
-      if(!session?.user){location.replace('/'');return;}
+      if(!session?.user){location.replace('./');return;}
       if(session.user.id!==user.id)location.reload();
     });
     const destination=await resolvePULSODestination(supabase,user);
